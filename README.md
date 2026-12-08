@@ -1,7 +1,14 @@
 # ytb
 
-YouTube channel feeds and insights. Each followed channel becomes a short feed of what's new and a set
-of insights: ideas that hold across two or more of its videos, each cited to the moment it was said.
+**Keep up with a YouTube channel without watching it.**
+
+Good channels post more hours of talks than anyone can watch, and you can't skim a video. So you either
+fall behind or burn evenings on talks that repeat each other, and the one idea three speakers agreed
+on never surfaces.
+
+ytb reads every video for you. Each channel becomes a feed you can scan in seconds, a one-page brief per
+talk, and insights: the ideas that hold across two or more talks, each claim linked to the moment it
+was said. Watch only the minutes that matter.
 
 ```
 video ─▶ transcript ─▶ brief ─┬─▶ feed.md       what's new, per refresh
@@ -23,20 +30,3 @@ that reads `AGENTS.md`). Needs [`uv`](https://docs.astral.sh/uv/).
 
 The agent triages videos and writes briefs, feed and insights. A script does every fetch and render:
 `.agents/skills/ytb/scripts/ytb.py`. The workflow itself is in `.agents/skills/ytb/SKILL.md`.
-
-## Layout
-
-```
-<channel>/channel.md     name, url, about
-<channel>/briefs/        one per video
-<channel>/feed.md        newest first
-<channel>/insights.md    topics → insights → cited claims
-<channel>/transcripts/   local only, never committed
-docs/                    generated site, never edit
-```
-
-## Rules
-
-- Channels are isolated: none cites another.
-- Every claim links to its timestamp in the video.
-- Transcripts stay local: the creators' words aren't republished.
