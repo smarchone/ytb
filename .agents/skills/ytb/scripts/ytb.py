@@ -342,7 +342,7 @@ main.wiki-page:has(.wiki.has-b){max-width:1600px}
 .side{display:none}
 .wiki.has-b .side{display:block;position:sticky;top:20px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:none}
 .side::-webkit-scrollbar{display:none}
-.bview{display:none}.bview.on{display:block;animation:ins-in .15s ease}
+.bview{display:none}.bview.on{display:block;animation:ins-in .15s ease}.bload{color:var(--faint);font-size:14px}
 .side .bhead{grid-template-columns:1fr 160px}.side .bhead h1{font-size:23px}.side .bnav{position:sticky;top:0;background:var(--bg);z-index:1;padding-top:2px}
 .bnav a.bclose{color:var(--dim)}
 .bnav .bact{display:flex;gap:18px;align-items:center}
@@ -645,8 +645,8 @@ def render_feed(days: list[dict], ins: dict, briefs: dict, slug: str = "") -> st
 
 def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
                  prev: tuple[str, str] | None = None, nxt: tuple[str, str] | None = None,
-                 known: set[str] | None = None, embed: bool = False) -> str:
-    """A brief as its own page, or (embed) as a view inside the channel page's right pane."""
+                 known: set[str] | None = None) -> str:
+    """A brief's own page. The channel page loads its .bbody into the brief column on demand."""
     text = body(path).strip()
     lines = text.splitlines()
     finding = ""
@@ -684,13 +684,9 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
     pub = nice_date(fm.get("published", "")) if fm.get("published") else ""
     mins = f"{fm['minutes']} min" if fm.get("minutes") else ""
     bmeta = " · ".join(x for x in (esc(speaker), esc(pub), esc(mins)) if x)
-    back = ("<a class=bclose href='#' aria-label='Close brief'>✕ Close</a>" if embed
-            else f"<a href='../{esc(ch_slug)}.html'>← {esc(ch_name)}</a>")
-    tab = (f"<a class=btab href='{esc(ch_slug)}/{esc(vid)}.html' target=_blank rel=noopener>Open in new tab ↗</a>"
-           if embed else "")
-    nav = (f"<nav class=bnav>{back}<span class=bact>{tab}"
-           + (f"<a class=ytb href='{esc(url)}' target=_blank rel=noopener>▶ Watch on YouTube ↗</a>" if url and not embed else "")
-           + "</span></nav>")  # side column: the thumbnail already opens YouTube
+    nav = (f"<nav class=bnav><a href='../{esc(ch_slug)}.html'>← {esc(ch_name)}</a><span class=bact>"
+           + (f"<a class=ytb href='{esc(url)}' target=_blank rel=noopener>▶ Watch on YouTube ↗</a>" if url else "")
+           + "</span></nav>")
     head = (f"<header class=bhead><div class=bh-main>"
             + (f"<div class=vtitle>{esc(vtitle)}</div>" if vtitle else "")
             + f"<h1>{inline(finding or vtitle)}</h1>"
@@ -762,25 +758,18 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
     except ValueError:
         feeds = []
     if feeds:
-        links = "".join(f"<a href='{'' if embed else '../' + esc(ch_slug) + '.html'}#{anchor(x)}'>{inline(x)}</a>" for x in feeds)
+        links = "".join(f"<a href='../{esc(ch_slug)}.html#{anchor(x)}'>{inline(x)}</a>" for x in feeds)
         sec_html.append(f"<section class=bsec><h2>Feeds into</h2><p class=bins>{links}</p></section>")
     pn = ""
-    if (prev or nxt) and not embed:  # side column: the list beside it already does newer/older
+    if prev or nxt:
         pn = "<nav class=bpn>"
         if prev:
-            pn += f"<a href='{bref(prev[0], embed)}'><small>← newer</small>{inline(prev[1])}</a>"
+            pn += f"<a href='{esc(prev[0])}.html'><small>← newer</small>{inline(prev[1])}</a>"
         if nxt:
-            pn += f"<a class=nx href='{bref(nxt[0], embed)}'><small>older →</small>{inline(nxt[1])}</a>"
+            pn += f"<a class=nx href='{esc(nxt[0])}.html'><small>older →</small>{inline(nxt[1])}</a>"
         pn += "</nav>"
-    inner = nav + head + "".join(sec_html) + pn
-    if embed:
-        return f"<article class=bview id='v-{esc(vid)}'>{inner}</article>"
+    inner = nav + f"<div class=bbody>{head}{''.join(sec_html)}</div>" + pn
     return page(finding or vtitle or ch_name, inner, wide=False, cls="brief", up="../", dated=False)
-
-
-def bref(vid: str, embed: bool, slug: str = "") -> str:
-    """Link to a brief: its view on the channel page (embed), else its own page."""
-    return f"#v-{esc(vid)}" if embed else (f"{esc(slug)}/" if slug else "") + f"{esc(vid)}.html"
 
 
 def tslug(name: str) -> str:
@@ -913,7 +902,7 @@ def render_loose(ins: dict) -> str:
             f"<ul class=points>{''.join(rows)}</ul></section>")
 
 
-def render_wiki(ins: dict, days: list[dict], briefs: dict, slug: str, bviews: list[str] = ()) -> str:
+def render_wiki(ins: dict, days: list[dict], briefs: dict, slug: str) -> str:
     views = [render_overview(ins, days, briefs, slug)]
     for t in ins["themes"]:
         views.append(render_topic(t, briefs))
@@ -921,7 +910,7 @@ def render_wiki(ins: dict, days: list[dict], briefs: dict, slug: str, bviews: li
     if ins["loose"]:
         views.append(render_loose(ins))
     return (f"<div class=wiki><details class=toc><summary>Contents</summary>{render_tree(ins)}</details>"
-            f"<div class=pane>{''.join(views)}</div><div class=split role=separator aria-orientation=vertical aria-label='Resize brief' title='Drag to resize · double-click to reset'></div><aside class=side aria-label=Brief>{''.join(bviews)}</aside></div>{WIKI_JS}")
+            f"<div class=pane>{''.join(views)}</div><div class=split role=separator aria-orientation=vertical aria-label='Resize brief' title='Drag to resize · double-click to reset'></div><aside class=side aria-label=Brief data-slug='{esc(slug)}'></aside></div>{WIKI_JS}")
 
 
 WIKI_JS = """<script>
@@ -931,9 +920,24 @@ wide=matchMedia('(min-width:861px)'),lastV='',lastB='';
 function syncToc(){toc.open=wide.matches}
 function parse(){var h=decodeURIComponent(location.hash.slice(1)).split('~'),a=h[0],b=h[1]||'';
 if(a.indexOf('v-')===0){b=a;a=''}return[a||'overview',b]}
+// A brief view is made on first open from the brief's own page (<slug>/<id>.html), then kept.
+function brief(id){var b=document.getElementById(id);if(b)return b.classList.contains('bview')?b:null;
+if(!/^v-[\\w-]{11}$/.test(id))return null;
+var vid=id.slice(2),slug=side.dataset.slug,url=slug+'/'+vid+'.html';
+b=document.createElement('article');b.className='bview';b.id=id;
+b.innerHTML="<nav class=bnav><a class=bclose href='#' aria-label='Close brief'>✕ Close</a><span class=bact>"
++"<a class=btab href='"+url+"' target=_blank rel=noopener>Open in new tab ↗</a></span></nav><p class=bload>Loading…</p>";
+side.appendChild(b);
+fetch(url).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(function(t){
+var d=new DOMParser().parseFromString(t,'text/html').querySelector('.bbody');if(!d)throw 0;
+d.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href'),pre='../'+slug+'.html#';
+if(h.indexOf(pre)===0)a.setAttribute('href','#'+h.slice(pre.length))});
+b.querySelector('.bload').replaceWith(d)}).catch(function(){
+b.querySelector('.bload').innerHTML="Couldn't load this brief. <a href='"+url+"' target=_blank rel=noopener>Open it in a new tab ↗</a>"});
+return b}
 function show(){var p=parse(),id=p[0],v=id&&document.getElementById(id);
 if(!v||!v.classList.contains('view')){v=document.getElementById('overview');id='overview'}
-var b=p[1]&&document.getElementById(p[1]);if(b&&!b.classList.contains('bview'))b=null;var bid=b?b.id:'';
+var b=p[1]?brief(p[1]):null,bid=b?b.id:'';
 document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x===v)});
 document.querySelectorAll('.bview').forEach(function(x){x.classList.toggle('on',x===b)});
 document.querySelectorAll('[data-b]').forEach(function(x){x.classList.toggle('cur',x.dataset.b===bid)});
@@ -1009,6 +1013,7 @@ def cmd_render(a) -> None:
     docs.mkdir(parents=True, exist_ok=True)
     (docs / "style.css").write_text(CSS)
     (docs / "favicon.svg").write_text(FAVICON)
+    (docs / ".nojekyll").write_text("")  # Pages' Jekyll drops files starting with "_", and video ids can
     cards = []
     latest: list[tuple] = []
     for ch in sorted(ROOT.glob("*/channel.md")):
@@ -1030,7 +1035,6 @@ def cmd_render(a) -> None:
                      f"{f'<span class=stats>updated {esc(updated)}</span>' if updated else ''}<a class=back href='index.html' aria-label='All channels'>←<span class=bt> All channels</span></a></h1>"
                      f"<p class=lede>{inline(lede)}</p></header>")
         brief_dir = docs / slug
-        bviews: list[str] = []
         if briefs:
             brief_dir.mkdir(parents=True, exist_ok=True)
             order = sorted((v for v, b in briefs.items() if b.get("path")),
@@ -1043,10 +1047,9 @@ def cmd_render(a) -> None:
                 nxt = (order[k + 1], title_of[order[k + 1]]) if k + 1 < len(order) else None
                 (brief_dir / f"{vid}.html").write_text(
                     render_brief(briefs[vid]["path"], briefs[vid].get("fm", {}), slug, name, prev, nxt, known))
-                bviews.append(render_brief(briefs[vid]["path"], briefs[vid].get("fm", {}), slug, name, prev, nxt, known, embed=True))
                 latest.append((briefs[vid]["published"], slug, name, vid, title_of[vid], briefs[vid]["fm"]))
         if ins["themes"]:
-            (docs / f"{slug}.html").write_text(page(name, head_html + render_wiki(ins, days, briefs, slug, bviews), cls="wiki-page"))
+            (docs / f"{slug}.html").write_text(page(name, head_html + render_wiki(ins, days, briefs, slug), cls="wiki-page"))
         else:
             (docs / f"{slug}.html").write_text(page(name, head_html + render_feed(days, ins, briefs, slug), wide=False))
 

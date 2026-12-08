@@ -118,7 +118,7 @@ main.wiki-page:has(.wiki.has-b){max-width:1600px}
 .side{display:none}
 .wiki.has-b .side{display:block;position:sticky;top:20px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:none}
 .side::-webkit-scrollbar{display:none}
-.bview{display:none}.bview.on{display:block;animation:ins-in .15s ease}
+.bview{display:none}.bview.on{display:block;animation:ins-in .15s ease}.bload{color:var(--faint);font-size:14px}
 .side .bhead{grid-template-columns:1fr 160px}.side .bhead h1{font-size:23px}.side .bnav{position:sticky;top:0;background:var(--bg);z-index:1;padding-top:2px}
 .bnav a.bclose{color:var(--dim)}
 .bnav .bact{display:flex;gap:18px;align-items:center}
