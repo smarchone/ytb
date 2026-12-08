@@ -331,6 +331,24 @@ footer .heart{color:#d9534f;margin:0 2px}footer a.gh{color:var(--faint);margin-l
 }
 main.wiki-page{max-width:1160px;padding-top:28px}
 .wiki{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 56px;margin-top:24px;align-items:start}
+main.wiki-page:has(.wiki.has-b){max-width:1600px}
+.wiki.has-b{grid-template-columns:250px minmax(0,1fr) 24px var(--bw,minmax(0,1fr));gap:0 12px}
+.wiki.has-b .pane{margin-left:28px}
+.split{display:none}
+.wiki.has-b .split{display:block;position:sticky;top:20px;height:calc(100vh - 80px);cursor:col-resize;touch-action:none}
+.split::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:1px;background:var(--line);transition:background .15s,width .15s}
+.split:hover::before,.wiki.drag .split::before{background:var(--accent);width:3px;left:10px}
+.wiki.drag{user-select:none;cursor:col-resize}
+.side{display:none}
+.wiki.has-b .side{display:block;position:sticky;top:20px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}
+.bview{display:none}.bview.on{display:block;animation:ins-in .15s ease}
+.side .bhead{grid-template-columns:1fr 160px}.side .bhead h1{font-size:23px}.side .bnav{position:sticky;top:0;background:var(--bg);z-index:1;padding-top:2px}
+.bnav a.bclose{color:var(--dim)}
+.bnav .bact{display:flex;gap:18px;align-items:center}
+.rc a.row.cur{background:var(--accent-soft);box-shadow:-8px 0 0 var(--accent-soft),8px 0 0 var(--accent-soft)}.rc a.row.cur .f{color:var(--accent)}
+@media (max-width:1180px){.wiki.has-b{grid-template-columns:250px minmax(0,1fr)}.wiki.has-b .pane,.wiki.has-b .split{display:none}
+  .wiki.has-b .side{position:static;max-height:none;overflow:visible;padding:0;border:0}}
 details.toc{position:sticky;top:20px;max-height:calc(100vh - 90px);overflow-y:auto;scrollbar-width:none}
 details.toc::-webkit-scrollbar{display:none}
 details.toc>summary{display:none}
@@ -342,8 +360,9 @@ details.toc>summary{display:none}
 .tree .tn-home{font-weight:550;color:var(--fg);margin-bottom:10px}
 .tree .tn-home span{margin-left:8px;font-weight:400}
 .tn-topic{margin:0 0 12px}
-.tree .tn-t{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--faint);display:flex;justify-content:space-between}
-.tree .tn-t span{margin:0}
+.tree .tn-t{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--faint);display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.tree .tn-t .tn-n{overflow:hidden;text-overflow:ellipsis}
+.tree .tn-t span{margin:0}.tree .tn-t span:last-child{flex:none}
 .tree ul{list-style:none;margin:2px 0 0;padding:0 0 0 10px;border-left:1px solid var(--line);margin-left:10px}
 .tree ul a{padding:4px 10px}
 .view{display:none;max-width:70ch;animation:ins-in .15s ease}.view.on{display:block}
@@ -355,30 +374,28 @@ details.toc>summary{display:none}
 .take b{display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:2px}
 .asec{margin:30px 0 0}
 .asec h2{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
-ul.ev{list-style:none;margin:0;padding:0}
-.evi{display:grid;grid-template-columns:120px 1fr;gap:0 16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.evi:first-child{padding-top:4px}
-.evt{display:block}.evt:hover{text-decoration:none;filter:brightness(1.1)}
-.evb{min-width:0}
-.evb .f{font-size:15px;line-height:1.4;font-weight:550}.evb .f a{color:var(--fg)}.evb .f a:hover{color:var(--head)}
-.evb .m{font-size:12.5px;color:var(--faint);margin-top:2px}
-.claim{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--fg)}.claim .t{margin-left:4px}
-.claim.ten{border-left:2px solid var(--warn);padding-left:10px;color:var(--dim)}.claim.ten b{color:var(--warn);font-weight:600}
+ul.evl{list-style:none;margin:0;padding:0}
+ul.evl li{position:relative;padding:5px 0 5px 16px;font-size:15px;line-height:1.55;color:var(--fg)}
+ul.evl li::before{content:'';position:absolute;left:2px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--faint)}
+ul.evl li.ten{color:var(--dim)}ul.evl li.ten::before{background:var(--warn)}ul.evl li.ten b{color:var(--warn);font-weight:600;margin-right:2px}
+.asec.rc{margin:34px 0 0}
+ul.evl a.eb{color:var(--faint);margin-left:2px}ul.evl a.eb:hover,ul.evl a.eb.cur{color:var(--accent);text-decoration:none}
 ul.tlist{list-style:none;padding:0;margin:0}
-ul.tlist li{padding:14px 0;border-bottom:1px solid var(--line)}ul.tlist li>a{font-size:16px;font-weight:550}
-ul.tlist p{margin:4px 0 0;color:var(--dim);font-size:14.5px}
+ul.tlist li{padding:18px 0;border-bottom:1px solid var(--line)}ul.tlist li>a.th{font-size:17px;font-weight:600;color:var(--head)}ul.tlist li>a.th:hover{color:var(--accent);text-decoration:none}
+ul.tlist .stats{font:12px var(--mono);color:var(--faint);margin:3px 0 0}ul.tlist .stats .tw{color:var(--warn)}
+ul.tlist p{margin:8px 0 0;color:var(--dim);font-size:14.5px;line-height:1.6}
+ul.tlist .tk{color:var(--fg)}
 .rc{margin:0 0 30px}.rc .day{margin:0 0 6px}
 .rc .changes{margin:0 0 8px}.rc .changes li{gap:0}.rc .changes .tag{flex:none;width:70px;text-align:center}.rc .changes li a{flex:none;margin-right:5px}
 .rc a.row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:var(--fg)}
 .rc a.row:hover{text-decoration:none}.rc a.row:hover .f{color:var(--head)}
 .rc .f{font-size:15px;line-height:1.4;font-weight:550}.rc .m{font-size:12.5px;color:var(--faint);margin-top:2px}
 @media (max-width:860px){
-  .wiki{grid-template-columns:1fr;margin-top:16px}
+  .wiki,.wiki.has-b{grid-template-columns:1fr;margin-top:16px}
   details.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:10px;padding:4px 8px;margin-bottom:22px}
   details.toc>summary{display:block;cursor:pointer;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim);padding:8px 4px}
   details.toc[open]>summary{margin-bottom:6px}
   .vh{font-size:23px}
-  .evi{grid-template-columns:88px 1fr;gap:0 12px}
 }
 """
 
@@ -628,7 +645,8 @@ def render_feed(days: list[dict], ins: dict, briefs: dict, slug: str = "") -> st
 
 def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
                  prev: tuple[str, str] | None = None, nxt: tuple[str, str] | None = None,
-                 known: set[str] | None = None) -> str:
+                 known: set[str] | None = None, embed: bool = False) -> str:
+    """A brief as its own page, or (embed) as a view inside the channel page's right pane."""
     text = body(path).strip()
     lines = text.splitlines()
     finding = ""
@@ -666,9 +684,13 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
     pub = nice_date(fm.get("published", "")) if fm.get("published") else ""
     mins = f"{fm['minutes']} min" if fm.get("minutes") else ""
     bmeta = " · ".join(x for x in (esc(speaker), esc(pub), esc(mins)) if x)
-    nav = (f"<nav class=bnav><a href='../{esc(ch_slug)}.html'>← {esc(ch_name)}</a>"
-           + (f"<a class=ytb href='{esc(url)}' target=_blank rel=noopener>▶ Watch on YouTube ↗</a>" if url else "")
-           + "</nav>")
+    back = ("<a class=bclose href='#' aria-label='Close brief'>✕ Close</a>" if embed
+            else f"<a href='../{esc(ch_slug)}.html'>← {esc(ch_name)}</a>")
+    tab = (f"<a class=btab href='{esc(ch_slug)}/{esc(vid)}.html' target=_blank rel=noopener>Open in new tab ↗</a>"
+           if embed else "")
+    nav = (f"<nav class=bnav>{back}<span class=bact>{tab}"
+           + (f"<a class=ytb href='{esc(url)}' target=_blank rel=noopener>▶ Watch on YouTube ↗</a>" if url and not embed else "")
+           + "</span></nav>")  # side column: the thumbnail already opens YouTube
     head = (f"<header class=bhead><div class=bh-main>"
             + (f"<div class=vtitle>{esc(vtitle)}</div>" if vtitle else "")
             + f"<h1>{inline(finding or vtitle)}</h1>"
@@ -740,17 +762,25 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
     except ValueError:
         feeds = []
     if feeds:
-        links = "".join(f"<a href='../{esc(ch_slug)}.html#{anchor(x)}'>{inline(x)}</a>" for x in feeds)
+        links = "".join(f"<a href='{'' if embed else '../' + esc(ch_slug) + '.html'}#{anchor(x)}'>{inline(x)}</a>" for x in feeds)
         sec_html.append(f"<section class=bsec><h2>Feeds into</h2><p class=bins>{links}</p></section>")
     pn = ""
-    if prev or nxt:
+    if (prev or nxt) and not embed:  # side column: the list beside it already does newer/older
         pn = "<nav class=bpn>"
         if prev:
-            pn += f"<a href='{esc(prev[0])}.html'><small>← newer</small>{inline(prev[1])}</a>"
+            pn += f"<a href='{bref(prev[0], embed)}'><small>← newer</small>{inline(prev[1])}</a>"
         if nxt:
-            pn += f"<a class=nx href='{esc(nxt[0])}.html'><small>older →</small>{inline(nxt[1])}</a>"
+            pn += f"<a class=nx href='{bref(nxt[0], embed)}'><small>older →</small>{inline(nxt[1])}</a>"
         pn += "</nav>"
-    return page(finding or vtitle or ch_name, nav + head + "".join(sec_html) + pn, wide=False, cls="brief", up="../", dated=False)
+    inner = nav + head + "".join(sec_html) + pn
+    if embed:
+        return f"<article class=bview id='v-{esc(vid)}'>{inner}</article>"
+    return page(finding or vtitle or ch_name, inner, wide=False, cls="brief", up="../", dated=False)
+
+
+def bref(vid: str, embed: bool, slug: str = "") -> str:
+    """Link to a brief: its view on the channel page (embed), else its own page."""
+    return f"#v-{esc(vid)}" if embed else (f"{esc(slug)}/" if slug else "") + f"{esc(vid)}.html"
 
 
 def tslug(name: str) -> str:
@@ -770,32 +800,12 @@ def evidence(lines: list[str], kind: str, groups: dict, order: list) -> None:
         groups[key]["claims"].append((kind, inline(txt[:1].upper() + txt[1:]), chip))
 
 
-def ev_entry(key: str, g: dict, briefs: dict, slug: str) -> str:
-    """One talk: thumbnail, title (→ brief), speaker · date · length, then what it says here."""
-    br = briefs.get(key, {})
-    fm = br.get("fm", {})
-    talk = fm.get("title", "").partition(" — ")[0]
-    mins = f"{fm['minutes']} min" if fm.get("minutes") else ""
-    by = " · ".join(esc(x) for x in (fm.get("speaker", "") or g["who"], nice_date(br.get("published", "")), mins) if x)
-    href = f"{esc(slug)}/{key}.html" if br.get("path") else ""
-    title = f"<a href='{href}'>{esc(talk)}</a>" if href and talk else esc(talk or g["who"])
-    th = thumb(key, "").replace("<a ", "<span ").replace("</a>", "</span>") if br else ""
-    if href and th:
-        th = f"<a class=evt href='{href}' tabindex=-1 aria-hidden=true>{th}</a>"
-    claims = "".join(f"<p class='claim{' ten' if k == 'ten' else ''}'>"
-                     + ("<b>Counterpoint:</b> " if k == "ten" else "") + f"{c}{(' ' + ch) if ch else ''}</p>"
-                     for k, c, ch in g["claims"])
-    ten = " ten" if g["claims"] and all(k == "ten" for k, _, _ in g["claims"]) else ""
-    return (f"<li class='evi{ten}'>{th}<div class=evb><div class=f>{title}</div>"
-            + (f"<div class=m>{by}</div>" if by else "") + claims + "</div></li>")
-
-
 def render_tree(ins: dict) -> str:
     rows = ["<a class=tn-home href='#overview' data-v=overview>Feed</a>"]
     for t in ins["themes"]:
         kids = "".join(f"<li><a href='#{anchor(i['head'])}' data-v='{anchor(i['head'])}'>{inline(i['head'])}</a></li>"
                        for i in t["items"])
-        rows.append(f"<div class=tn-topic><a class=tn-t href='#{tslug(t['name'])}' data-v='{tslug(t['name'])}'>{esc(t['name'])}"
+        rows.append(f"<div class=tn-topic><a class=tn-t href='#{tslug(t['name'])}' data-v='{tslug(t['name'])}' title='{esc(t['name'])}'><span class=tn-n>{esc(t['name'])}</span>"
                     f"<span>{len(t['items'])}</span></a><ul>{kids}</ul></div>")
     if ins["loose"]:
         rows.append(f"<a class=tn-home href='#loose' data-v=loose>Not yet connected <span>{len(ins['loose'])}</span></a>")
@@ -804,37 +814,48 @@ def render_tree(ins: dict) -> str:
 
 def render_overview(ins: dict, days: list[dict], briefs: dict, slug: str) -> str:
     out = ["<section class=view id=overview><h1 class=vh>Feed</h1>"]
+    rows, seen = [], set()
     for day in days:
-        parts = [p.strip() for p in day["head"].split("·")]
-        rest = [x for x in parts[1:] if not re.search(r"skipped|failed", x, re.I)]
-        out.append(f"<div class=rc><h2 class=day>Added {esc(nice_date(parts[0]))}"
-                   f"{(' · ' + esc(' · '.join(rest))) if rest else ''}</h2>")
-        rows = []
         for it in day["items"]:
             m = re.match(r"\[(.+?)\]\((https?://[^)]+)\)\s*(?:·\s*(.+))?", it["head"])
             title, url, mins = (m.group(1), m.group(2), m.group(3) or "") if m else (it["head"], "", "")
             talk, _, who = title.partition(" — ")
             vid = vid_of(url)
+            if vid in seen:
+                continue
+            seen.add(vid)
             br = briefs.get(vid, {})
-            href = f"{slug}/{vid}.html" if br.get("path") else url
+            href = f"#v-{vid}" if br.get("path") else url
             pub = nice_date(br.get("published", "")) if br.get("published") else ""
             length = re.sub(r"\s*min$", " min", mins.strip())
             by = " · ".join(esc(x) for x in (who, pub, length) if x)
-            rows.append(f"<a class=row href='{esc(href)}'>{thumb(vid, '').replace('<a ', '<span ').replace('</a>', '</span>')}"
-                        f"<div><div class=f>{esc(talk)}</div><div class=m>{by}</div></div></a>")
-        out.append(f"<div class=rows>{''.join(rows)}</div></div>")
+            rows.append((br.get("published", ""), len(rows),
+                         f"<a class=row href='{esc(href)}'{f' data-b=v-{vid}' if br.get('path') else ''}>{thumb(vid, '').replace('<a ', '<span ').replace('</a>', '</span>')}"
+                         f"<div><div class=f>{esc(talk)}</div><div class=m>{by}</div></div></a>"))
+    rows.sort(key=lambda r: (r[0], -r[1]), reverse=True)  # newest published first; ties keep feed order
+    out.append(f"<div class=rc><div class=rows>{''.join(r[2] for r in rows)}</div></div>")
     return "".join(out) + "</section>"
 
 
-def render_topic(t: dict) -> str:
-    rows = []
+def render_topic(t: dict, briefs: dict) -> str:
+    """A topic: totals, then each insight with one paragraph: its why, ending on the takeaway."""
+    rows, all_v = [], set()
     for i in t["items"]:
-        n = len(i["talks"])
-        rows.append(f"<li><a href='#{anchor(i['head'])}'>{inline(i['head'])}</a>"
-                    f"<span class=stats> · {n} talk{'s' if n != 1 else ''}</span>"
-                    + (f"<p>{inline(i['sowhat'])}</p>" if i["sowhat"] else "") + "</li>")
+        vids = list(dict.fromkeys(v for v in (vid_of(LINK.search(x).group(2)) if LINK.search(x) else ""
+                                               for x in i["talks"] + i["tension"]) if v))
+        all_v.update(vids)
+        n, nt = len(i["talks"]), len(i["tension"])
+        why = " ".join(i["why"])
+        rows.append(f"<li><a class=th href='#{anchor(i['head'])}'>{inline(i['head'])}</a>"
+                    f"<div class=stats>{n} talk{'s' if n != 1 else ''}"
+                    + (f" · <span class=tw>{nt} counterpoint{'s' if nt != 1 else ''}</span>" if nt else "") + "</div>"
+                    + (f"<p class=why>{inline(why)}"
+                       + (f" <span class=tk>{inline(i['sowhat'])}</span>" if i["sowhat"] else "") + "</p>"
+                       if why or i["sowhat"] else "") + "</li>")
+    ni = len(t["items"])
+    sub = f"{ni} insight{'s' if ni != 1 else ''} · {len(all_v)} talk{'s' if len(all_v) != 1 else ''}"
     return (f"<section class=view id='{tslug(t['name'])}'><div class=crumb>Topic</div>"
-            f"<h1 class=vh>{esc(t['name'])}</h1><ul class=tlist>{''.join(rows)}</ul></section>")
+            f"<h1 class=vh>{esc(t['name'])}</h1><p class=vsub>{sub}</p><ul class=tlist>{''.join(rows)}</ul></section>")
 
 
 def render_article(t: dict, i: dict, briefs: dict, slug: str) -> str:
@@ -849,14 +870,33 @@ def render_article(t: dict, i: dict, briefs: dict, slug: str) -> str:
     for v in extra:
         groups[v] = {"who": "", "claims": []}
         order.append(v)
-    ev = [ev_entry(k, groups[k], briefs, slug) for k in order]
+    # Evidence: every claim, in the insight's order. Videos: the talks behind them, newest first.
+    claims = []
+    for k in order:
+        br = briefs.get(k, {})
+        link = (f"&nbsp;<a class=eb href='#v-{esc(k)}' data-b=v-{esc(k)} title='Brief: {esc(br['fm'].get('title', ''))}' aria-label='Open brief'>→</a>"
+                if br.get("path") else "")
+        for kind, c, _ in groups[k]["claims"]:
+            claims.append(f"<li class='{'ten' if kind == 'ten' else ''}'>"
+                          + ("<b>Counterpoint</b> " if kind == "ten" else "") + c + link + "</li>")
+    vids = sorted((k for k in order if briefs.get(k, {}).get("path")),
+                  key=lambda v: (briefs[v]["published"], v), reverse=True)
+    rows = []
+    for v in vids:
+        fm = briefs[v]["fm"]
+        talk = fm.get("title", "").partition(" — ")[0]
+        mins = f"{fm['minutes']} min" if fm.get("minutes") else ""
+        by = " · ".join(esc(x) for x in (fm.get("speaker", ""), nice_date(briefs[v]["published"]), mins) if x)
+        rows.append(f"<a class=row href='#v-{esc(v)}' data-b=v-{esc(v)}>{thumb(v, '').replace('<a ', '<span ').replace('</a>', '</span>')}"
+                    f"<div><div class=f>{esc(talk)}</div><div class=m>{by}</div></div></a>")
     see = "".join(f"<p class=see>See also: {inline(x)}</p>" for x in i["see"])
     return (f"<article class=view id='{anchor(i['head'])}'>"
             f"<div class=crumb><a href='#{tslug(t['name'])}'>{esc(t['name'])}</a> · {n} talk{'s' if n != 1 else ''}</div>"
             f"<h1 class=vh>{inline(i['head'])}</h1>"
             + (f"<p class=why>{inline(why)}</p>" if why else "")
             + (f"<div class=take><b>Takeaway</b>{inline(i['sowhat'])}</div>" if i["sowhat"] else "")
-            + (f"<section class=asec><h2>Evidence · {len(ev)} talk{'s' if len(ev) != 1 else ''}</h2><ul class=ev>{''.join(ev)}</ul></section>" if ev else "")
+            + (f"<section class=asec><h2>Evidence · {len(claims)}</h2><ul class=evl>{''.join(claims)}</ul></section>" if claims else "")
+            + (f"<section class='asec rc'><h2>Videos · {len(rows)}</h2><div class=rows>{''.join(rows)}</div></section>" if rows else "")
             + see
             + "</article>")
 
@@ -873,26 +913,55 @@ def render_loose(ins: dict) -> str:
             f"<ul class=points>{''.join(rows)}</ul></section>")
 
 
-def render_wiki(ins: dict, days: list[dict], briefs: dict, slug: str) -> str:
+def render_wiki(ins: dict, days: list[dict], briefs: dict, slug: str, bviews: list[str] = ()) -> str:
     views = [render_overview(ins, days, briefs, slug)]
     for t in ins["themes"]:
-        views.append(render_topic(t))
+        views.append(render_topic(t, briefs))
         views += [render_article(t, i, briefs, slug) for i in t["items"]]
     if ins["loose"]:
         views.append(render_loose(ins))
     return (f"<div class=wiki><details class=toc><summary>Contents</summary>{render_tree(ins)}</details>"
-            f"<div class=pane>{''.join(views)}</div></div>{WIKI_JS}")
+            f"<div class=pane>{''.join(views)}</div><div class=split role=separator aria-orientation=vertical aria-label='Resize brief' title='Drag to resize · double-click to reset'></div><aside class=side aria-label=Brief>{''.join(bviews)}</aside></div>{WIKI_JS}")
 
 
 WIKI_JS = """<script>
-var toc=document.querySelector('details.toc'),wide=matchMedia('(min-width:861px)');
+// Hash is '<view>' or '<view>~v-<video>': the middle column shows the view, the right one the brief.
+var toc=document.querySelector('details.toc'),wiki=document.querySelector('.wiki'),side=document.querySelector('.side'),
+wide=matchMedia('(min-width:861px)'),lastV='',lastB='';
 function syncToc(){toc.open=wide.matches}
-function show(){var id=location.hash.slice(1),v=id&&document.getElementById(id);
+function parse(){var h=decodeURIComponent(location.hash.slice(1)).split('~'),a=h[0],b=h[1]||'';
+if(a.indexOf('v-')===0){b=a;a=''}return[a||'overview',b]}
+function show(){var p=parse(),id=p[0],v=id&&document.getElementById(id);
 if(!v||!v.classList.contains('view')){v=document.getElementById('overview');id='overview'}
+var b=p[1]&&document.getElementById(p[1]);if(b&&!b.classList.contains('bview'))b=null;var bid=b?b.id:'';
 document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x===v)});
+document.querySelectorAll('.bview').forEach(function(x){x.classList.toggle('on',x===b)});
+document.querySelectorAll('[data-b]').forEach(function(x){x.classList.toggle('cur',x.dataset.b===bid)});
 document.querySelectorAll('.tree a').forEach(function(a){a.classList.toggle('on',a.dataset.v===id)});
+wiki.classList.toggle('has-b',!!b);
 if(!wide.matches)toc.open=false;
-window.scrollTo(0,0)}
+if(id!==lastV||(bid&&bid!==lastB&&getComputedStyle(side).position!=='sticky'))window.scrollTo(0,0);
+if(bid!==lastB)side.scrollTop=0;
+lastV=id;lastB=bid}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||!wiki.contains(a))return;
+var h=a.getAttribute('href').slice(1),cur=parse();
+if(a.classList.contains('bclose')){e.preventDefault();location.hash=cur[0]}
+else if(h.indexOf('v-')===0){e.preventDefault();location.hash=cur[0]+'~'+h}
+else if(a.closest('.bview')){e.preventDefault();location.hash=h+'~'+cur[1]}
+// Brief open and switching view: stay in three columns, showing the new view's first video (else keep the brief).
+else if(cur[1]){var t=document.getElementById(h);if(!t||!t.classList.contains('view'))return;e.preventDefault();
+var f=t.querySelector('a[href^="#v-"]');location.hash=h+'~'+(f?f.getAttribute('href').slice(1):cur[1])}});
+// Drag the divider to size the brief column; the width is remembered, double-click resets it.
+var split=document.querySelector('.split'),BW='ytb-bw';
+function setBw(w){if(w)wiki.style.setProperty('--bw',w+'px');else wiki.style.removeProperty('--bw')}
+try{setBw(+localStorage.getItem(BW)||0)}catch(e){}
+split.addEventListener('pointerdown',function(e){e.preventDefault();split.setPointerCapture(e.pointerId);wiki.classList.add('drag')});
+split.addEventListener('pointermove',function(e){if(!wiki.classList.contains('drag'))return;
+var r=wiki.getBoundingClientRect(),z=r.width/wiki.offsetWidth||1,max=wiki.offsetWidth-250-28-24-36-320; // z: page zoom
+setBw(Math.round(Math.max(320,Math.min(max,(r.right-e.clientX)/z-24))))}); // 24 = half the handle + gap
+split.addEventListener('pointerup',function(){wiki.classList.remove('drag');
+try{localStorage.setItem(BW,parseInt(wiki.style.getPropertyValue('--bw'))||'')}catch(e){}});
+split.addEventListener('dblclick',function(){setBw(0);try{localStorage.removeItem(BW)}catch(e){}});
 wide.addEventListener('change',syncToc);addEventListener('hashchange',show);syncToc();show();
 </script>"""
 
@@ -961,6 +1030,7 @@ def cmd_render(a) -> None:
                      f"{f'<span class=stats>updated {esc(updated)}</span>' if updated else ''}<a class=back href='index.html' aria-label='All channels'>←<span class=bt> All channels</span></a></h1>"
                      f"<p class=lede>{inline(lede)}</p></header>")
         brief_dir = docs / slug
+        bviews: list[str] = []
         if briefs:
             brief_dir.mkdir(parents=True, exist_ok=True)
             order = sorted((v for v, b in briefs.items() if b.get("path")),
@@ -973,9 +1043,10 @@ def cmd_render(a) -> None:
                 nxt = (order[k + 1], title_of[order[k + 1]]) if k + 1 < len(order) else None
                 (brief_dir / f"{vid}.html").write_text(
                     render_brief(briefs[vid]["path"], briefs[vid].get("fm", {}), slug, name, prev, nxt, known))
+                bviews.append(render_brief(briefs[vid]["path"], briefs[vid].get("fm", {}), slug, name, prev, nxt, known, embed=True))
                 latest.append((briefs[vid]["published"], slug, name, vid, title_of[vid], briefs[vid]["fm"]))
         if ins["themes"]:
-            (docs / f"{slug}.html").write_text(page(name, head_html + render_wiki(ins, days, briefs, slug), cls="wiki-page"))
+            (docs / f"{slug}.html").write_text(page(name, head_html + render_wiki(ins, days, briefs, slug, bviews), cls="wiki-page"))
         else:
             (docs / f"{slug}.html").write_text(page(name, head_html + render_feed(days, ins, briefs, slug), wide=False))
 
