@@ -40,8 +40,8 @@ Trade-off: <one line>. Failure mode: <one line>.
 - **#<claim> · <study | own data | demo | benchmark>:** <the fact or number> [▶ m:ss](...)
 
 ## Takeaways
-- <a reframe: "X, **which** means Y">
-- **<Verb>** <an action the talk suggests>
+- <a reframe: "X, which means Y">
+- <Verb> <an action the talk suggests>
 ```
 
 ## Rules per part
@@ -55,7 +55,7 @@ Trade-off: <one line>. Failure mode: <one line>.
 | Concepts | term: meaning (#n) | Only terms the claims use; each points to the claim it serves. |
 | How it works | ≤ 3-line flow + 2 lines | Skip it when the talk has no mechanism. |
 | Evidence | **#n · kind:** fact ▶ | Each line backs a numbered claim. Kinds: study, own data, demo, benchmark. A claim with no line here was only asserted. |
-| Takeaways | one line each | Either a reframe ("which means") or an action starting with a **bold verb**. No facts: those belong in Claims or Evidence. |
+| Takeaways | one line each | Either a reframe ("which means") or an action starting with a verb. Plain text, no bold. No facts: those belong in Claims or Evidence. |
 
 - **No caps, no padding.** A thin talk gets a thin brief. Drop How it works or Evidence when empty.
 - **Each claim and takeaway stands alone.** Insights quote them one at a time, so name the subject

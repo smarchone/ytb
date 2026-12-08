@@ -223,11 +223,11 @@ def cmd_pending(a) -> None:
 # ---------- render: parse feed.md / insights.md into entries, lay them out for scanning ----------
 
 CSS = """
-:root{--bg:#fbfaf7;--card:#fff;--surf:#f2efe8;--line:#e7e4dc;--fg:#2b2a27;--dim:#6b6860;--faint:#9a968c;--head:#141310;
+:root{--bg:#fbfaf7;--card:#fff;--surf:#f2efe8;--line:#e7e4dc;--fg:#3f3d38;--dim:#5c5952;--faint:#8f8b81;--head:#33312c;
 --accent:#3d4fd6;--accent-soft:#eef0fd;--new:#1f7a4d;--new-soft:#e6f4ec;--warn:#a2620b;--warn-soft:#fbf1e1;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--surf:#181a20;--line:#262830;--fg:#d3d5db;--dim:#959aa5;--faint:#6c717c;
---head:#f1f2f5;--accent:#9fabff;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--surf:#181a20;--line:#262830;--fg:#b8bbc3;--dim:#a2a6af;--faint:#767b86;
+--head:#c8cbd2;--accent:#8e99e0;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}}
 *{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0;height:100%;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.tier-1::-webkit-scrollbar,.tier-2::-webkit-scrollbar,.tier-3::-webkit-scrollbar{display:none}html{zoom:.88}@media (max-width:560px){html{zoom:.96}}
 body{font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 main{max-width:720px;margin:0 auto;padding:40px 20px 96px}
@@ -276,14 +276,13 @@ header.ch .lede{font-size:15px;line-height:1.5;color:var(--dim);margin:0;max-wid
 .vopen{padding:16px 0;border-bottom:1px solid var(--line)}
 .vopen:first-of-type{padding-top:6px}
 .dayitems .vopen:last-child{border-bottom:0}
-.vopen .top{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center;background:var(--surf);padding:10px 12px;border-radius:10px}
+.vopen .top{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center}
 .vopen .main{min-width:0}
 .vopen h3{font-size:16.5px;line-height:1.35;margin:0;color:var(--fg);font-weight:550;letter-spacing:-.01em}
 .vopen h3 a{color:inherit}.vopen h3 a:hover{color:var(--head);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
-.vopen .body{margin-top:10px;padding:0 4px}
-main.brief{--head:#33312c;--fg:#3f3d38;--dim:#5c5952}
-@media (prefers-color-scheme:dark){main.brief{--head:#c8cbd2;--fg:#b8bbc3;--dim:#a2a6af;--accent:#8e99e0}}
-main.brief b{font-weight:550}
+.vopen .body{margin-top:10px;padding-left:128px}
+@media (max-width:740px){.vopen .body{padding-left:0}}
+main b{font-weight:550}
 .bnav{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--dim);margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .bnav a{color:var(--dim)}.bnav a:hover{color:var(--head);text-decoration:none}.bnav a.ytb{color:var(--accent)}
 .bhead{display:grid;grid-template-columns:1fr 210px;gap:16px 24px;align-items:center;margin:0 0 22px}
@@ -293,7 +292,19 @@ main.brief b{font-weight:550}
 .bhead .bmeta{font:13px var(--mono);color:var(--faint);margin:0}
 .bhead .thumb{border-radius:9px}
 @media (max-width:600px){.bhead{grid-template-columns:1fr;gap:14px}.bhead .thumb{max-width:280px}}
-.bpitch{font-size:16.5px;line-height:1.65;color:var(--fg);margin:0 0 28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.bpitch{font-size:16.5px;line-height:1.65;color:var(--dim);margin:0 0 28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.bpitch .lead{color:var(--head)}
+.bhead .vtitle{font:500 13.5px var(--sans)}
+.bins{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:baseline;font-size:14px;color:var(--dim);margin:0}
+.bins a{background:var(--accent-soft);padding:2px 9px;border-radius:6px}
+.bpn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:44px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.bpn a{display:block;color:var(--dim);font-size:14.5px;line-height:1.45}.bpn a:hover{color:var(--head);text-decoration:none}
+.bpn small{display:block;font:12px var(--mono);color:var(--faint);margin-bottom:4px}
+.bpn .nx{text-align:right;grid-column:2}
+.latest{margin:28px 0 0}.latest h2{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px}
+.latest a.row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:var(--fg)}
+.latest a.row:hover{text-decoration:none}.latest a.row:hover .f{color:var(--head)}
+.latest .f{font-size:14.5px;line-height:1.4;font-weight:550}.latest .m{font-size:12.5px;color:var(--faint);margin-top:2px}
 .bsec{margin:28px 0 0}
 .bsec h2{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
 ol.claims{padding-left:22px;margin:0}
@@ -332,8 +343,8 @@ details.loose{margin-top:20px}details.loose summary{cursor:pointer;color:var(--d
 .chan:hover{border-color:var(--accent);text-decoration:none}
 .chan .name{font-size:20px;font-weight:700;color:var(--head)}
 .chan .lede{font-size:16px;margin:6px 0 12px;color:var(--fg)}
-.chan ol{margin:0 0 12px;padding-left:20px;color:var(--fg);font-size:15px}.chan ol li{margin:4px 0}
 footer{margin-top:72px;font:12px var(--mono);color:var(--faint)}
+footer .heart{color:#d9534f;margin:0 2px}footer a.gh{color:var(--faint);margin-left:8px;display:inline-flex;align-items:center;gap:5px;vertical-align:-2px}footer a.gh:hover{text-decoration:none}footer a.gh:hover{color:var(--head)}
 @media (max-width:1060px){
   main.wide{padding-bottom:80px}
   .tiers{grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:20px 32px;overflow:visible;align-items:start}
@@ -398,7 +409,7 @@ def vid_of(url: str) -> str:
 def thumb(vid: str, url: str, length: str = "", cls: str = "thumb") -> str:
     if not vid:
         return ""
-    ln = f"<span class=len>{esc(length)}</span>" if length else ""
+    ln = ""  # length lives in the meta line; a badge covers the thumbnail's own text
     return (f"<a class={cls} href='{esc(url)}' target=_blank rel=noopener tabindex=-1 aria-hidden=true>"
             f"<img loading=lazy alt='' src='https://i.ytimg.com/vi/{vid}/mqdefault.jpg'>{ln}</a>")
 
@@ -424,6 +435,14 @@ def lead_sentence(p: str) -> str:
     if not m:
         return inline(p)
     return f"<b>{inline(m.group(1))}</b>{inline(m.group(2) or '')}"
+
+
+def pitch_html(p: str) -> str:
+    """Brief pitch: the first sentence a shade brighter, so the paragraph has a way in."""
+    m = re.match(r"(.+?[.!?])(\s+.*)?$", p, re.S)
+    if not m:
+        return inline(p)
+    return f"<span class=lead>{inline(m.group(1))}</span>{inline(m.group(2) or '')}"
 
 
 def dots(n: int, top: int = 5) -> str:
@@ -551,7 +570,8 @@ def render_feed(days: list[dict], ins: dict, briefs: dict, slug: str = "") -> st
     out = ["<div class='only hide'><span>Talks for <b></b></span><button type=button id=clr>✕ Show all</button></div>"]
     for day in days:
         parts = [p.strip() for p in day["head"].split("·")]
-        out.append(f"<div class=day>{esc(' · '.join([nice_date(parts[0])] + parts[1:]))}</div><div class=dayitems>")
+        parts = [nice_date(parts[0])] + [x for x in parts[1:] if not re.search(r"skipped|failed", x, re.I)]
+        out.append(f"<div class=day>{esc(' · '.join(parts))}</div><div class=dayitems>")
         for it in day["items"]:
             m = re.match(r"\[(.+?)\]\((https?://[^)]+)\)\s*(?:·\s*(.+))?", it["head"])
             title, url, mins = (m.group(1), m.group(2), m.group(3) or "") if m else (it["head"], "", "")
@@ -566,9 +586,9 @@ def render_feed(days: list[dict], ins: dict, briefs: dict, slug: str = "") -> st
             else:
                 h = esc(talk)
             pub = nice_date(br.get("published", "")) if br.get("published") else ""
-            by = " · ".join(x for x in (esc(who), esc(pub)) if x)
-            joins = [heads[x] for x in br.get("insights", []) if x in heads]
             length = re.sub(r"\s*min$", " min", mins.strip())
+            by = " · ".join(x for x in (esc(who), esc(pub), esc(length)) if x)
+            joins = [heads[x] for x in br.get("insights", []) if x in heads]
             th = " ".join(sorted({theme_of[i["head"]] for i in joins}))
             ia = " ".join(anchor(i["head"]) for i in joins)
             pts = ""
@@ -589,7 +609,9 @@ def render_feed(days: list[dict], ins: dict, briefs: dict, slug: str = "") -> st
     return "".join(out)
 
 
-def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str) -> str:
+def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
+                 prev: tuple[str, str] | None = None, nxt: tuple[str, str] | None = None,
+                 known: set[str] | None = None) -> str:
     text = body(path).strip()
     lines = text.splitlines()
     finding = ""
@@ -622,7 +644,7 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str) -> str:
 
     url = fm.get("url", "")
     vid = fm.get("video", "") or vid_of(url)
-    vtitle = fm.get("title", "")
+    vtitle = fm.get("title", "").partition(" — ")[0]
     speaker = fm.get("speaker", "")
     pub = nice_date(fm.get("published", "")) if fm.get("published") else ""
     mins = f"{fm['minutes']} min" if fm.get("minutes") else ""
@@ -636,7 +658,7 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str) -> str:
             + (f"<div class=bmeta>{bmeta}</div>" if bmeta else "")
             + "</div>" + thumb(vid, url, mins)
             + "</header>"
-            + (f"<p class=bpitch>{inline(pitch)}</p>" if pitch else ""))
+            + (f"<p class=bpitch>{pitch_html(pitch)}</p>" if pitch else ""))
 
     sec_html = []
     for title, slines in sections:
@@ -686,6 +708,8 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str) -> str:
                 s = ln.strip()
                 if s.startswith("- "):
                     txt, _, chip = stamp(s[2:].strip())
+                    if low == "takeaways":
+                        txt = txt.replace("**", "")
                     bullets.append(f"<li>{inline(txt)}{(' ' + chip) if chip else ''}</li>")
                 elif s and bullets:
                     bullets[-1] = bullets[-1][:-5] + " " + inline(s) + "</li>"
@@ -693,7 +717,23 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str) -> str:
                 inner.append(f"<ul class=fpts>{''.join(bullets)}</ul>")
         if inner:
             sec_html.append(f"<section class=bsec><h2>{esc(title)}</h2>{''.join(inner)}</section>")
-    return page(finding or vtitle or ch_name, nav + head + "".join(sec_html), wide=False, cls="brief")
+    import json
+    try:
+        feeds = [x for x in json.loads(fm.get("insights", "[]") or "[]") if not known or x in known]
+    except ValueError:
+        feeds = []
+    if feeds:
+        links = "".join(f"<a href='../{esc(ch_slug)}.html#{anchor(x)}'>{inline(x)}</a>" for x in feeds)
+        sec_html.append(f"<section class=bsec><h2>Feeds into</h2><p class=bins>{links}</p></section>")
+    pn = ""
+    if prev or nxt:
+        pn = "<nav class=bpn>"
+        if prev:
+            pn += f"<a href='{esc(prev[0])}.html'><small>← newer</small>{inline(prev[1])}</a>"
+        if nxt:
+            pn += f"<a class=nx href='{esc(nxt[0])}.html'><small>older →</small>{inline(nxt[1])}</a>"
+        pn += "</nav>"
+    return page(finding or vtitle or ch_name, nav + head + "".join(sec_html) + pn, wide=False, cls="brief", up="../", dated=False)
 
 
 def render_insights(ins: dict, changed: dict | None = None) -> str:
@@ -766,25 +806,52 @@ if(d.matches&&d.matches('details.ins')){
 if(d.open){document.querySelectorAll('details.ins[open]').forEach(function(o){if(o!==d)o.open=false});
 I=d.dataset.aid;IL=d.querySelector('h3').textContent.trim();apply()}
 else if(I===d.dataset.aid){I='';IL='';apply()}}},true);
+var hd=location.hash&&document.getElementById(location.hash.slice(1));
+if(hd&&hd.matches('details.ins')){F=hd.dataset.theme;document.querySelectorAll('details.ins[open]').forEach(function(o){o.open=false});hd.open=true;setTimeout(function(){hd.scrollIntoView({block:'nearest'})},0)}
 var init=document.querySelector('details.ins[open]');
 if(init){I=init.dataset.aid;IL=init.querySelector('h3').textContent.trim()}
 apply();
 </script>"""
 
 
-def page(title: str, inner: str, wide: bool = False, cls: str = "") -> str:
+def render_latest(latest: list[tuple], n: int = 6) -> str:
+    rows = []
+    for pub, slug, name, vid, finding, fm in sorted(latest, key=lambda r: (r[0], r[3]), reverse=True)[:n]:
+        meta = " · ".join(x for x in (esc(name), esc(fm.get("speaker", "")), esc(nice_date(pub))) if x)
+        rows.append(f"<a class=row href='{esc(slug)}/{vid}.html'>{thumb(vid, '', cls='thumb').replace('<a ', '<span ').replace('</a>', '</span>')}"
+                    f"<div><div class=f>{inline(finding)}</div><div class=m>{meta}</div></div></a>")
+    return f"<section class=latest><h2>Latest across channels</h2>{''.join(rows)}</section>" if rows else ""
+
+
+REPO = "https://github.com/smarchone/ytb"
+GH_ICON = ("<svg viewBox='0 0 16 16' width=14 height=14 aria-hidden=true fill=currentColor><path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 "
+           "2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15"
+           "-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31"
+           "-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2"
+           "-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 "
+           "0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/></svg>")
+
+
+def page(title: str, inner: str, wide: bool = False, cls: str = "", up: str = "", dated: bool = True) -> str:
+    """One page. CSS is the shared docs/style.css (`up` reaches it from a subfolder). dated=False leaves
+    the build date out, so a page whose content didn't change renders byte-identical."""
     cls = " ".join(c for c in ("wide" if wide else "", cls) if c)
     main = f"<main class='{cls}'>" if cls else "<main>"
+    built = f"built {nice_date(dt.date.today().isoformat())} · " if dated else ""
     return ("<!doctype html><html lang=en><head><meta charset=utf-8>"
             "<meta name=viewport content='width=device-width,initial-scale=1'>"
-            f"<title>{esc(title)}</title><style>{CSS}</style></head><body>{main}{inner}"
-            f"<footer>built {nice_date(dt.date.today().isoformat())} · channel feeds &amp; insights</footer></main></body></html>")
+            f"<title>{esc(title)}</title><link rel=stylesheet href='{up}style.css'></head><body>{main}{inner}"
+            f"<footer>{built}made with <span class=heart aria-label=love>♥</span>"
+            f"<a class=gh href='{REPO}' target=_blank rel=noopener aria-label='Source on GitHub' title='Source on GitHub'>{GH_ICON}<span>smarchone/ytb</span></a>"
+            "</footer></main></body></html>")
 
 
 def cmd_render(a) -> None:
     docs = ROOT / "docs"
     docs.mkdir(parents=True, exist_ok=True)
+    (docs / "style.css").write_text(CSS)
     cards = []
+    latest: list[tuple] = []
     for ch in sorted(ROOT.glob("*/channel.md")):
         d, meta = ch.parent, frontmatter(ch)
         slug, name = d.name, meta.get("name", d.name)
@@ -813,12 +880,20 @@ def cmd_render(a) -> None:
         brief_dir = docs / slug
         if briefs:
             brief_dir.mkdir(parents=True, exist_ok=True)
-            for vid, br in briefs.items():
-                if br.get("path"):
-                    (brief_dir / f"{vid}.html").write_text(render_brief(br["path"], br.get("fm", {}), slug, name))
+            order = sorted((v for v, b in briefs.items() if b.get("path")),
+                           key=lambda v: (briefs[v]["published"], v), reverse=True)
+            title_of = {v: re.sub(r"\A# ", "", next((l for l in body(briefs[v]["path"]).splitlines() if l.startswith("# ")),
+                                                     "# " + briefs[v]["fm"].get("title", v))) for v in order}
+            known = {i["head"] for t in ins["themes"] for i in t["items"]}
+            for k, vid in enumerate(order):
+                prev = (order[k - 1], title_of[order[k - 1]]) if k > 0 else None
+                nxt = (order[k + 1], title_of[order[k + 1]]) if k + 1 < len(order) else None
+                (brief_dir / f"{vid}.html").write_text(
+                    render_brief(briefs[vid]["path"], briefs[vid].get("fm", {}), slug, name, prev, nxt, known))
+                latest.append((briefs[vid]["published"], slug, name, vid, title_of[vid], briefs[vid]["fm"]))
         if ins["themes"]:
             btns = [f"<button data-f='{slugify(t['name'], 40)}' class='{'on' if idx == 0 else ''}' aria-pressed='{'true' if idx == 0 else 'false'}'>"
-                    f"{esc(t['name'])}<span>{len(t['items'])}</span></button>"
+                    f"{esc(t['name'])}</button>"
                     for idx, t in enumerate(ins["themes"])]
             inner = (head_html
                      + "<div class=tiers>"
@@ -830,16 +905,14 @@ def cmd_render(a) -> None:
         else:
             (docs / f"{slug}.html").write_text(page(name, head_html + render_feed(days, ins, briefs, slug), wide=False))
 
-        top3 = [i["head"] for t in ins["themes"] for i in t["items"]]
-        top3 = sorted(top3, key=lambda h: -next(len(i["talks"]) for t in ins["themes"] for i in t["items"] if i["head"] == h))[:3]
         cards.append(f"<a class=chan href='{slug}.html'><div class=name>{esc(name)}</div>"
                      f"<p class=lede>{inline(lede)}</p>"
-                     + (f"<ol>{''.join(f'<li>{inline(h)}</li>' for h in top3)}</ol>" if top3 else "")
                      + f"<p class=stats>{stats}</p></a>")
-    idx = ("<header><h1>Channel feeds &amp; insights</h1>"
+    idx = ("<header><h1>YTB : channel feed &amp; insights</h1>"
            "<p class=lede>What each YouTube channel said that's new, and the ideas that keep coming back across its videos.</p></header>"
-           + ("".join(cards) or "<p class=empty>No channels yet.</p>"))
-    (docs / "index.html").write_text(page("Channel feeds & insights", idx))
+           + ("".join(cards) or "<p class=empty>No channels yet.</p>")
+           + render_latest(latest))
+    (docs / "index.html").write_text(page("YTB : channel feed & insights", idx))
     print(f"rendered\t{len(cards)} channels\t{docs}/")
 
 
