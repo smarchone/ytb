@@ -247,10 +247,11 @@ nav.tabs a:hover{text-decoration:none;color:var(--head)}nav.tabs a.on{color:var(
 nav.tabs .n{font:12px var(--mono);color:var(--faint);margin-left:5px}
 section.pane{display:none}section.pane.on{display:block}
 .day{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:36px 0 4px}
-article{display:grid;grid-template-columns:148px 1fr;gap:0 18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}article:last-child{border-bottom:0}article .thumb{grid-row:1}article .main{min-width:0}article .body{grid-column:1 / -1;margin-top:14px}.thumb{display:block;border-radius:8px;overflow:hidden;background:var(--line);aspect-ratio:16/9;position:relative}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .len{position:absolute;right:6px;bottom:6px;font:600 11px var(--mono);background:rgba(0,0,0,.78);color:#fff;padding:1px 5px;border-radius:4px}
-article h3{font-size:18px;line-height:1.35;margin:0;color:var(--head)}article h3 a{color:inherit}
-.by{font-size:14px;color:var(--dim);margin:3px 0 10px}
-.pitch{margin:0;max-width:66ch;line-height:1.65;color:var(--dim)}.pitch b{color:var(--head);font-weight:600}ul.fpts{list-style:none;padding:0;margin:0;max-width:66ch}ul.fpts li{position:relative;padding:3px 0 3px 16px;color:var(--dim);font-size:15.5px;line-height:1.55}ul.fpts li::before{content:"•";position:absolute;left:0;color:var(--faint)}ul.fpts li b{color:var(--head);font-weight:600}
+.vid{display:block;padding:0;margin:0;border-bottom:1px solid var(--line)}.dayitems .vid:last-child{border-bottom:0}.vid>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center;padding:12px 0}.vid>summary::-webkit-details-marker{display:none}.vid .main{min-width:0}.vid .body{margin:0 0 18px;padding:0;animation:ins-in .16s ease}.thumb{display:block;border-radius:7px;overflow:hidden;background:var(--line);aspect-ratio:16/9;position:relative}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .len{position:absolute;right:5px;bottom:5px;font:600 10.5px var(--mono);background:rgba(0,0,0,.78);color:#fff;padding:1px 5px;border-radius:4px}
+.vid h3{font-size:17px;line-height:1.35;margin:0;color:var(--head);font-weight:600;letter-spacing:-.01em;transition:color .14s ease}.vid>summary:hover h3,.vid[open]>summary h3{color:var(--accent)}
+.by{font-size:13.5px;color:var(--faint);margin:3px 0 0}
+.vid .meta{font:12px var(--mono);color:var(--faint);margin:10px 0 0;padding-left:16px}.vid .meta a{color:var(--accent)}
+.pitch{margin:0;max-width:66ch;line-height:1.65;color:var(--dim)}.pitch b{color:var(--head);font-weight:600}ul.fpts{list-style:none;padding:0;margin:0;max-width:66ch}ul.fpts li{position:relative;padding:3px 0 3px 16px;color:var(--dim);font-size:15px;line-height:1.6}ul.fpts li::before{content:"•";position:absolute;left:0;color:var(--faint)}ul.fpts li b{color:var(--fg);font-weight:600}
 ul.points{list-style:none;padding:0;margin:0}
 ul.points li{display:flex;gap:12px;align-items:baseline;padding:5px 0;color:var(--dim);font-size:15px;line-height:1.5}
 ul.points li span{flex:1}
@@ -269,7 +270,7 @@ details.loose{margin-top:28px}details.loose summary{cursor:pointer;color:var(--d
 .chan .lede{font-size:16px;margin:6px 0 12px;color:var(--fg)}
 .chan ol{margin:0 0 12px;padding-left:20px;color:var(--fg);font-size:15px}.chan ol li{margin:4px 0}
 footer{margin-top:72px;font:12px var(--mono);color:var(--faint)}main.wide{max-width:1000px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:0 56px;align-items:start}main.wide>header{grid-column:1 / -1}main.wide>nav.tabs{grid-column:2;grid-row:2}main.wide>aside.side{grid-column:1;grid-row:3;align-self:stretch}main.wide>.panes{grid-column:2;grid-row:3}main.wide>footer{grid-column:2}.pane>:first-child{margin-top:28px}.pane>.theme:first-child>h2{margin-top:0}.side .in{position:sticky;top:64px;padding-top:28px}.side .label{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px 10px;line-height:1.6}.side button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;cursor:pointer;padding:6px 10px;border-radius:7px;font-size:14px;line-height:1.35;color:var(--dim)}.side button:hover{color:var(--head);background:var(--card)}.side button.on{color:var(--accent);background:var(--accent-soft)}.side button:focus-visible{outline:2px solid var(--accent)}.side button span{font:12px var(--mono);color:var(--faint);padding-top:2px}.hide{display:none!important}h2 .tn{margin-left:8px;color:var(--line);font-weight:400}.theme+.theme h2,.theme+details{margin-top:48px}.only{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:20px 0 0;padding:10px 14px;border-radius:8px;background:var(--accent-soft);font-size:14px;color:var(--dim)}.only b{color:var(--head);font-weight:600}.only button{all:unset;cursor:pointer;font:12px var(--mono);color:var(--accent);white-space:nowrap}a.count:hover{text-decoration:none;filter:brightness(1.15)}
-.mob{display:none}@media (max-width:860px){main.wide{display:flex;flex-direction:column;align-items:stretch;max-width:700px}header.ch .back{order:-1;margin:0 2px 0 0;font-size:20px;color:var(--faint)}header.ch .bt{display:none}header.ch h1 .stats{flex-basis:100%}main.wide>header{order:1}main.wide>aside.side{order:2;margin-top:16px}main.wide>nav.tabs{order:3;margin-top:12px}main.wide>.panes{order:4}main.wide>footer{order:5}.side .in{position:static;padding-top:0}.mob{display:inline}.side .label{display:none}.side .list{display:flex;gap:6px;overflow-x:auto;padding:0 0 4px;margin:0;scrollbar-width:none}.side button{width:auto;white-space:nowrap;border:1px solid var(--line)}.side button.on{border-color:transparent}}@media (max-width:560px){main{padding:28px 16px 72px}article{grid-template-columns:104px 1fr;gap:0 14px}article .body{margin-top:12px}ul.ev li{grid-template-columns:48px 1fr;}ul.ev li .t{grid-column:2;justify-self:start}ul.ev .thumb{width:48px}h1{font-size:25px}.lede{font-size:17px}
+.mob{display:none}@media (max-width:860px){main.wide{display:flex;flex-direction:column;align-items:stretch;max-width:700px}header.ch .back{order:-1;margin:0 2px 0 0;font-size:20px;color:var(--faint)}header.ch .bt{display:none}header.ch h1 .stats{flex-basis:100%}main.wide>header{order:1}main.wide>aside.side{order:2;margin-top:16px}main.wide>nav.tabs{order:3;margin-top:12px}main.wide>.panes{order:4}main.wide>footer{order:5}.side .in{position:static;padding-top:0}.mob{display:inline}.side .label{display:none}.side .list{display:flex;gap:6px;overflow-x:auto;padding:0 0 4px;margin:0;scrollbar-width:none}.side button{width:auto;white-space:nowrap;border:1px solid var(--line)}.side button.on{border-color:transparent}}@media (max-width:560px){main{padding:28px 16px 72px}.vid>summary{grid-template-columns:88px 1fr;gap:0 12px}.vid h3{font-size:15.5px}h1{font-size:25px}.lede{font-size:17px}
 ul.points li{display:block}ul.points li span{display:inline}.t{margin-left:6px;font-size:11px}.ins h3{font-size:17.5px}}
 """
 
@@ -468,6 +469,7 @@ def render_feed(days: list[dict], ins: dict, briefs: dict) -> str:
     heads = {i["head"]: i for t in ins["themes"] for i in t["items"]}
     theme_of = {i["head"]: slugify(t["name"], 40) for t in ins["themes"] for i in t["items"]}
     out = ["<div class='only hide'><span>Talks behind <b></b></span><button type=button>✕ Show all</button></div>"]
+    first = True
     for day in days:
         parts = [p.strip() for p in day["head"].split("·")]
         out.append(f"<div class=day>{esc(' · '.join([nice_date(parts[0])] + parts[1:]))}</div><div class=dayitems>")
@@ -477,7 +479,6 @@ def render_feed(days: list[dict], ins: dict, briefs: dict) -> str:
             talk, _, who = title.partition(" — ")
             vid = vid_of(url)
             br = briefs.get(vid, {})
-            h = f"<a href='{esc(url)}' target=_blank rel=noopener>{esc(talk)}</a>" if url else esc(talk)
             pub = nice_date(br.get("published", "")) if br.get("published") else ""
             by = " · ".join(x for x in (esc(who), esc(pub)) if x)
             joins = [heads[x] for x in br.get("insights", []) if x in heads]
@@ -491,11 +492,14 @@ def render_feed(days: list[dict], ins: dict, briefs: dict) -> str:
                     txt, _, chip = stamp(pt)
                     rows.append(f"<li>{inline(txt)}{(' ' + chip) if chip else ''}</li>")
                 pts = f"<ul class=fpts>{''.join(rows)}</ul>"
-            out.append(f"<article data-themes='{th}' data-ins='{ia}'>" + thumb(vid, url, length)
-                       + f"<div class=main><h3>{h}</h3>" + (f"<div class=by>{by}</div>" if by else "") + "</div>"
+            watch = f"<div class=meta><a href='{esc(url)}' target=_blank rel=noopener>▶ Watch on YouTube ↗</a></div>" if url else ""
+            op = " open" if first else ""
+            first = False
+            out.append(f"<details class=vid name=feed{op} data-themes='{th}' data-ins='{ia}'><summary>"
+                       + thumb(vid, url, length)
+                       + f"<div class=main><h3>{esc(talk)}</h3>" + (f"<div class=by>{by}</div>" if by else "") + "</div></summary>"
                        + "<div class=body>" + (f"<p class=pitch>{lead_sentence(it['pitch'])}</p>" if it["pitch"] else "")
-                       + pts
-                       + "</div></article>")
+                       + pts + watch + "</div></details>")
         if day["changes"] and not day["items"]:
             out.append(f"<ul class='points changes'>{render_changes(parse_changes(day['changes']), ins)}</ul>")
         out.append("</div>")
@@ -567,11 +571,12 @@ var F='all',I='',IL='';
 function apply(){
 document.querySelectorAll('.side button').forEach(function(b){var on=b.dataset.f==F;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 document.querySelectorAll('.theme').forEach(function(t){t.classList.toggle('hide',F!='all'&&t.dataset.theme!=F)});
-document.querySelectorAll('article[data-themes]').forEach(function(a){
+document.querySelectorAll('.vid[data-themes]').forEach(function(a){
 var okT=F=='all'||a.dataset.themes.split(' ').indexOf(F)>=0, okI=!I||(a.dataset.ins||'').split(' ').indexOf(I)>=0;
 a.classList.toggle('hide',!(okT&&okI))});
-document.querySelectorAll('.dayitems').forEach(function(d){var p=d.previousElementSibling,n=d.querySelectorAll('article:not(.hide)').length,
+document.querySelectorAll('.dayitems').forEach(function(d){var p=d.previousElementSibling,n=d.querySelectorAll('.vid:not(.hide)').length,
 filtered=F!='all'||!!I;d.classList.toggle('hide',filtered&&!n);if(p)p.classList.toggle('hide',filtered&&!n)});
+if(I){var fv=document.querySelector('.vid:not(.hide)');if(fv)fv.open=true}
 var bar=document.querySelector('.only');if(bar){bar.classList.toggle('hide',!I);bar.querySelector('b').textContent=IL}}
 document.addEventListener('click',function(e){
 var b=e.target.closest('.side button');if(b){F=b.dataset.f;I='';apply();return}
@@ -581,11 +586,12 @@ if(e.target.closest('.only button')){I='';apply();return}
 if(e.target.closest('[data-go]')){F='all';I='';apply();return}
 if(e.target.closest('nav.tabs a')){I='';apply()}});
 addEventListener('hashchange',go);go();
-document.addEventListener('click',function(e){var s=e.target.closest('details.ins>summary');if(!s)return;
+document.addEventListener('click',function(e){if(e.target.closest('a'))return;var s=e.target.closest('details.ins>summary,details.vid>summary');if(!s)return;
 var d=s.parentElement;if(d.open)return;var y=d.getBoundingClientRect().top;
 requestAnimationFrame(function(){var dy=d.getBoundingClientRect().top-y;if(Math.abs(dy)>2)scrollBy(0,dy)})});
-document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.matches('details.ins')&&d.open){
-document.querySelectorAll('details.ins[open]').forEach(function(o){if(o!==d)o.open=false})}},true);
+document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.matches('details.ins,details.vid')&&d.open){
+var sel=d.classList.contains('vid')?'details.vid[open]':'details.ins[open]';
+document.querySelectorAll(sel).forEach(function(o){if(o!==d)o.open=false})}},true);
 </script>"""
 
 
