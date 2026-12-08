@@ -1,0 +1,672 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["yt-dlp", "youtube-transcript-api"]
+# ///
+"""ytb: the deterministic half of channel feeds and insights.
+
+Finds the ytb/ root from its own location (ytb/.agents/skills/ytb/scripts/), or pass --root.
+
+  ytb.py add <channel-url> [--name NAME] [--about TEXT]   create ytb/<slug>/channel.md
+  ytb.py new <slug> [--limit N]        list uploads not in seen.md (TSV: id, minutes, title)
+  ytb.py fetch <slug> <id>...          write transcripts/<date>-<title>.md, mark fetched
+  ytb.py skip <slug> <id> <reason>     mark a video skipped (never offered again)
+  ytb.py pending <slug>                transcripts with no brief yet
+  ytb.py render                        build ytb/docs/ (index + one page per channel)
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import re
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]   # ytb/ (scripts → skill → skills → .claude → ytb)
+
+
+# ---------- small helpers ----------
+
+def slugify(text: str, n: int = 60) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return s[:n].rstrip("-") or "untitled"
+
+
+def frontmatter(path: Path) -> dict[str, str]:
+    """Flat `key: value` frontmatter. Enough for channel.md and briefs."""
+    if not path.exists():
+        return {}
+    text = path.read_text()
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    out: dict[str, str] = {}
+    if m:
+        for line in m.group(1).splitlines():
+            if ":" in line and not line.startswith(" "):
+                k, v = line.split(":", 1)
+                out[k.strip()] = v.strip().strip('"')
+    return out
+
+
+def body(path: Path) -> str:
+    text = path.read_text()
+    return re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+
+
+def channel_dir(slug: str) -> Path:
+    d = ROOT / slug
+    if not (d / "channel.md").exists():
+        sys.exit(f"no channel '{slug}': run `ytb.py add <url>` first (looked in {d})")
+    return d
+
+
+def seen_ids(d: Path) -> set[str]:
+    p = d / "seen.md"
+    if not p.exists():
+        return set()
+    return set(re.findall(r"^- ([\w-]{11}) ·", p.read_text(), re.M))
+
+
+def mark_seen(d: Path, vid: str, status: str, title: str) -> None:
+    p = d / "seen.md"
+    if not p.exists():
+        p.write_text("# Seen\nEvery video triaged for this channel. Written by ytb.py; one line each.\n\n")
+    with p.open("a") as f:
+        f.write(f"- {vid} · {status} · {dt.date.today().isoformat()} · {title}\n")
+
+
+def ydl(opts: dict):
+    from yt_dlp import YoutubeDL
+    base = {"quiet": True, "no_warnings": True, "skip_download": True, "noprogress": True}
+    return YoutubeDL({**base, **opts})
+
+
+def ts(sec: float) -> str:
+    sec = int(sec)
+    h, m, s = sec // 3600, sec % 3600 // 60, sec % 60
+    return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
+
+
+# ---------- commands ----------
+
+def cmd_add(a) -> None:
+    url = a.url.rstrip("/")
+    url = re.sub(r"/(videos|streams|shorts|featured)$", "", url)
+    with ydl({"extract_flat": "in_playlist", "playlistend": 1}) as y:
+        info = y.extract_info(url + "/videos", download=False)
+    name = a.name or info.get("channel") or info.get("uploader") or info.get("title")
+    name = re.sub(r"\s*-\s*Videos$", "", name)
+    slug = slugify(name, 40)
+    d = ROOT / slug
+    if (d / "channel.md").exists():
+        print(f"exists\t{slug}\t{d}/channel.md")
+        return
+    for sub in ("transcripts", "briefs", "runs"):
+        (d / sub).mkdir(parents=True, exist_ok=True)
+    (d / "channel.md").write_text(
+        f"---\nname: \"{name}\"\nslug: {slug}\nurl: {url}\nadded: {dt.date.today().isoformat()}\n"
+        f"about: \"{a.about or ''}\"\n---\n# {name}\n\n{a.about or ''}\n"
+    )
+    gi = ROOT / ".gitignore"
+    if not gi.exists():
+        gi.write_text("# Transcripts are the creators' words: kept local, never published.\n*/transcripts/\n.DS_Store\n")
+    print(f"added\t{slug}\t{d}/channel.md")
+
+
+def cmd_new(a) -> None:
+    d = channel_dir(a.slug)
+    url = frontmatter(d / "channel.md")["url"]
+    seen = seen_ids(d)
+    with ydl({"extract_flat": "in_playlist", "playlistend": a.limit}) as y:
+        info = y.extract_info(url + "/videos", download=False)
+    rows = 0
+    for e in info.get("entries") or []:
+        vid = e.get("id")
+        if not vid or vid in seen:
+            continue
+        mins = round((e.get("duration") or 0) / 60)
+        print(f"{vid}\t{mins}\t{e.get('title', '')}")
+        rows += 1
+    print(f"# {rows} unseen of the latest {a.limit} uploads", file=sys.stderr)
+
+
+def fetch_transcript(vid: str):
+    from youtube_transcript_api import YouTubeTranscriptApi
+    api = YouTubeTranscriptApi()
+    last = None
+    for attempt in range(3):
+        try:
+            tl = api.list(vid)
+            try:
+                t = tl.find_manually_created_transcript(["en", "en-US", "en-GB"])
+            except Exception:
+                t = tl.find_transcript(["en", "en-US", "en-GB", "en-orig"])
+            got = t.fetch()
+            return [(s.start, s.text) for s in got], ("auto" if t.is_generated else "manual")
+        except Exception as e:  # rate limits are transient; anything else falls through after retries
+            last = e
+            time.sleep(4 * (attempt + 1))
+    raise RuntimeError(f"no transcript for {vid}: {type(last).__name__}: {str(last).splitlines()[0] if str(last) else ''}")
+
+
+def paragraphs(snips, every: float = 45.0) -> str:
+    out, cur, start = [], [], None
+    for s, text in snips:
+        text = re.sub(r"\s+", " ", text.replace("\n", " ")).strip()
+        if not text or text in ("[Music]", "[Applause]"):
+            continue
+        if start is None:
+            start = s
+        cur.append(text)
+        if s - start >= every and re.search(r"[.?!]$", text):
+            out.append(f"[{ts(start)}] " + " ".join(cur))
+            cur, start = [], None
+    if cur:
+        out.append(f"[{ts(start or 0)}] " + " ".join(cur))
+    return "\n\n".join(out)
+
+
+def cmd_fetch(a) -> None:
+    d = channel_dir(a.slug)
+    seen = seen_ids(d)
+    for vid in a.ids:
+        if vid in seen and not a.force:
+            print(f"seen\t{vid}")
+            continue
+        try:
+            with ydl({}) as y:
+                info = y.extract_info(f"https://www.youtube.com/watch?v={vid}", download=False)
+            snips, kind = fetch_transcript(vid)
+        except Exception as e:
+            print(f"fail\t{vid}\t{e}")
+            continue
+        up = info.get("upload_date") or dt.date.today().strftime("%Y%m%d")
+        date = f"{up[:4]}-{up[4:6]}-{up[6:]}"
+        title = info.get("title", vid)
+        path = d / "transcripts" / f"{date}-{slugify(title)}.md"
+        desc = (info.get("description") or "").strip()
+        text = paragraphs(snips)
+        if len(text) and not re.search(r"[.?!]", text[:2000]):  # unpunctuated: break on time alone
+            text = paragraphs([(s, t + ".") for s, t in snips], every=60)
+        path.write_text(
+            "---\n"
+            f"type: transcript\nvideo: {vid}\nurl: https://youtu.be/{vid}\n"
+            f"title: \"{title.replace(chr(34), chr(39))}\"\n"
+            f"channel: \"{info.get('channel', '')}\"\npublished: {date}\n"
+            f"minutes: {round((info.get('duration') or 0) / 60)}\ncaptions: {kind}\n"
+            f"words: {sum(len(t.split()) for _, t in snips)}\n---\n"
+            f"# {title}\n\n## Description\n\n{desc}\n\n## Transcript\n\n{text}\n"
+        )
+        mark_seen(d, vid, "fetched", title)
+        print(f"ok\t{vid}\t{path}")
+        time.sleep(1.5)
+
+
+def cmd_skip(a) -> None:
+    d = channel_dir(a.slug)
+    if a.id in seen_ids(d):
+        print(f"seen\t{a.id}")
+        return
+    mark_seen(d, a.id, f"skip: {a.reason}", a.title or "")
+    print(f"skipped\t{a.id}")
+
+
+def cmd_pending(a) -> None:
+    d = channel_dir(a.slug)
+    briefs = {p.name for p in (d / "briefs").glob("*.md")}
+    for t in sorted((d / "transcripts").glob("*.md")):
+        if t.name not in briefs:
+            print(t)
+
+
+# ---------- render: parse feed.md / insights.md into entries, lay them out for scanning ----------
+
+CSS = """
+:root{--bg:#fbfaf7;--card:#fff;--line:#e7e4dc;--fg:#2b2a27;--dim:#6b6860;--faint:#9a968c;--head:#141310;
+--accent:#3d4fd6;--accent-soft:#eef0fd;--new:#1f7a4d;--new-soft:#e6f4ec;--warn:#a2620b;--warn-soft:#fbf1e1;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--line:#262830;--fg:#d3d5db;--dim:#959aa5;--faint:#6c717c;
+--head:#f1f2f5;--accent:#9fabff;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}}
+*{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0}html{zoom:.85}@media (max-width:560px){html{zoom:.95}}
+body{font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:700px;margin:0 auto;padding:44px 20px 96px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.crumb{font:13px var(--mono);color:var(--faint)}.crumb a{color:var(--dim)}
+h1{color:var(--head);font-size:30px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.015em}
+.lede{font-size:19px;line-height:1.5;color:var(--head);margin:0 0 10px;max-width:62ch}header.ch h1{font-size:22px;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}header.ch h1 .stats{font-weight:400;letter-spacing:0}header.ch h1 a.yt{color:var(--head)}header.ch h1 a.yt:hover{text-decoration:none;color:var(--accent)}header.ch .ext{font-size:14px;font-weight:400;color:var(--faint);margin-left:5px;vertical-align:2px}header.ch h1 a.yt:hover .ext{color:var(--accent)}header.ch .back{margin-left:auto;font:400 13px var(--mono);color:var(--dim)}header.ch .back:hover{color:var(--head)}header.ch .lede{font-size:15px;line-height:1.5;color:var(--dim);margin:0;max-width:78ch}
+.stats{font:13px var(--mono);color:var(--faint);margin:0}
+h2{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:40px 0 12px}
+.tag{display:inline-block;font:600 11px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:0 7px;border-radius:5px;
+margin-right:8px;vertical-align:1px;background:var(--accent-soft);color:var(--accent)}
+.tag.new{background:var(--new-soft);color:var(--new)}.tag.tension{background:var(--warn-soft);color:var(--warn)}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:24px 0 4px;position:sticky;top:0;background:var(--bg);z-index:2}
+nav.tabs a{font:600 14px var(--sans);color:var(--dim);padding:12px 14px 10px;border-bottom:2px solid transparent}
+nav.tabs a:hover{text-decoration:none;color:var(--head)}nav.tabs a.on{color:var(--head);border-color:var(--accent)}
+nav.tabs .n{font:12px var(--mono);color:var(--faint);margin-left:5px}
+section.pane{display:none}section.pane.on{display:block}
+.day{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:36px 0 4px}
+article{display:grid;grid-template-columns:148px 1fr;gap:0 18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}article:last-child{border-bottom:0}article .thumb{grid-row:1}article .main{min-width:0}article .body{grid-column:1 / -1;margin-top:14px}.thumb{display:block;border-radius:8px;overflow:hidden;background:var(--line);aspect-ratio:16/9;position:relative}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .len{position:absolute;right:6px;bottom:6px;font:600 11px var(--mono);background:rgba(0,0,0,.78);color:#fff;padding:1px 5px;border-radius:4px}
+article h3{font-size:18px;line-height:1.35;margin:0;color:var(--head)}article h3 a{color:inherit}
+.by{font-size:14px;color:var(--dim);margin:3px 0 10px}
+.pitch{margin:0;max-width:66ch;line-height:1.65;color:var(--dim)}.pitch b{color:var(--head);font-weight:600}ul.fpts{list-style:none;padding:0;margin:0;max-width:66ch}ul.fpts li{position:relative;padding:3px 0 3px 16px;color:var(--dim);font-size:15.5px;line-height:1.55}ul.fpts li::before{content:"•";position:absolute;left:0;color:var(--faint)}ul.fpts li b{color:var(--head);font-weight:600}
+ul.points{list-style:none;padding:0;margin:0}
+ul.points li{display:flex;gap:12px;align-items:baseline;padding:5px 0;color:var(--dim);font-size:15px;line-height:1.5}
+ul.points li span{flex:1}
+.t{flex:none;font:12px var(--mono);color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:5px;white-space:nowrap}
+.t:hover{text-decoration:none;filter:brightness(1.1)}
+.changes{font-size:14px;color:var(--dim);margin:10px 0 0}
+@keyframes ins-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}.ins{display:block;padding:0;margin:0;border-bottom:1px solid var(--line)}.theme .ins:last-of-type{border-bottom:0}.theme h2+.ins{margin-top:4px}.ins>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:12px;padding:14px 0}.ins>summary::-webkit-details-marker{display:none}.ins h3{flex:1;font-size:19px;line-height:1.35;margin:0;color:var(--head);letter-spacing:-.015em;font-weight:600;transition:color .14s ease}.ins>summary:hover h3,.ins[open]>summary h3{color:var(--accent)}.ins>summary .scnt{flex:none;font:12px var(--mono);color:var(--faint);margin-top:5px;white-space:nowrap;transition:opacity .15s ease}.ins[open]>summary .scnt{opacity:0;pointer-events:none}.ins .ins-body{margin:0 0 18px;padding:0;animation:ins-in .16s ease}.ins ul.fpts{margin:0;max-width:740px}.ins ul.fpts li{font-size:15px;line-height:1.6;color:var(--dim);padding:3px 0 3px 16px}.ins ul.fpts li.act{color:var(--fg)}.ins ul.fpts li.ten{color:var(--dim)}.ins ul.fpts li.ten b{color:var(--dim);font-weight:600}.dim{color:var(--faint)}.ins .meta{font:12px var(--mono);color:var(--faint);margin:12px 0 0;padding-left:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ins .count{color:var(--accent)}.dots{letter-spacing:2px;color:var(--accent)}.dots i{font-style:normal;color:var(--line)}
+.who{color:var(--head);font-weight:600}
+.see{font-size:13px;color:var(--faint);margin:8px 0 0}
+details.loose{margin-top:28px}details.loose summary{cursor:pointer;color:var(--dim);font-size:14px}
+.empty{color:var(--faint)}
+.chan{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0;color:var(--fg)}
+.chan:hover{border-color:var(--accent);text-decoration:none}
+.chan .name{font-size:20px;font-weight:700;color:var(--head)}
+.chan .lede{font-size:16px;margin:6px 0 12px;color:var(--fg)}
+.chan ol{margin:0 0 12px;padding-left:20px;color:var(--fg);font-size:15px}.chan ol li{margin:4px 0}
+footer{margin-top:72px;font:12px var(--mono);color:var(--faint)}main.wide{max-width:1000px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:0 56px;align-items:start}main.wide>header{grid-column:1 / -1}main.wide>nav.tabs{grid-column:2;grid-row:2}main.wide>aside.side{grid-column:1;grid-row:3;align-self:stretch}main.wide>.panes{grid-column:2;grid-row:3}main.wide>footer{grid-column:2}.pane>:first-child{margin-top:28px}.pane>.theme:first-child>h2{margin-top:0}.side .in{position:sticky;top:64px;padding-top:28px}.side .label{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px 10px;line-height:1.6}.side button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;cursor:pointer;padding:6px 10px;border-radius:7px;font-size:14px;line-height:1.35;color:var(--dim)}.side button:hover{color:var(--head);background:var(--card)}.side button.on{color:var(--accent);background:var(--accent-soft)}.side button:focus-visible{outline:2px solid var(--accent)}.side button span{font:12px var(--mono);color:var(--faint);padding-top:2px}.hide{display:none!important}h2 .tn{margin-left:8px;color:var(--line);font-weight:400}.theme+.theme h2,.theme+details{margin-top:48px}.only{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:20px 0 0;padding:10px 14px;border-radius:8px;background:var(--accent-soft);font-size:14px;color:var(--dim)}.only b{color:var(--head);font-weight:600}.only button{all:unset;cursor:pointer;font:12px var(--mono);color:var(--accent);white-space:nowrap}a.count:hover{text-decoration:none;filter:brightness(1.15)}
+.mob{display:none}@media (max-width:860px){main.wide{display:flex;flex-direction:column;align-items:stretch;max-width:700px}header.ch .back{order:-1;margin:0 2px 0 0;font-size:20px;color:var(--faint)}header.ch .bt{display:none}header.ch h1 .stats{flex-basis:100%}main.wide>header{order:1}main.wide>aside.side{order:2;margin-top:16px}main.wide>nav.tabs{order:3;margin-top:12px}main.wide>.panes{order:4}main.wide>footer{order:5}.side .in{position:static;padding-top:0}.mob{display:inline}.side .label{display:none}.side .list{display:flex;gap:6px;overflow-x:auto;padding:0 0 4px;margin:0;scrollbar-width:none}.side button{width:auto;white-space:nowrap;border:1px solid var(--line)}.side button.on{border-color:transparent}}@media (max-width:560px){main{padding:28px 16px 72px}article{grid-template-columns:104px 1fr;gap:0 14px}article .body{margin-top:12px}ul.ev li{grid-template-columns:48px 1fr;}ul.ev li .t{grid-column:2;justify-self:start}ul.ev .thumb{width:48px}h1{font-size:25px}.lede{font-size:17px}
+ul.points li{display:block}ul.points li span{display:inline}.t{margin-left:6px;font-size:11px}.ins h3{font-size:17.5px}}
+"""
+
+LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+TSTAMP = re.compile(r"@?(\d+(?::\d\d){1,2})")
+
+
+def esc(s: str) -> str:
+    return html.escape(s, quote=True)
+
+
+def inline(s: str) -> str:
+    """Escape, then re-allow links, **bold**, _em_ and `code`. Wikilinks become their label."""
+    s = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", s)
+    s = re.sub(r"\[\[([^\]]+)\]\]", lambda m: Path(m.group(1)).name, s)
+    links: list[str] = []
+
+    def keep(m):
+        links.append(f"<a href='{esc(m.group(2))}' target=_blank rel=noopener>{esc(m.group(1))}</a>")
+        return f"\x00{len(links) - 1}\x00"
+    s = esc(LINK.sub(keep, s))
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"(?<!\w)_(.+?)_(?!\w)", r"<em>\1</em>", s)
+    s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+    return re.sub(r"\x00(\d+)\x00", lambda m: links[int(m.group(1))], s)
+
+
+def stamp(line: str) -> tuple[str, str, str]:
+    """Split '<text> [<who> @m:ss](url)' into (text, who, chip-html). No trailing link: chip is ''."""
+    m = re.search(r"\s*\[([^\]]*)\]\((https?://[^)\s]+)\)\s*$", line)
+    if not m:
+        return line, "", ""
+    label, url = m.group(1), m.group(2)
+    tm = TSTAMP.search(label)
+    who = TSTAMP.sub("", label).strip()
+    chip = f"<a class=t href='{esc(url)}' target=_blank rel=noopener>▶ {esc(tm.group(1)) if tm else 'watch'}</a>"
+    return line[:m.start()].rstrip(" ·—-"), who, chip
+
+
+def vid_of(url: str) -> str:
+    m = re.search(r"(?:youtu\.be/|v=)([\w-]{11})", url or "")
+    return m.group(1) if m else ""
+
+
+def thumb(vid: str, url: str, length: str = "", cls: str = "thumb") -> str:
+    if not vid:
+        return ""
+    ln = f"<span class=len>{esc(length)}</span>" if length else ""
+    return (f"<a class={cls} href='{esc(url)}' target=_blank rel=noopener tabindex=-1 aria-hidden=true>"
+            f"<img loading=lazy alt='' src='https://i.ytimg.com/vi/{vid}/mqdefault.jpg'>{ln}</a>")
+
+
+def load_briefs(d: Path) -> dict[str, dict]:
+    """video id → {published, insights[]} from each brief's frontmatter."""
+    import json
+    out = {}
+    for b in (d / "briefs").glob("*.md"):
+        fm = frontmatter(b)
+        try:
+            ins = json.loads(fm.get("insights", "[]")) if fm.get("insights") else []
+        except ValueError:
+            ins = []
+        if fm.get("video"):
+            out[fm["video"]] = {"published": fm.get("published", ""), "insights": ins}
+    return out
+
+
+def lead_sentence(p: str) -> str:
+    """Bold the pitch's first sentence: the scan path is title → first sentence."""
+    m = re.match(r"(.+?[.!?])(\s+.*)?$", p, re.S)
+    if not m:
+        return inline(p)
+    return f"<b>{inline(m.group(1))}</b>{inline(m.group(2) or '')}"
+
+
+def dots(n: int, top: int = 5) -> str:
+    n = min(n, top)
+    return f"<span class=dots aria-hidden=true>{'●' * n}<i>{'●' * (top - n)}</i></span>"
+
+
+def nice_date(s: str) -> str:
+    try:
+        d = dt.date.fromisoformat(s.strip()[:10])
+        return d.strftime("%b %-d")
+    except ValueError:
+        return s
+
+
+def parse_feed(text: str) -> list[dict]:
+    days, day, item = [], None, None
+    for raw in re.sub(r"\A# .*\n", "", text.lstrip()).splitlines():
+        line = raw.rstrip()
+        if line.startswith("## "):
+            day = {"head": line[3:].strip(), "items": [], "changes": ""}
+            days.append(day); item = None
+        elif day is None:
+            continue
+        elif line.startswith("### "):
+            item = {"head": line[4:].strip(), "pitch": "", "points": []}
+            day["items"].append(item)
+        elif line.startswith("**Insights:**"):
+            day["changes"] = line.split("**Insights:**", 1)[1].strip(); item = None
+        elif day["changes"] and line and not line.startswith(("- ", "#")):
+            day["changes"] += " " + line.strip()
+        elif item is not None and line.startswith("- "):
+            item["points"].append(line[2:])
+        elif item is not None and line.strip():  # the pitch: a multi-line paragraph
+            item["pitch"] = (item["pitch"] + " " + line.strip()).strip()
+    return days
+
+
+def parse_changes(s: str) -> list[tuple[str, str]]:
+    """'new › X (2 talks) · joined › Y' → [('new','X (2 talks)'), ('joined','Y')]."""
+    out = []
+    for part in re.split(r"\s+·\s+(?=\w+\s+›)", s):
+        m = re.match(r"(\w+)\s+›\s+(.+)", part.strip())
+        if m:
+            out.append((m.group(1).lower(), m.group(2).strip()))
+    return out
+
+
+def parse_insights(text: str) -> dict:
+    text = re.sub(r"\A# .*\n", "", text.lstrip())
+    m = re.search(r"^stance:\s*(.+)$", text, re.M)
+    res = {"stance": m.group(1).strip() if m else "", "themes": [], "loose": []}
+    theme = ins = None
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        if line.startswith("## "):
+            name = line[3:].strip()
+            theme = None if name.lower() == "unthreaded" else {"name": name, "items": []}
+            if theme:
+                res["themes"].append(theme)
+            ins = None
+        elif line.startswith("### ") and theme is not None:
+            ins = {"head": line[4:].strip(), "meta": {}, "why": [], "talks": [], "tension": [], "see": [], "sowhat": ""}
+            theme["items"].append(ins)
+        elif theme is None and line.startswith("- "):
+            res["loose"].append(line[2:])
+        elif ins is None or not line.strip() or line.startswith("stance:"):
+            continue
+        elif re.match(r"(new|joined|merged|split|renamed):", line):
+            for kv in line.split("·"):
+                if ":" in kv:
+                    k, v = kv.split(":", 1)
+                    ins["meta"][k.strip()] = v.strip()
+        elif line.startswith("tension:"):
+            ins["tension"].append(line.split(":", 1)[1].strip())
+        elif line.startswith("see:"):
+            ins["see"].append(line.split(":", 1)[1].strip())
+        elif line.startswith("so what:"):
+            ins["sowhat"] = line.split(":", 1)[1].strip()
+        elif line.startswith("- "):
+            ins["talks"].append(line[2:])
+        else:
+            ins["why"].append(line.strip())
+    for t in res["themes"]:
+        t["items"].sort(key=lambda i: -len(i["talks"]))
+    res["themes"].sort(key=lambda t: -sum(len(i["talks"]) for i in t["items"]))
+    return res
+
+
+def anchor(s: str) -> str:
+    return "i-" + slugify(s, 50)
+
+
+def find_insight(label: str, ins: dict) -> dict | None:
+    """Match a feed change ('Scaffolding built for … (2)') to its insight, by heading prefix."""
+    core = re.sub(r"\s*\([^)]*\)\s*$", "", label).strip().lower()
+    for t in ins["themes"]:
+        for i in t["items"]:
+            h = i["head"].lower()
+            if core and (h.startswith(core) or core.startswith(h[:40])):
+                return i
+    return None
+
+
+def render_changes(changes: list[tuple[str, str]], ins: dict) -> str:
+    rows = []
+    for kind, label in changes:
+        i = find_insight(label, ins)
+        if i:  # show the insight's full heading and live talk count, linked to its card
+            n = len(i["talks"])
+            txt = (f"<a href='#insights' data-go='{anchor(i['head'])}'>{inline(i['head'])}</a>"
+                   f" <span class=stats>· {n} talk{'s' if n != 1 else ''}</span>")
+        else:
+            txt = inline(label)
+        cls = "new" if kind == "new" else "tension" if kind == "tension" else ""
+        rows.append(f"<li><span class='tag {cls}'>{esc(kind)}</span>{txt}</li>")
+    return "".join(rows)
+
+
+def render_feed(days: list[dict], ins: dict, briefs: dict) -> str:
+    if not days:
+        return "<p class=empty>No feed yet. Run <code>/ytb refresh</code>.</p>"
+    heads = {i["head"]: i for t in ins["themes"] for i in t["items"]}
+    theme_of = {i["head"]: slugify(t["name"], 40) for t in ins["themes"] for i in t["items"]}
+    out = ["<div class='only hide'><span>Talks behind <b></b></span><button type=button>✕ Show all</button></div>"]
+    for day in days:
+        parts = [p.strip() for p in day["head"].split("·")]
+        out.append(f"<div class=day>{esc(' · '.join([nice_date(parts[0])] + parts[1:]))}</div><div class=dayitems>")
+        for it in day["items"]:
+            m = re.match(r"\[(.+?)\]\((https?://[^)]+)\)\s*(?:·\s*(.+))?", it["head"])
+            title, url, mins = (m.group(1), m.group(2), m.group(3) or "") if m else (it["head"], "", "")
+            talk, _, who = title.partition(" — ")
+            vid = vid_of(url)
+            br = briefs.get(vid, {})
+            h = f"<a href='{esc(url)}' target=_blank rel=noopener>{esc(talk)}</a>" if url else esc(talk)
+            pub = nice_date(br.get("published", "")) if br.get("published") else ""
+            by = " · ".join(x for x in (esc(who), esc(pub)) if x)
+            joins = [heads[x] for x in br.get("insights", []) if x in heads]
+            length = re.sub(r"\s*min$", " min", mins.strip())
+            th = " ".join(sorted({theme_of[i["head"]] for i in joins}))
+            ia = " ".join(anchor(i["head"]) for i in joins)
+            pts = ""
+            if it["points"]:
+                rows = []
+                for pt in it["points"]:
+                    txt, _, chip = stamp(pt)
+                    rows.append(f"<li>{inline(txt)}{(' ' + chip) if chip else ''}</li>")
+                pts = f"<ul class=fpts>{''.join(rows)}</ul>"
+            out.append(f"<article data-themes='{th}' data-ins='{ia}'>" + thumb(vid, url, length)
+                       + f"<div class=main><h3>{h}</h3>" + (f"<div class=by>{by}</div>" if by else "") + "</div>"
+                       + "<div class=body>" + (f"<p class=pitch>{lead_sentence(it['pitch'])}</p>" if it["pitch"] else "")
+                       + pts
+                       + "</div></article>")
+        if day["changes"] and not day["items"]:
+            out.append(f"<ul class='points changes'>{render_changes(parse_changes(day['changes']), ins)}</ul>")
+        out.append("</div>")
+    return "".join(out)
+
+
+def render_insights(ins: dict, changed: dict | None = None) -> str:
+    changed = changed or {}
+    if not ins["themes"]:
+        return "<p class=empty>No insights yet: an insight needs two videos that agree.</p>"
+    out = []
+    first = True
+    for t in ins["themes"]:
+        out.append(f"<section class=theme data-theme='{slugify(t['name'], 40)}'><h2>{esc(t['name'])}"
+                   f"<span class=tn>{len(t['items'])}</span></h2>")
+        for i in t["items"]:
+            n = len(i["talks"])
+            speakers = {stamp(re.sub(r"^\d\d-\d\d\s*·\s*", "", l))[1] for l in i["talks"]} - {""}
+            meta = [dots(n) + f" <a class=count href='#feed' data-ins='{anchor(i['head'])}' "
+                    f"title='Show these talks in the feed'>View {n} talk{'s' if n != 1 else ''} →</a>"]
+            if len(speakers) and len(speakers) != n:
+                meta.append(f"{len(speakers)} speakers")
+            if i["meta"].get("joined") and i["meta"].get("joined") != i["meta"].get("new"):
+                meta.append(f"updated {esc(nice_date(i['meta']['joined']))}")
+            elif i["meta"].get("new"):
+                meta.append(f"since {esc(nice_date(i['meta']['new']))}")
+            pts = []
+            why_pts = i["why"] if len(i["why"]) > 1 else re.split(r"(?<=[.!?])\s+", i["why"][0]) if i["why"] else []
+            for p in why_pts:
+                if p:
+                    pts.append(f"<li>{inline(p)}</li>")
+            if i["sowhat"]:
+                pts.append(f"<li class=act><b>Takeaway:</b> {inline(i['sowhat'])}</li>")
+            for x in i["tension"]:
+                x = re.sub(r"^\d\d-\d\d\s*·\s*", "", x)
+                txt, who, chip = stamp(x)
+                txt = txt[0].upper() + txt[1:] if txt else txt
+                by = f" <span class=dim>— {esc(who)}</span>" if who else ""
+                pts.append(f"<li class=ten><b>Counterpoint:</b> {inline(txt)}{by}{(' ' + chip) if chip else ''}</li>")
+            pts_html = f"<ul class=fpts>{''.join(pts)}</ul>" if pts else ""
+            see = "".join(f"<div class=see>See also: {inline(x)}</div>" for x in i["see"])
+            op = " open" if first else ""
+            first = False
+            out.append(f"<details class=ins name=insights{op} id='{anchor(i['head'])}'>"
+                       f"<summary><h3>{inline(i['head'])}</h3>"
+                       f"<span class=scnt>{n} talk{'s' if n != 1 else ''}</span></summary>"
+                       f"<div class=ins-body>{pts_html}{see}<div class=meta>{' · '.join(meta)}</div></div></details>")
+        out.append("</section>")
+    if ins["loose"]:
+        rows = []
+        for line in ins["loose"]:
+            line = re.sub(r"^\d\d-\d\d\s*·\s*", "", line)
+            line, _, hint = line.partition(" — ")
+            text, who, chip = stamp(line)
+            rows.append(f"<li><span>{f'<span class=who>{esc(who)}</span> · ' if who else ''}{inline(text)}</span>{chip}</li>")
+        out.append(f"<details class='loose theme' data-theme='_loose'><summary>{len(rows)} idea{'s' if len(rows) != 1 else ''} not yet connected</summary>"
+                   f"<ul class=points>{''.join(rows)}</ul></details>")
+    return "".join(out)
+
+
+TABS_JS = """<script>
+function go(){var h=location.hash.slice(1),t=h=='insights'?'insights':'feed';
+document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id=='p-'+t)});
+document.querySelectorAll('nav.tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.t==t)})}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
+history.replaceState(null,'','#insights');go();var el=document.getElementById(a.dataset.go);
+if(el){if(el.tagName=='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});el.animate([{outline:'2px solid var(--accent)'},{outline:'2px solid transparent'}],{duration:1600})}});
+var F='all',I='',IL='';
+function apply(){
+document.querySelectorAll('.side button').forEach(function(b){var on=b.dataset.f==F;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+document.querySelectorAll('.theme').forEach(function(t){t.classList.toggle('hide',F!='all'&&t.dataset.theme!=F)});
+document.querySelectorAll('article[data-themes]').forEach(function(a){
+var okT=F=='all'||a.dataset.themes.split(' ').indexOf(F)>=0, okI=!I||(a.dataset.ins||'').split(' ').indexOf(I)>=0;
+a.classList.toggle('hide',!(okT&&okI))});
+document.querySelectorAll('.dayitems').forEach(function(d){var p=d.previousElementSibling,n=d.querySelectorAll('article:not(.hide)').length,
+filtered=F!='all'||!!I;d.classList.toggle('hide',filtered&&!n);if(p)p.classList.toggle('hide',filtered&&!n)});
+var bar=document.querySelector('.only');if(bar){bar.classList.toggle('hide',!I);bar.querySelector('b').textContent=IL}}
+document.addEventListener('click',function(e){
+var b=e.target.closest('.side button');if(b){F=b.dataset.f;I='';apply();return}
+var c=e.target.closest('a.count[data-ins]');if(c){e.preventDefault();F='all';I=c.dataset.ins;IL=c.closest('.ins').querySelector('h3').firstChild.textContent.trim();
+history.replaceState(null,'','#feed');go();apply();scrollTo({top:0,behavior:'smooth'});return}
+if(e.target.closest('.only button')){I='';apply();return}
+if(e.target.closest('[data-go]')){F='all';I='';apply();return}
+if(e.target.closest('nav.tabs a')){I='';apply()}});
+addEventListener('hashchange',go);go();
+document.addEventListener('click',function(e){var s=e.target.closest('details.ins>summary');if(!s)return;
+var d=s.parentElement;if(d.open)return;var y=d.getBoundingClientRect().top;
+requestAnimationFrame(function(){var dy=d.getBoundingClientRect().top-y;if(Math.abs(dy)>2)scrollBy(0,dy)})});
+document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.matches('details.ins')&&d.open){
+document.querySelectorAll('details.ins[open]').forEach(function(o){if(o!==d)o.open=false})}},true);
+</script>"""
+
+
+def page(title: str, inner: str, wide: bool = False) -> str:
+    main = "<main class=wide>" if wide else "<main>"
+    return ("<!doctype html><html lang=en><head><meta charset=utf-8>"
+            "<meta name=viewport content='width=device-width,initial-scale=1'>"
+            f"<title>{esc(title)}</title><style>{CSS}</style></head><body>{main}{inner}"
+            f"<footer>built {nice_date(dt.date.today().isoformat())} · channel feeds &amp; insights</footer></main></body></html>")
+
+
+def cmd_render(a) -> None:
+    docs = ROOT / "docs"
+    docs.mkdir(parents=True, exist_ok=True)
+    cards = []
+    for ch in sorted(ROOT.glob("*/channel.md")):
+        d, meta = ch.parent, frontmatter(ch)
+        slug, name = d.name, meta.get("name", d.name)
+        days = parse_feed(body(d / "feed.md")) if (d / "feed.md").exists() else []
+        ins_path = d / "insights.md"
+        ins = parse_insights(body(ins_path)) if ins_path.exists() else {"stance": "", "themes": [], "loose": []}
+        briefs = load_briefs(d)
+        n_vid = len(briefs)
+        n_ins = sum(len(t["items"]) for t in ins["themes"])
+        updated = nice_date(frontmatter(ins_path).get("updated", meta.get("added", ""))) if ins_path.exists() else ""
+        lede = ins["stance"] or meta.get("about", "")
+        stats = f"{n_ins} insights · {n_vid} videos" + (f" · updated {esc(updated)}" if updated else "")
+
+        changed = {}  # insight heading → new | joined | tension, from the newest refresh block
+        if days:
+            for kind, label in parse_changes(days[0]["changes"]):
+                hit = find_insight(label, ins)
+                if hit:
+                    changed[hit["head"]] = kind
+
+        head_html = (f"<header class=ch><h1><a class=yt href='{esc(meta.get('url', ''))}' target=_blank rel=noopener "
+                     f"title='Open the channel on YouTube'>{esc(name)}<span class=ext aria-hidden=true>↗</span></a>"
+                     f"{f'<span class=stats>updated {esc(updated)}</span>' if updated else ''}<a class=back href='index.html' aria-label='All channels'>←<span class=bt> All channels</span></a></h1>"
+                     f"<p class=lede>{inline(lede)}</p></header>")
+        n_items = sum(len(x["items"]) for x in days)
+        tabs = (f"<nav class=tabs><a href='#feed' data-t=feed>Feed<span class=n>{n_items}</span></a>"
+                f"<a href='#insights' data-t=insights>Insights<span class=n>{n_ins}</span></a></nav>"
+                f"<div class=panes><section class=pane id=p-feed>{render_feed(days, ins, briefs)}</section>"
+                f"<section class=pane id=p-insights>{render_insights(ins, changed)}</section></div>{TABS_JS}")
+        n_all = sum(len(t["items"]) for t in ins["themes"])
+        btns = [f"<button data-f=all class=on aria-pressed=true>All<span>{n_all}</span></button>"]
+        btns += [f"<button data-f='{slugify(t['name'], 40)}' aria-pressed=false>{esc(t['name'])}<span>{len(t['items'])}</span></button>"
+                 for t in ins["themes"]]
+        side = ("<aside class=side aria-label='Themes'><div class=in>"
+                f"<div class=label>Themes</div><div class=list>{''.join(btns)}</div></div></aside>") if ins["themes"] else ""
+        (docs / f"{slug}.html").write_text(page(name, head_html + side + tabs, wide=bool(side)))
+
+        top3 = [i["head"] for t in ins["themes"] for i in t["items"]]
+        top3 = sorted(top3, key=lambda h: -next(len(i["talks"]) for t in ins["themes"] for i in t["items"] if i["head"] == h))[:3]
+        cards.append(f"<a class=chan href='{slug}.html'><div class=name>{esc(name)}</div>"
+                     f"<p class=lede>{inline(lede)}</p>"
+                     + (f"<ol>{''.join(f'<li>{inline(h)}</li>' for h in top3)}</ol>" if top3 else "")
+                     + f"<p class=stats>{stats}</p></a>")
+    idx = ("<header><h1>Channel feeds &amp; insights</h1>"
+           "<p class=lede>What each YouTube channel said that's new, and the ideas that keep coming back across its videos.</p></header>"
+           + ("".join(cards) or "<p class=empty>No channels yet.</p>"))
+    (docs / "index.html").write_text(page("Channel feeds & insights", idx))
+    print(f"rendered\t{len(cards)} channels\t{docs}/")
+
+
+def main() -> None:
+    global ROOT
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--root", default=str(ROOT))
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    p = sp.add_parser("add"); p.add_argument("url"); p.add_argument("--name"); p.add_argument("--about")
+    p = sp.add_parser("new"); p.add_argument("slug"); p.add_argument("--limit", type=int, default=30)
+    p = sp.add_parser("fetch"); p.add_argument("slug"); p.add_argument("ids", nargs="+"); p.add_argument("--force", action="store_true")
+    p = sp.add_parser("skip"); p.add_argument("slug"); p.add_argument("id"); p.add_argument("reason"); p.add_argument("--title")
+    p = sp.add_parser("pending"); p.add_argument("slug")
+    sp.add_parser("render")
+    a = ap.parse_args()
+    ROOT = Path(a.root)
+    {"add": cmd_add, "new": cmd_new, "fetch": cmd_fetch, "skip": cmd_skip,
+     "pending": cmd_pending, "render": cmd_render}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()
