@@ -1,0 +1,130 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Stop reading diffs: review intent, evidence and decisions, and own the rules instead of the code</title><style>
+:root{--bg:#fbfaf7;--card:#fff;--line:#e7e4dc;--fg:#2b2a27;--dim:#6b6860;--faint:#9a968c;--head:#141310;
+--accent:#3d4fd6;--accent-soft:#eef0fd;--new:#1f7a4d;--new-soft:#e6f4ec;--warn:#a2620b;--warn-soft:#fbf1e1;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--line:#262830;--fg:#d3d5db;--dim:#959aa5;--faint:#6c717c;
+--head:#f1f2f5;--accent:#9fabff;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}}
+*{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0;height:100%;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.tier-1::-webkit-scrollbar,.tier-2::-webkit-scrollbar,.tier-3::-webkit-scrollbar{display:none}html{zoom:.88}@media (max-width:560px){html{zoom:.96}}
+body{font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:40px 20px 96px}
+main.wide{max-width:1380px;padding:24px 24px 0}
+@media (min-width:1061px){body:has(main.wide){overflow:hidden}main.wide{height:100%;display:flex;flex-direction:column}main.wide>footer{display:none}}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@keyframes ins-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+h1{color:var(--head);font-size:30px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.015em}
+.lede{font-size:19px;line-height:1.5;color:var(--head);margin:0 0 10px;max-width:62ch}
+header.ch{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:0}
+header.ch h1{font-size:22px;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+header.ch h1 .stats{font-weight:400;letter-spacing:0}
+header.ch h1 a.yt{color:var(--head)}header.ch h1 a.yt:hover{text-decoration:none;color:var(--accent)}
+header.ch .ext{font-size:14px;font-weight:400;color:var(--faint);margin-left:5px;vertical-align:2px}
+header.ch h1 a.yt:hover .ext{color:var(--accent)}
+header.ch .back{margin-left:auto;font:400 13px var(--mono);color:var(--dim)}header.ch .back:hover{color:var(--head)}
+header.ch .lede{font-size:15px;line-height:1.5;color:var(--dim);margin:0;max-width:78ch}
+.stats{font:13px var(--mono);color:var(--faint);margin:0}
+.tag{display:inline-block;font:600 11px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:0 7px;border-radius:5px;margin-right:8px;vertical-align:1px;background:var(--accent-soft);color:var(--accent)}
+.tag.new{background:var(--new-soft);color:var(--new)}.tag.tension{background:var(--warn-soft);color:var(--warn)}
+.tiers{display:grid;grid-template-columns:196px minmax(290px,390px) minmax(0,1fr);gap:0 40px;align-items:stretch;margin-top:20px;flex:1;min-height:0;overflow:hidden}
+.tier-1,.tier-2,.tier-3{height:100%;overflow-y:auto;scrollbar-width:none;padding-bottom:48px}
+.t-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.t-head h2{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0}
+.t-head .cnt{font:12px var(--mono);color:var(--faint)}
+.t-list{display:flex;flex-direction:column;gap:2px}
+.t-list button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;cursor:pointer;padding:7px 10px;border-radius:7px;font-size:14px;line-height:1.35;color:var(--dim);transition:all .12s ease}
+.t-list button:hover{color:var(--head);background:var(--card)}
+.t-list button.on{color:var(--accent);background:var(--accent-soft);font-weight:550}
+.t-list button span{font:11.5px var(--mono);color:var(--faint)}
+.t-list button.on span{color:var(--accent)}
+.ins{display:block;padding:0;margin:0;border-bottom:1px solid var(--line)}
+.ins:last-of-type{border-bottom:0}
+.ins>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:10px;padding:11px 0}
+.ins>summary::-webkit-details-marker{display:none}
+.ins h3{flex:1;font-size:15.5px;line-height:1.38;margin:0;color:var(--head);letter-spacing:-.01em;font-weight:600;transition:color .14s ease}
+.ins>summary:hover h3,.ins[open]>summary h3{color:var(--accent)}
+.ins>summary .scnt{flex:none;font:12px var(--mono);color:var(--faint);margin-top:2px;white-space:nowrap;transition:opacity .14s ease}
+.ins[open]>summary .scnt{opacity:0;pointer-events:none}
+.ins .ins-body{margin:0 0 14px;padding:0;animation:ins-in .15s ease}
+.ins ul.fpts li{font-size:14px;line-height:1.55}
+.dim{color:var(--faint)}
+.day{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 2px}
+.tier-3 .day:first-of-type{margin-top:4px}
+.vopen{padding:18px 0;border-bottom:1px solid var(--line)}
+.vopen:first-of-type{padding-top:6px}
+.dayitems .vopen:last-child{border-bottom:0}
+.vopen .top{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center}
+.vopen .main{min-width:0}
+.vopen h3{font-size:17px;line-height:1.35;margin:0;color:var(--head);font-weight:600;letter-spacing:-.01em}
+.vopen h3 a{color:inherit}.vopen h3 a:hover{color:var(--accent);text-decoration:none}
+.vopen .body{margin-top:12px}
+.vopen .meta{font:12px var(--mono);color:var(--faint);margin:10px 0 0;padding-left:16px;display:flex;gap:12px;flex-wrap:wrap}
+.vopen .meta a{color:var(--accent)}.vopen .meta a.ytl{color:var(--dim)}.vopen .meta a.ytl:hover{color:var(--head)}
+.bnav{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--dim);margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.bnav a{color:var(--dim)}.bnav a:hover{color:var(--head);text-decoration:none}.bnav a.ytb{color:var(--accent)}
+.bhead{display:grid;grid-template-columns:1fr 210px;gap:16px 24px;align-items:center;margin:0 0 22px}
+.bhead .bh-main{min-width:0}
+.bhead .vtitle{font:500 13px var(--mono);color:var(--faint);margin:0 0 6px}
+.bhead h1{font-size:25px;line-height:1.25;margin:0 0 10px;letter-spacing:-.02em}
+.bhead .bmeta{font:13px var(--mono);color:var(--faint);margin:0}
+.bhead .thumb{border-radius:9px}
+@media (max-width:600px){.bhead{grid-template-columns:1fr;gap:14px}.bhead .thumb{max-width:280px}}
+.bpitch{font-size:16.5px;line-height:1.65;color:var(--fg);margin:0 0 28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.bsec{margin:28px 0 0}
+.bsec h2{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
+ol.claims{padding-left:22px;margin:0}
+ol.claims>li{margin:0 0 14px;color:var(--dim);font-size:15px;line-height:1.6;padding-left:4px}
+ol.claims>li b{color:var(--head);font-weight:600}
+ol.claims>li .t{margin-left:6px}
+ol.claims blockquote{margin:8px 0 2px;padding:6px 14px;border-left:2px solid var(--line);color:var(--fg);font-style:italic;font-size:14.5px}
+pre.flow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13px/1.55 var(--mono);color:var(--fg);margin:0 0 12px}
+.bnote{font-size:14.5px;line-height:1.6;color:var(--dim);margin:6px 0}
+.bnote b{color:var(--head);font-weight:600}
+.thumb{display:block;border-radius:6px;overflow:hidden;background:var(--line);aspect-ratio:16/9;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .len{position:absolute;right:4px;bottom:4px;font:600 10px var(--mono);background:rgba(0,0,0,.78);color:#fff;padding:1px 4px;border-radius:3px}
+.by{font-size:13px;color:var(--faint);margin:3px 0 0}
+.pitch{margin:0;max-width:66ch;line-height:1.65;color:var(--dim)}.pitch b{color:var(--head);font-weight:600}
+ul.fpts{list-style:none;padding:0;margin:0;max-width:68ch}
+ul.fpts li{position:relative;padding:3px 0 3px 16px;color:var(--dim);font-size:14.5px;line-height:1.6}
+ul.fpts li::before{content:"•";position:absolute;left:0;color:var(--faint)}
+ul.fpts li b{color:var(--fg);font-weight:600}
+ul.fpts li.act{color:var(--fg)}
+ul.fpts li.ten{color:var(--dim)}ul.fpts li.ten b{color:var(--dim);font-weight:600}
+ul.points{list-style:none;padding:0;margin:0}
+ul.points li{display:flex;gap:12px;align-items:baseline;padding:5px 0;color:var(--dim);font-size:14.5px;line-height:1.5}
+ul.points li span{flex:1}
+.t{flex:none;font:11.5px var(--mono);color:var(--accent);background:var(--accent-soft);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.t:hover{text-decoration:none;filter:brightness(1.1)}
+.changes{font-size:14px;color:var(--dim);margin:10px 0 0}
+.who{color:var(--head);font-weight:600}
+.see{font-size:13px;color:var(--faint);margin:8px 0 0}
+details.loose{margin-top:20px}details.loose summary{cursor:pointer;color:var(--dim);font-size:13.5px}
+.empty{color:var(--faint)}
+.only{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 8px;padding:8px 12px;border-radius:8px;background:var(--accent-soft);font-size:13.5px;color:var(--dim)}
+.only b{color:var(--head);font-weight:600}.only button{all:unset;cursor:pointer;font:12px var(--mono);color:var(--accent);white-space:nowrap}
+.hide{display:none!important}
+.chan{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0;color:var(--fg)}
+.chan:hover{border-color:var(--accent);text-decoration:none}
+.chan .name{font-size:20px;font-weight:700;color:var(--head)}
+.chan .lede{font-size:16px;margin:6px 0 12px;color:var(--fg)}
+.chan ol{margin:0 0 12px;padding-left:20px;color:var(--fg);font-size:15px}.chan ol li{margin:4px 0}
+footer{margin-top:72px;font:12px var(--mono);color:var(--faint)}
+@media (max-width:1060px){
+  main.wide{padding-bottom:80px}
+  .tiers{grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:20px 32px;overflow:visible;align-items:start}
+  .tier-1,.tier-2,.tier-3{height:auto;overflow:visible;padding-bottom:0}
+  .tier-1{grid-column:1 / -1}
+  .t-head{position:static}
+  .t-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
+  .t-list button{width:auto;white-space:nowrap;border:1px solid var(--line)}.t-list button.on{border-color:transparent}
+}
+@media (max-width:740px){
+  main.wide{padding:24px 16px 72px}
+  .tiers{grid-template-columns:1fr;gap:24px}
+  header.ch .back{order:-1;margin:0 2px 0 0;font-size:20px;color:var(--faint)}header.ch .bt{display:none}header.ch h1 .stats{flex-basis:100%}
+  .vopen .top{grid-template-columns:88px 1fr;gap:0 12px}
+  .vopen h3{font-size:15.5px}
+  h1{font-size:25px}.lede{font-size:17px}
+  ul.points li{display:block}ul.points li span{display:inline}.t{margin-left:6px;font-size:11px}
+}
+</style></head><body><main><nav class=bnav><a href='../ai-engineer.html'>← AI Engineer</a><a class=ytb href='https://youtu.be/Hs6nyeN5-bw' target=_blank rel=noopener>▶ Watch on YouTube ↗</a></nav><header class=bhead><div class=bh-main><div class=vtitle>Fighting Slop — Ankit Jain, Aviator</div><h1>Stop reading diffs: review intent, evidence and decisions, and own the rules instead of the code</h1><div class=bmeta>Ankit Jain, Aviator · Dec 4 · 24 min</div></div><a class=thumb href='https://youtu.be/Hs6nyeN5-bw' target=_blank rel=noopener tabindex=-1 aria-hidden=true><img loading=lazy alt='' src='https://i.ytimg.com/vi/Hs6nyeN5-bw/mqdefault.jpg'><span class=len>24 min</span></a></header><p class=bpitch>AI now writes 600-line PRs that nobody can really review, and AI bots already catch most bugs. Jain argues review was never about bugs: it&#x27;s how a team keeps a shared model of the system. So stop reading diffs. Let agents argue before the PR, compile repeated comments into checks, and have humans review only the decisions and the captured evidence. His 9-person team merged 4x the PRs, in 3.4 hours instead of 2.1 days, with fewer reverts.</p><section class=bsec><h2>Claims</h2><ol class=claims><li><b>Code review is for shared mental models, not bugs.</b> Only 14% of review comments are bugs.<a class=t href='https://youtu.be/Hs6nyeN5-bw?t=204' target=_blank rel=noopener>▶ 3:24</a><blockquote>&quot;Code review is not about the code. It&#x27;s not about finding bugs. It&#x27;s for us to build mental models.&quot;</blockquote></li><li><b>AI PRs are too big to review by reading.</b> The median is 600+ lines, past the 400 where review quality drops, and a diff never shows why.<a class=t href='https://youtu.be/Hs6nyeN5-bw?t=309' target=_blank rel=noopener>▶ 5:09</a></li><li><b>Fully automated review loses the decisions.</b> Opinions and trade-offs are the part only humans add.<a class=t href='https://youtu.be/Hs6nyeN5-bw?t=357' target=_blank rel=noopener>▶ 5:57</a></li><li><b>Let agents argue before a PR exists.</b> An author agent and a reviewer agent with opposite goals, with every disagreement written down.<a class=t href='https://youtu.be/Hs6nyeN5-bw?t=504' target=_blank rel=noopener>▶ 8:24</a></li><li><b>Capture intent and acceptance criteria instead of specs.</b> Specs rot unless maintained; intent and criteria already live in the agent session.<a class=t href='https://youtu.be/Hs6nyeN5-bw?t=555' target=_blank rel=noopener>▶ 9:15</a></li><li><b>Repeated review comments are unwritten rules.</b> Mine them into invariants, then compile them to deterministic checks.<a class=t href='https://youtu.be/Hs6nyeN5-bw?t=655' target=_blank rel=noopener>▶ 10:55</a><blockquote>&quot;Every comment your team repeats is a guard rail you haven&#x27;t written.&quot;</blockquote></li><li><b>A rule without an owner goes stale.</b><a class=t href='https://youtu.be/Hs6nyeN5-bw?t=763' target=_blank rel=noopener>▶ 12:43</a></li><li><b>Humans should own the rules that verify the code, not the code.</b><a class=t href='https://youtu.be/Hs6nyeN5-bw?t=1095' target=_blank rel=noopener>▶ 18:15</a><blockquote>&quot;You can outsource your thinking, you can&#x27;t outsource your understanding.&quot;</blockquote></li></ol></section><section class=bsec><h2>Takeaways</h2><ul class=fpts><li>AI reviewers took over the bug-hunting, <b>which</b> exposed that human review comments were mostly decisions.</li><li>Decisions outlive the PR, <b>which</b> makes a weekly decision log the team&#x27;s tribal knowledge for agents.</li><li><b>Mine</b> your last 1,000 review comments and ship the top 20 as CI checks.</li><li><b>Review</b> intent, decisions and evidence instead of the diff.</li></ul></section><footer>built Dec 8 · channel feeds &amp; insights</footer></main></body></html>

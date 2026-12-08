@@ -228,50 +228,129 @@ CSS = """
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--line:#262830;--fg:#d3d5db;--dim:#959aa5;--faint:#6c717c;
 --head:#f1f2f5;--accent:#9fabff;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}}
-*{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0}html{zoom:.85}@media (max-width:560px){html{zoom:.95}}
-body{font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-main{max-width:700px;margin:0 auto;padding:44px 20px 96px}
+*{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0;height:100%;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.tier-1::-webkit-scrollbar,.tier-2::-webkit-scrollbar,.tier-3::-webkit-scrollbar{display:none}html{zoom:.88}@media (max-width:560px){html{zoom:.96}}
+body{font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:40px 20px 96px}
+main.wide{max-width:1380px;padding:24px 24px 0}
+@media (min-width:1061px){body:has(main.wide){overflow:hidden}main.wide{height:100%;display:flex;flex-direction:column}main.wide>footer{display:none}}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.crumb{font:13px var(--mono);color:var(--faint)}.crumb a{color:var(--dim)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@keyframes ins-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 h1{color:var(--head);font-size:30px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.015em}
-.lede{font-size:19px;line-height:1.5;color:var(--head);margin:0 0 10px;max-width:62ch}header.ch h1{font-size:22px;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}header.ch h1 .stats{font-weight:400;letter-spacing:0}header.ch h1 a.yt{color:var(--head)}header.ch h1 a.yt:hover{text-decoration:none;color:var(--accent)}header.ch .ext{font-size:14px;font-weight:400;color:var(--faint);margin-left:5px;vertical-align:2px}header.ch h1 a.yt:hover .ext{color:var(--accent)}header.ch .back{margin-left:auto;font:400 13px var(--mono);color:var(--dim)}header.ch .back:hover{color:var(--head)}header.ch .lede{font-size:15px;line-height:1.5;color:var(--dim);margin:0;max-width:78ch}
+.lede{font-size:19px;line-height:1.5;color:var(--head);margin:0 0 10px;max-width:62ch}
+header.ch{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:0}
+header.ch h1{font-size:22px;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+header.ch h1 .stats{font-weight:400;letter-spacing:0}
+header.ch h1 a.yt{color:var(--head)}header.ch h1 a.yt:hover{text-decoration:none;color:var(--accent)}
+header.ch .ext{font-size:14px;font-weight:400;color:var(--faint);margin-left:5px;vertical-align:2px}
+header.ch h1 a.yt:hover .ext{color:var(--accent)}
+header.ch .back{margin-left:auto;font:400 13px var(--mono);color:var(--dim)}header.ch .back:hover{color:var(--head)}
+header.ch .lede{font-size:15px;line-height:1.5;color:var(--dim);margin:0;max-width:78ch}
 .stats{font:13px var(--mono);color:var(--faint);margin:0}
-h2{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:40px 0 12px}
-.tag{display:inline-block;font:600 11px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:0 7px;border-radius:5px;
-margin-right:8px;vertical-align:1px;background:var(--accent-soft);color:var(--accent)}
+.tag{display:inline-block;font:600 11px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:0 7px;border-radius:5px;margin-right:8px;vertical-align:1px;background:var(--accent-soft);color:var(--accent)}
 .tag.new{background:var(--new-soft);color:var(--new)}.tag.tension{background:var(--warn-soft);color:var(--warn)}
-nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:24px 0 4px;position:sticky;top:0;background:var(--bg);z-index:2}
-nav.tabs a{font:600 14px var(--sans);color:var(--dim);padding:12px 14px 10px;border-bottom:2px solid transparent}
-nav.tabs a:hover{text-decoration:none;color:var(--head)}nav.tabs a.on{color:var(--head);border-color:var(--accent)}
-nav.tabs .n{font:12px var(--mono);color:var(--faint);margin-left:5px}
-section.pane{display:none}section.pane.on{display:block}
-.day{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:36px 0 4px}
-.vid{display:block;padding:0;margin:0;border-bottom:1px solid var(--line)}.dayitems .vid:last-child{border-bottom:0}.vid>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center;padding:12px 0}.vid>summary::-webkit-details-marker{display:none}.vid .main{min-width:0}.vid .body{margin:0 0 18px;padding:0;animation:ins-in .16s ease}.thumb{display:block;border-radius:7px;overflow:hidden;background:var(--line);aspect-ratio:16/9;position:relative}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .len{position:absolute;right:5px;bottom:5px;font:600 10.5px var(--mono);background:rgba(0,0,0,.78);color:#fff;padding:1px 5px;border-radius:4px}
-.vid h3{font-size:17px;line-height:1.35;margin:0;color:var(--head);font-weight:600;letter-spacing:-.01em;transition:color .14s ease}.vid>summary:hover h3,.vid[open]>summary h3{color:var(--accent)}
-.by{font-size:13.5px;color:var(--faint);margin:3px 0 0}
-.vid .meta{font:12px var(--mono);color:var(--faint);margin:10px 0 0;padding-left:16px}.vid .meta a{color:var(--accent)}
-.pitch{margin:0;max-width:66ch;line-height:1.65;color:var(--dim)}.pitch b{color:var(--head);font-weight:600}ul.fpts{list-style:none;padding:0;margin:0;max-width:66ch}ul.fpts li{position:relative;padding:3px 0 3px 16px;color:var(--dim);font-size:15px;line-height:1.6}ul.fpts li::before{content:"•";position:absolute;left:0;color:var(--faint)}ul.fpts li b{color:var(--fg);font-weight:600}
+.tiers{display:grid;grid-template-columns:196px minmax(290px,390px) minmax(0,1fr);gap:0 40px;align-items:stretch;margin-top:20px;flex:1;min-height:0;overflow:hidden}
+.tier-1,.tier-2,.tier-3{height:100%;overflow-y:auto;scrollbar-width:none;padding-bottom:48px}
+.t-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.t-head h2{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0}
+.t-head .cnt{font:12px var(--mono);color:var(--faint)}
+.t-list{display:flex;flex-direction:column;gap:2px}
+.t-list button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;cursor:pointer;padding:7px 10px;border-radius:7px;font-size:14px;line-height:1.35;color:var(--dim);transition:all .12s ease}
+.t-list button:hover{color:var(--head);background:var(--card)}
+.t-list button.on{color:var(--accent);background:var(--accent-soft);font-weight:550}
+.t-list button span{font:11.5px var(--mono);color:var(--faint)}
+.t-list button.on span{color:var(--accent)}
+.ins{display:block;padding:0;margin:0;border-bottom:1px solid var(--line)}
+.ins:last-of-type{border-bottom:0}
+.ins>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:10px;padding:11px 0}
+.ins>summary::-webkit-details-marker{display:none}
+.ins h3{flex:1;font-size:15.5px;line-height:1.38;margin:0;color:var(--head);letter-spacing:-.01em;font-weight:600;transition:color .14s ease}
+.ins>summary:hover h3,.ins[open]>summary h3{color:var(--accent)}
+.ins>summary .scnt{flex:none;font:12px var(--mono);color:var(--faint);margin-top:2px;white-space:nowrap;transition:opacity .14s ease}
+.ins[open]>summary .scnt{opacity:0;pointer-events:none}
+.ins .ins-body{margin:0 0 14px;padding:0;animation:ins-in .15s ease}
+.ins ul.fpts li{font-size:14px;line-height:1.55}
+.dim{color:var(--faint)}
+.day{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 2px}
+.tier-3 .day:first-of-type{margin-top:4px}
+.vopen{padding:18px 0;border-bottom:1px solid var(--line)}
+.vopen:first-of-type{padding-top:6px}
+.dayitems .vopen:last-child{border-bottom:0}
+.vopen .top{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center}
+.vopen .main{min-width:0}
+.vopen h3{font-size:17px;line-height:1.35;margin:0;color:var(--head);font-weight:600;letter-spacing:-.01em}
+.vopen h3 a{color:inherit}.vopen h3 a:hover{color:var(--accent);text-decoration:none}
+.vopen .body{margin-top:12px}
+.vopen .meta{font:12px var(--mono);color:var(--faint);margin:10px 0 0;padding-left:16px;display:flex;gap:12px;flex-wrap:wrap}
+.vopen .meta a{color:var(--accent)}.vopen .meta a.ytl{color:var(--dim)}.vopen .meta a.ytl:hover{color:var(--head)}
+.bnav{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--dim);margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.bnav a{color:var(--dim)}.bnav a:hover{color:var(--head);text-decoration:none}.bnav a.ytb{color:var(--accent)}
+.bhead{display:grid;grid-template-columns:1fr 210px;gap:16px 24px;align-items:center;margin:0 0 22px}
+.bhead .bh-main{min-width:0}
+.bhead .vtitle{font:500 13px var(--mono);color:var(--faint);margin:0 0 6px}
+.bhead h1{font-size:25px;line-height:1.25;margin:0 0 10px;letter-spacing:-.02em}
+.bhead .bmeta{font:13px var(--mono);color:var(--faint);margin:0}
+.bhead .thumb{border-radius:9px}
+@media (max-width:600px){.bhead{grid-template-columns:1fr;gap:14px}.bhead .thumb{max-width:280px}}
+.bpitch{font-size:16.5px;line-height:1.65;color:var(--fg);margin:0 0 28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.bsec{margin:28px 0 0}
+.bsec h2{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
+ol.claims{padding-left:22px;margin:0}
+ol.claims>li{margin:0 0 14px;color:var(--dim);font-size:15px;line-height:1.6;padding-left:4px}
+ol.claims>li b{color:var(--head);font-weight:600}
+ol.claims>li .t{margin-left:6px}
+ol.claims blockquote{margin:8px 0 2px;padding:6px 14px;border-left:2px solid var(--line);color:var(--fg);font-style:italic;font-size:14.5px}
+pre.flow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13px/1.55 var(--mono);color:var(--fg);margin:0 0 12px}
+.bnote{font-size:14.5px;line-height:1.6;color:var(--dim);margin:6px 0}
+.bnote b{color:var(--head);font-weight:600}
+.thumb{display:block;border-radius:6px;overflow:hidden;background:var(--line);aspect-ratio:16/9;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .len{position:absolute;right:4px;bottom:4px;font:600 10px var(--mono);background:rgba(0,0,0,.78);color:#fff;padding:1px 4px;border-radius:3px}
+.by{font-size:13px;color:var(--faint);margin:3px 0 0}
+.pitch{margin:0;max-width:66ch;line-height:1.65;color:var(--dim)}.pitch b{color:var(--head);font-weight:600}
+ul.fpts{list-style:none;padding:0;margin:0;max-width:68ch}
+ul.fpts li{position:relative;padding:3px 0 3px 16px;color:var(--dim);font-size:14.5px;line-height:1.6}
+ul.fpts li::before{content:"•";position:absolute;left:0;color:var(--faint)}
+ul.fpts li b{color:var(--fg);font-weight:600}
+ul.fpts li.act{color:var(--fg)}
+ul.fpts li.ten{color:var(--dim)}ul.fpts li.ten b{color:var(--dim);font-weight:600}
 ul.points{list-style:none;padding:0;margin:0}
-ul.points li{display:flex;gap:12px;align-items:baseline;padding:5px 0;color:var(--dim);font-size:15px;line-height:1.5}
+ul.points li{display:flex;gap:12px;align-items:baseline;padding:5px 0;color:var(--dim);font-size:14.5px;line-height:1.5}
 ul.points li span{flex:1}
-.t{flex:none;font:12px var(--mono);color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:5px;white-space:nowrap}
+.t{flex:none;font:11.5px var(--mono);color:var(--accent);background:var(--accent-soft);padding:1px 6px;border-radius:4px;white-space:nowrap}
 .t:hover{text-decoration:none;filter:brightness(1.1)}
 .changes{font-size:14px;color:var(--dim);margin:10px 0 0}
-@keyframes ins-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}.ins{display:block;padding:0;margin:0;border-bottom:1px solid var(--line)}.theme .ins:last-of-type{border-bottom:0}.theme h2+.ins{margin-top:4px}.ins>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:12px;padding:14px 0}.ins>summary::-webkit-details-marker{display:none}.ins h3{flex:1;font-size:19px;line-height:1.35;margin:0;color:var(--head);letter-spacing:-.015em;font-weight:600;transition:color .14s ease}.ins>summary:hover h3,.ins[open]>summary h3{color:var(--accent)}.ins>summary .scnt{flex:none;font:12px var(--mono);color:var(--faint);margin-top:5px;white-space:nowrap;transition:opacity .15s ease}.ins[open]>summary .scnt{opacity:0;pointer-events:none}.ins .ins-body{margin:0 0 18px;padding:0;animation:ins-in .16s ease}.ins ul.fpts{margin:0;max-width:740px}.ins ul.fpts li{font-size:15px;line-height:1.6;color:var(--dim);padding:3px 0 3px 16px}.ins ul.fpts li.act{color:var(--fg)}.ins ul.fpts li.ten{color:var(--dim)}.ins ul.fpts li.ten b{color:var(--dim);font-weight:600}.dim{color:var(--faint)}.ins .meta{font:12px var(--mono);color:var(--faint);margin:12px 0 0;padding-left:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ins .count{color:var(--accent)}.dots{letter-spacing:2px;color:var(--accent)}.dots i{font-style:normal;color:var(--line)}
 .who{color:var(--head);font-weight:600}
 .see{font-size:13px;color:var(--faint);margin:8px 0 0}
-details.loose{margin-top:28px}details.loose summary{cursor:pointer;color:var(--dim);font-size:14px}
+details.loose{margin-top:20px}details.loose summary{cursor:pointer;color:var(--dim);font-size:13.5px}
 .empty{color:var(--faint)}
+.only{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 8px;padding:8px 12px;border-radius:8px;background:var(--accent-soft);font-size:13.5px;color:var(--dim)}
+.only b{color:var(--head);font-weight:600}.only button{all:unset;cursor:pointer;font:12px var(--mono);color:var(--accent);white-space:nowrap}
+.hide{display:none!important}
 .chan{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0;color:var(--fg)}
 .chan:hover{border-color:var(--accent);text-decoration:none}
 .chan .name{font-size:20px;font-weight:700;color:var(--head)}
 .chan .lede{font-size:16px;margin:6px 0 12px;color:var(--fg)}
 .chan ol{margin:0 0 12px;padding-left:20px;color:var(--fg);font-size:15px}.chan ol li{margin:4px 0}
-footer{margin-top:72px;font:12px var(--mono);color:var(--faint)}main.wide{max-width:1000px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:0 56px;align-items:start}main.wide>header{grid-column:1 / -1}main.wide>nav.tabs{grid-column:2;grid-row:2}main.wide>aside.side{grid-column:1;grid-row:3;align-self:stretch}main.wide>.panes{grid-column:2;grid-row:3}main.wide>footer{grid-column:2}.pane>:first-child{margin-top:28px}.pane>.theme:first-child>h2{margin-top:0}.side .in{position:sticky;top:64px;padding-top:28px}.side .label{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px 10px;line-height:1.6}.side button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;cursor:pointer;padding:6px 10px;border-radius:7px;font-size:14px;line-height:1.35;color:var(--dim)}.side button:hover{color:var(--head);background:var(--card)}.side button.on{color:var(--accent);background:var(--accent-soft)}.side button:focus-visible{outline:2px solid var(--accent)}.side button span{font:12px var(--mono);color:var(--faint);padding-top:2px}.hide{display:none!important}h2 .tn{margin-left:8px;color:var(--line);font-weight:400}.theme+.theme h2,.theme+details{margin-top:48px}.only{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:20px 0 0;padding:10px 14px;border-radius:8px;background:var(--accent-soft);font-size:14px;color:var(--dim)}.only b{color:var(--head);font-weight:600}.only button{all:unset;cursor:pointer;font:12px var(--mono);color:var(--accent);white-space:nowrap}a.count:hover{text-decoration:none;filter:brightness(1.15)}
-.mob{display:none}@media (max-width:860px){main.wide{display:flex;flex-direction:column;align-items:stretch;max-width:700px}header.ch .back{order:-1;margin:0 2px 0 0;font-size:20px;color:var(--faint)}header.ch .bt{display:none}header.ch h1 .stats{flex-basis:100%}main.wide>header{order:1}main.wide>aside.side{order:2;margin-top:16px}main.wide>nav.tabs{order:3;margin-top:12px}main.wide>.panes{order:4}main.wide>footer{order:5}.side .in{position:static;padding-top:0}.mob{display:inline}.side .label{display:none}.side .list{display:flex;gap:6px;overflow-x:auto;padding:0 0 4px;margin:0;scrollbar-width:none}.side button{width:auto;white-space:nowrap;border:1px solid var(--line)}.side button.on{border-color:transparent}}@media (max-width:560px){main{padding:28px 16px 72px}.vid>summary{grid-template-columns:88px 1fr;gap:0 12px}.vid h3{font-size:15.5px}h1{font-size:25px}.lede{font-size:17px}
-ul.points li{display:block}ul.points li span{display:inline}.t{margin-left:6px;font-size:11px}.ins h3{font-size:17.5px}}
+footer{margin-top:72px;font:12px var(--mono);color:var(--faint)}
+@media (max-width:1060px){
+  main.wide{padding-bottom:80px}
+  .tiers{grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:20px 32px;overflow:visible;align-items:start}
+  .tier-1,.tier-2,.tier-3{height:auto;overflow:visible;padding-bottom:0}
+  .tier-1{grid-column:1 / -1}
+  .t-head{position:static}
+  .t-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
+  .t-list button{width:auto;white-space:nowrap;border:1px solid var(--line)}.t-list button.on{border-color:transparent}
+}
+@media (max-width:740px){
+  main.wide{padding:24px 16px 72px}
+  .tiers{grid-template-columns:1fr;gap:24px}
+  header.ch .back{order:-1;margin:0 2px 0 0;font-size:20px;color:var(--faint)}header.ch .bt{display:none}header.ch h1 .stats{flex-basis:100%}
+  .vopen .top{grid-template-columns:88px 1fr;gap:0 12px}
+  .vopen h3{font-size:15.5px}
+  h1{font-size:25px}.lede{font-size:17px}
+  ul.points li{display:block}ul.points li span{display:inline}.t{margin-left:6px;font-size:11px}
+}
 """
 
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
@@ -334,7 +413,7 @@ def load_briefs(d: Path) -> dict[str, dict]:
         except ValueError:
             ins = []
         if fm.get("video"):
-            out[fm["video"]] = {"published": fm.get("published", ""), "insights": ins}
+            out[fm["video"]] = {"published": fm.get("published", ""), "insights": ins, "path": b, "fm": fm}
     return out
 
 
@@ -463,13 +542,12 @@ def render_changes(changes: list[tuple[str, str]], ins: dict) -> str:
     return "".join(rows)
 
 
-def render_feed(days: list[dict], ins: dict, briefs: dict) -> str:
+def render_feed(days: list[dict], ins: dict, briefs: dict, slug: str = "") -> str:
     if not days:
         return "<p class=empty>No feed yet. Run <code>/ytb refresh</code>.</p>"
     heads = {i["head"]: i for t in ins["themes"] for i in t["items"]}
     theme_of = {i["head"]: slugify(t["name"], 40) for t in ins["themes"] for i in t["items"]}
-    out = ["<div class='only hide'><span>Talks behind <b></b></span><button type=button>✕ Show all</button></div>"]
-    first = True
+    out = ["<div class='only hide'><span>Talks for <b></b></span><button type=button id=clr>✕ Show all</button></div>"]
     for day in days:
         parts = [p.strip() for p in day["head"].split("·")]
         out.append(f"<div class=day>{esc(' · '.join([nice_date(parts[0])] + parts[1:]))}</div><div class=dayitems>")
@@ -479,6 +557,13 @@ def render_feed(days: list[dict], ins: dict, briefs: dict) -> str:
             talk, _, who = title.partition(" — ")
             vid = vid_of(url)
             br = briefs.get(vid, {})
+            brief_href = f"{slug}/{vid}.html" if (slug and vid and br.get("path")) else ""
+            if brief_href:
+                h = f"<a href='{esc(brief_href)}'>{esc(talk)}</a>"
+            elif url:
+                h = f"<a href='{esc(url)}' target=_blank rel=noopener>{esc(talk)}</a>"
+            else:
+                h = esc(talk)
             pub = nice_date(br.get("published", "")) if br.get("published") else ""
             by = " · ".join(x for x in (esc(who), esc(pub)) if x)
             joins = [heads[x] for x in br.get("insights", []) if x in heads]
@@ -492,40 +577,140 @@ def render_feed(days: list[dict], ins: dict, briefs: dict) -> str:
                     txt, _, chip = stamp(pt)
                     rows.append(f"<li>{inline(txt)}{(' ' + chip) if chip else ''}</li>")
                 pts = f"<ul class=fpts>{''.join(rows)}</ul>"
-            watch = f"<div class=meta><a href='{esc(url)}' target=_blank rel=noopener>▶ Watch on YouTube ↗</a></div>" if url else ""
-            op = " open" if first else ""
-            first = False
-            out.append(f"<details class=vid name=feed{op} data-themes='{th}' data-ins='{ia}'><summary>"
+            links = []
+            if brief_href:
+                links.append(f"<a href='{esc(brief_href)}'>Read brief →</a>")
+            if url:
+                links.append(f"<a class=ytl href='{esc(url)}' target=_blank rel=noopener>▶ Watch on YouTube ↗</a>")
+            meta_html = f"<div class=meta>{''.join(links)}</div>" if links else ""
+            out.append(f"<article class=vopen data-themes='{th}' data-ins='{ia}'><div class=top>"
                        + thumb(vid, url, length)
-                       + f"<div class=main><h3>{esc(talk)}</h3>" + (f"<div class=by>{by}</div>" if by else "") + "</div></summary>"
+                       + f"<div class=main><h3>{h}</h3>" + (f"<div class=by>{by}</div>" if by else "") + "</div></div>"
                        + "<div class=body>" + (f"<p class=pitch>{lead_sentence(it['pitch'])}</p>" if it["pitch"] else "")
-                       + pts + watch + "</div></details>")
+                       + pts + meta_html + "</div></article>")
         if day["changes"] and not day["items"]:
             out.append(f"<ul class='points changes'>{render_changes(parse_changes(day['changes']), ins)}</ul>")
         out.append("</div>")
     return "".join(out)
 
 
+def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str) -> str:
+    text = body(path).strip()
+    lines = text.splitlines()
+    finding = ""
+    pitch = ""
+    sections: list[tuple[str, list[str]]] = []
+    cur_sec: tuple[str, list[str]] | None = None
+    in_code = False
+    for raw in lines:
+        line = raw.rstrip()
+        if line.startswith("```"):
+            in_code = not in_code
+            if cur_sec is not None:
+                cur_sec[1].append(line)
+            continue
+        if in_code:
+            if cur_sec is not None:
+                cur_sec[1].append(raw.rstrip("\n"))
+            continue
+        if line.startswith("# ") and not finding:
+            finding = line[2:].strip()
+        elif line.startswith("## "):
+            cur_sec = (line[3:].strip(), [])
+            sections.append(cur_sec)
+        elif cur_sec is not None:
+            cur_sec[1].append(line)
+        elif line.startswith("**Pitch:**"):
+            pitch = line.split("**Pitch:**", 1)[1].strip()
+        elif pitch and line.strip():
+            pitch += " " + line.strip()
+
+    url = fm.get("url", "")
+    vid = fm.get("video", "") or vid_of(url)
+    vtitle = fm.get("title", "")
+    speaker = fm.get("speaker", "")
+    pub = nice_date(fm.get("published", "")) if fm.get("published") else ""
+    mins = f"{fm['minutes']} min" if fm.get("minutes") else ""
+    bmeta = " · ".join(x for x in (esc(speaker), esc(pub), esc(mins)) if x)
+    nav = (f"<nav class=bnav><a href='../{esc(ch_slug)}.html'>← {esc(ch_name)}</a>"
+           + (f"<a class=ytb href='{esc(url)}' target=_blank rel=noopener>▶ Watch on YouTube ↗</a>" if url else "")
+           + "</nav>")
+    head = (f"<header class=bhead><div class=bh-main>"
+            + (f"<div class=vtitle>{esc(vtitle)}</div>" if vtitle else "")
+            + f"<h1>{inline(finding or vtitle)}</h1>"
+            + (f"<div class=bmeta>{bmeta}</div>" if bmeta else "")
+            + "</div>" + thumb(vid, url, mins)
+            + "</header>"
+            + (f"<p class=bpitch>{inline(pitch)}</p>" if pitch else ""))
+
+    sec_html = []
+    for title, slines in sections:
+        low = title.lower()
+        if low in ("concepts", "how it works", "evidence"):
+            continue
+        inner = []
+        if low == "claims":
+            items: list[tuple[str, list[str]]] = []
+            for ln in slines:
+                s = ln.strip()
+                if not s:
+                    continue
+                if re.match(r"^\d+\.\s+", s):
+                    items.append((re.sub(r"^\d+\.\s+", "", s), []))
+                elif s.startswith("> ") and items:
+                    items[-1][1].append(s[2:].strip())
+                elif items:
+                    items[-1] = (items[-1][0] + " " + s, items[-1][1])
+            lis = []
+            for main_txt, quotes in items:
+                txt, _, chip = stamp(main_txt)
+                qs = "".join(f"<blockquote>{inline(q)}</blockquote>" for q in quotes)
+                lis.append(f"<li>{inline(txt)}{chip}{qs}</li>")
+            if lis:
+                inner.append(f"<ol class=claims>{''.join(lis)}</ol>")
+        elif low == "how it works":
+            code_buf: list[str] = []
+            in_c = False
+            notes: list[str] = []
+            for ln in slines:
+                if ln.strip().startswith("```"):
+                    if in_c:
+                        inner.append(f"<pre class=flow>{esc(chr(10).join(code_buf))}</pre>")
+                        code_buf = []
+                    in_c = not in_c
+                elif in_c:
+                    code_buf.append(ln)
+                elif ln.strip():
+                    notes.append(ln.strip())
+            for n in notes:
+                n_html = re.sub(r"^(Trade-off:|Failure mode:)", r"<b>\1</b>", inline(n))
+                inner.append(f"<p class=bnote>{n_html}</p>")
+        else:
+            bullets = []
+            for ln in slines:
+                s = ln.strip()
+                if s.startswith("- "):
+                    txt, _, chip = stamp(s[2:].strip())
+                    bullets.append(f"<li>{inline(txt)}{(' ' + chip) if chip else ''}</li>")
+                elif s and bullets:
+                    bullets[-1] = bullets[-1][:-5] + " " + inline(s) + "</li>"
+            if bullets:
+                inner.append(f"<ul class=fpts>{''.join(bullets)}</ul>")
+        if inner:
+            sec_html.append(f"<section class=bsec><h2>{esc(title)}</h2>{''.join(inner)}</section>")
+    return page(finding or vtitle or ch_name, nav + head + "".join(sec_html), wide=False)
+
+
 def render_insights(ins: dict, changed: dict | None = None) -> str:
-    changed = changed or {}
     if not ins["themes"]:
         return "<p class=empty>No insights yet: an insight needs two videos that agree.</p>"
     out = []
     first = True
     for t in ins["themes"]:
-        out.append(f"<section class=theme data-theme='{slugify(t['name'], 40)}'><h2>{esc(t['name'])}"
-                   f"<span class=tn>{len(t['items'])}</span></h2>")
+        tslug = slugify(t["name"], 40)
         for i in t["items"]:
             n = len(i["talks"])
-            speakers = {stamp(re.sub(r"^\d\d-\d\d\s*·\s*", "", l))[1] for l in i["talks"]} - {""}
-            meta = [dots(n) + f" <a class=count href='#feed' data-ins='{anchor(i['head'])}' "
-                    f"title='Show these talks in the feed'>View {n} talk{'s' if n != 1 else ''} →</a>"]
-            if len(speakers) and len(speakers) != n:
-                meta.append(f"{len(speakers)} speakers")
-            if i["meta"].get("joined") and i["meta"].get("joined") != i["meta"].get("new"):
-                meta.append(f"updated {esc(nice_date(i['meta']['joined']))}")
-            elif i["meta"].get("new"):
-                meta.append(f"since {esc(nice_date(i['meta']['new']))}")
+            aid = anchor(i["head"])
             pts = []
             why_pts = i["why"] if len(i["why"]) > 1 else re.split(r"(?<=[.!?])\s+", i["why"][0]) if i["why"] else []
             for p in why_pts:
@@ -543,11 +728,10 @@ def render_insights(ins: dict, changed: dict | None = None) -> str:
             see = "".join(f"<div class=see>See also: {inline(x)}</div>" for x in i["see"])
             op = " open" if first else ""
             first = False
-            out.append(f"<details class=ins name=insights{op} id='{anchor(i['head'])}'>"
+            out.append(f"<details class=ins name=insights{op} id='{aid}' data-theme='{tslug}' data-aid='{aid}'>"
                        f"<summary><h3>{inline(i['head'])}</h3>"
-                       f"<span class=scnt>{n} talk{'s' if n != 1 else ''}</span></summary>"
-                       f"<div class=ins-body>{pts_html}{see}<div class=meta>{' · '.join(meta)}</div></div></details>")
-        out.append("</section>")
+                       f"<span class=scnt>{n}</span></summary>"
+                       f"<div class=ins-body>{pts_html}{see}</div></details>")
     if ins["loose"]:
         rows = []
         for line in ins["loose"]:
@@ -555,43 +739,43 @@ def render_insights(ins: dict, changed: dict | None = None) -> str:
             line, _, hint = line.partition(" — ")
             text, who, chip = stamp(line)
             rows.append(f"<li><span>{f'<span class=who>{esc(who)}</span> · ' if who else ''}{inline(text)}</span>{chip}</li>")
-        out.append(f"<details class='loose theme' data-theme='_loose'><summary>{len(rows)} idea{'s' if len(rows) != 1 else ''} not yet connected</summary>"
+        out.append(f"<details class=loose><summary>{len(rows)} idea{'s' if len(rows) != 1 else ''} not yet connected</summary>"
                    f"<ul class=points>{''.join(rows)}</ul></details>")
     return "".join(out)
 
 
-TABS_JS = """<script>
-function go(){var h=location.hash.slice(1),t=h=='insights'?'insights':'feed';
-document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id=='p-'+t)});
-document.querySelectorAll('nav.tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.t==t)})}
-document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
-history.replaceState(null,'','#insights');go();var el=document.getElementById(a.dataset.go);
-if(el){if(el.tagName=='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});el.animate([{outline:'2px solid var(--accent)'},{outline:'2px solid transparent'}],{duration:1600})}});
-var F='all',I='',IL='';
+TIERS_JS = """<script>
+var firstTopic=document.querySelector('.t-list button');
+var F=firstTopic?firstTopic.dataset.f:'all',I='',IL='';
 function apply(){
-document.querySelectorAll('.side button').forEach(function(b){var on=b.dataset.f==F;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-document.querySelectorAll('.theme').forEach(function(t){t.classList.toggle('hide',F!='all'&&t.dataset.theme!=F)});
-document.querySelectorAll('.vid[data-themes]').forEach(function(a){
-var okT=F=='all'||a.dataset.themes.split(' ').indexOf(F)>=0, okI=!I||(a.dataset.ins||'').split(' ').indexOf(I)>=0;
-a.classList.toggle('hide',!(okT&&okI))});
-document.querySelectorAll('.dayitems').forEach(function(d){var p=d.previousElementSibling,n=d.querySelectorAll('.vid:not(.hide)').length,
-filtered=F!='all'||!!I;d.classList.toggle('hide',filtered&&!n);if(p)p.classList.toggle('hide',filtered&&!n)});
-if(I){var fv=document.querySelector('.vid:not(.hide)');if(fv)fv.open=true}
-var bar=document.querySelector('.only');if(bar){bar.classList.toggle('hide',!I);bar.querySelector('b').textContent=IL}}
+document.querySelectorAll('.t-list button').forEach(function(b){var on=b.dataset.f==F;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+var ivis=0;
+document.querySelectorAll('details.ins').forEach(function(d){
+var show=F=='all'||d.dataset.theme==F;d.classList.toggle('hide',!show);if(!show&&d.open)d.open=false;if(show)ivis++});
+var ic=document.getElementById('icnt');if(ic)ic.textContent=ivis;
+var vis=0;
+document.querySelectorAll('.vopen').forEach(function(v){
+var okT=F=='all'||(v.dataset.themes||'').split(' ').indexOf(F)>=0, okI=!I||(v.dataset.ins||'').split(' ').indexOf(I)>=0;
+var show=okT&&okI;v.classList.toggle('hide',!show);if(show)vis++});
+document.querySelectorAll('.dayitems').forEach(function(d){
+var n=d.querySelectorAll('.vopen:not(.hide)').length;d.classList.toggle('hide',!n);
+if(d.previousElementSibling)d.previousElementSibling.classList.toggle('hide',!n)});
+var bar=document.querySelector('.only');if(bar){bar.classList.toggle('hide',!I);if(I)bar.querySelector('b').textContent=IL}
+var fc=document.getElementById('fcnt');if(fc)fc.textContent=vis+(vis==1?' video':' videos');
+var t3=document.querySelector('.tier-3');if(t3)t3.scrollTop=0}
 document.addEventListener('click',function(e){
-var b=e.target.closest('.side button');if(b){F=b.dataset.f;I='';apply();return}
-var c=e.target.closest('a.count[data-ins]');if(c){e.preventDefault();F='all';I=c.dataset.ins;IL=c.closest('.ins').querySelector('h3').firstChild.textContent.trim();
-history.replaceState(null,'','#feed');go();apply();scrollTo({top:0,behavior:'smooth'});return}
-if(e.target.closest('.only button')){I='';apply();return}
-if(e.target.closest('[data-go]')){F='all';I='';apply();return}
-if(e.target.closest('nav.tabs a')){I='';apply()}});
-addEventListener('hashchange',go);go();
-document.addEventListener('click',function(e){if(e.target.closest('a'))return;var s=e.target.closest('details.ins>summary,details.vid>summary');if(!s)return;
-var d=s.parentElement;if(d.open)return;var y=d.getBoundingClientRect().top;
-requestAnimationFrame(function(){var dy=d.getBoundingClientRect().top-y;if(Math.abs(dy)>2)scrollBy(0,dy)})});
-document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.matches('details.ins,details.vid')&&d.open){
-var sel=d.classList.contains('vid')?'details.vid[open]':'details.ins[open]';
-document.querySelectorAll(sel).forEach(function(o){if(o!==d)o.open=false})}},true);
+var b=e.target.closest('.t-list button');
+if(b){F=b.dataset.f;I='';IL='';document.querySelectorAll('details.ins[open]').forEach(function(d){d.open=false});apply();
+var first=document.querySelector('details.ins:not(.hide)');if(first)first.open=true;return}
+if(e.target.closest('#clr')){I='';IL='';document.querySelectorAll('details.ins[open]').forEach(function(d){d.open=false});apply();return}});
+document.addEventListener('toggle',function(e){var d=e.target;
+if(d.matches&&d.matches('details.ins')){
+if(d.open){document.querySelectorAll('details.ins[open]').forEach(function(o){if(o!==d)o.open=false});
+I=d.dataset.aid;IL=d.querySelector('h3').textContent.trim();apply()}
+else if(I===d.dataset.aid){I='';IL='';apply()}}},true);
+var init=document.querySelector('details.ins[open]');
+if(init){I=init.dataset.aid;IL=init.querySelector('h3').textContent.trim()}
+apply();
 </script>"""
 
 
@@ -632,17 +816,25 @@ def cmd_render(a) -> None:
                      f"{f'<span class=stats>updated {esc(updated)}</span>' if updated else ''}<a class=back href='index.html' aria-label='All channels'>←<span class=bt> All channels</span></a></h1>"
                      f"<p class=lede>{inline(lede)}</p></header>")
         n_items = sum(len(x["items"]) for x in days)
-        tabs = (f"<nav class=tabs><a href='#feed' data-t=feed>Feed<span class=n>{n_items}</span></a>"
-                f"<a href='#insights' data-t=insights>Insights<span class=n>{n_ins}</span></a></nav>"
-                f"<div class=panes><section class=pane id=p-feed>{render_feed(days, ins, briefs)}</section>"
-                f"<section class=pane id=p-insights>{render_insights(ins, changed)}</section></div>{TABS_JS}")
-        n_all = sum(len(t["items"]) for t in ins["themes"])
-        btns = [f"<button data-f=all class=on aria-pressed=true>All<span>{n_all}</span></button>"]
-        btns += [f"<button data-f='{slugify(t['name'], 40)}' aria-pressed=false>{esc(t['name'])}<span>{len(t['items'])}</span></button>"
-                 for t in ins["themes"]]
-        side = ("<aside class=side aria-label='Themes'><div class=in>"
-                f"<div class=label>Themes</div><div class=list>{''.join(btns)}</div></div></aside>") if ins["themes"] else ""
-        (docs / f"{slug}.html").write_text(page(name, head_html + side + tabs, wide=bool(side)))
+        brief_dir = docs / slug
+        if briefs:
+            brief_dir.mkdir(parents=True, exist_ok=True)
+            for vid, br in briefs.items():
+                if br.get("path"):
+                    (brief_dir / f"{vid}.html").write_text(render_brief(br["path"], br.get("fm", {}), slug, name))
+        if ins["themes"]:
+            btns = [f"<button data-f='{slugify(t['name'], 40)}' class='{'on' if idx == 0 else ''}' aria-pressed='{'true' if idx == 0 else 'false'}'>"
+                    f"{esc(t['name'])}<span>{len(t['items'])}</span></button>"
+                    for idx, t in enumerate(ins["themes"])]
+            inner = (head_html
+                     + "<div class=tiers>"
+                     + f"<aside class=tier-1 aria-label='Topics'><div class=t-head><h2>Topics</h2></div><div class=t-list>{''.join(btns)}</div></aside>"
+                     + f"<section class=tier-2 aria-label='Insights'><div class=t-head><h2>Insights</h2><span class=cnt id=icnt>{n_ins}</span></div>{render_insights(ins)}</section>"
+                     + f"<section class=tier-3 aria-label='Feed'><div class=t-head><h2>Feed</h2><span class=cnt id=fcnt>{n_items} videos</span></div>{render_feed(days, ins, briefs, slug)}</section>"
+                     + f"</div>{TIERS_JS}")
+            (docs / f"{slug}.html").write_text(page(name, inner, wide=True))
+        else:
+            (docs / f"{slug}.html").write_text(page(name, head_html + render_feed(days, ins, briefs, slug), wide=False))
 
         top3 = [i["head"] for t in ins["themes"] for i in t["items"]]
         top3 = sorted(top3, key=lambda h: -next(len(i["talks"]) for t in ins["themes"] for i in t["items"] if i["head"] == h))[:3]
