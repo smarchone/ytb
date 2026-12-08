@@ -228,19 +228,18 @@ CSS = """
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--surf:#181a20;--line:#262830;--fg:#b8bbc3;--dim:#a2a6af;--faint:#767b86;
 --head:#c8cbd2;--accent:#8e99e0;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}}
-*{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0;height:100%;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.tier-1::-webkit-scrollbar,.tier-2::-webkit-scrollbar,.tier-3::-webkit-scrollbar{display:none}html{zoom:.88}@media (max-width:560px){html{zoom:.96}}
+*{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0;height:100%;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}html{zoom:.88}@media (max-width:560px){html{zoom:.96}}
 body{font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 main{max-width:720px;margin:0 auto;padding:40px 20px 96px}
-main.wide{max-width:1380px;padding:24px 24px 0}
-@media (min-width:1061px){body:has(main.wide){overflow:hidden}main.wide{height:100%;display:flex;flex-direction:column}main.wide>footer{display:none}}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+a{color:var(--accent);text-decoration:none}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 @keyframes ins-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 h1{color:var(--head);font-size:30px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.015em}
+h1.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 14px}.brand .logo{flex:none}.brand .wm{font-size:30px;font-weight:750;letter-spacing:-.02em}.brand .tag-line{font:500 14px var(--mono);color:var(--faint);letter-spacing:0;margin-top:6px}
 .lede{font-size:19px;line-height:1.5;color:var(--head);margin:0 0 10px;max-width:62ch}
 header.ch{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:0}
 header.ch h1{font-size:22px;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
-header.ch h1 .stats{font-weight:400;letter-spacing:0}
+header.ch h1 .stats{font-weight:400;letter-spacing:0}header.ch .home{display:inline-flex;align-self:center;margin-right:-2px}header.ch .home:hover{filter:brightness(1.1)}
 header.ch h1 a.yt{color:var(--head)}header.ch h1 a.yt:hover{text-decoration:none;color:var(--accent)}
 header.ch .ext{font-size:14px;font-weight:400;color:var(--faint);margin-left:5px;vertical-align:2px}
 header.ch h1 a.yt:hover .ext{color:var(--accent)}
@@ -249,37 +248,15 @@ header.ch .lede{font-size:15px;line-height:1.5;color:var(--dim);margin:0;max-wid
 .stats{font:13px var(--mono);color:var(--faint);margin:0}
 .tag{display:inline-block;font:600 11px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:0 7px;border-radius:5px;margin-right:8px;vertical-align:1px;background:var(--accent-soft);color:var(--accent)}
 .tag.new{background:var(--new-soft);color:var(--new)}.tag.tension{background:var(--warn-soft);color:var(--warn)}
-.tiers{display:grid;grid-template-columns:196px minmax(290px,390px) minmax(0,1fr);gap:0 40px;align-items:stretch;margin-top:20px;flex:1;min-height:0;overflow:hidden}
-.tier-1,.tier-2,.tier-3{height:100%;overflow-y:auto;scrollbar-width:none;padding-bottom:48px}
-.t-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
-.t-head h2{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0}
-.t-head .cnt{font:12px var(--mono);color:var(--faint)}
-.t-list{display:flex;flex-direction:column;gap:2px}
-.t-list button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;cursor:pointer;padding:7px 10px;border-radius:7px;font-size:14px;line-height:1.35;color:var(--dim);transition:all .12s ease}
-.t-list button:hover{color:var(--head);background:var(--card)}
-.t-list button.on{color:var(--accent);background:var(--accent-soft);font-weight:550}
-.t-list button span{font:11.5px var(--mono);color:var(--faint)}
-.t-list button.on span{color:var(--accent)}
-.ins{display:block;padding:4px 0;margin:0;border-bottom:1px solid var(--line)}
-.ins:last-of-type{border-bottom:0}
-.ins>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;transition:background .14s ease}
-.ins>summary:hover{background:var(--surf)}
-.ins[open]>summary{background:var(--accent-soft)}
-.ins>summary::-webkit-details-marker{display:none}
-.ins h3{flex:1;font-size:14px;line-height:1.45;margin:0;color:var(--dim);letter-spacing:0;font-weight:500;transition:color .14s ease}
-.ins>summary:hover h3,.ins[open]>summary h3{color:var(--fg)}
-.ins .ins-body{margin:0 0 12px;padding:8px 10px 0;animation:ins-in .15s ease}
-.ins ul.fpts li{font-size:14px;line-height:1.55}
 .dim{color:var(--faint)}
 .day{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 2px}
-.tier-3 .day:first-of-type{margin-top:4px}
 .vopen{padding:16px 0;border-bottom:1px solid var(--line)}
 .vopen:first-of-type{padding-top:6px}
 .dayitems .vopen:last-child{border-bottom:0}
 .vopen .top{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center}
 .vopen .main{min-width:0}
 .vopen h3{font-size:16.5px;line-height:1.35;margin:0;color:var(--fg);font-weight:550;letter-spacing:-.01em}
-.vopen h3 a{color:inherit}.vopen h3 a:hover{color:var(--head);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.vopen h3 a{color:inherit}.vopen h3 a:hover{color:var(--head)}
 .vopen .body{margin-top:10px;padding-left:128px}
 @media (max-width:740px){.vopen .body{padding-left:0}}
 main b{font-weight:550}
@@ -343,25 +320,65 @@ details.loose{margin-top:20px}details.loose summary{cursor:pointer;color:var(--d
 .chan:hover{border-color:var(--accent);text-decoration:none}
 .chan .name{font-size:20px;font-weight:700;color:var(--head)}
 .chan .lede{font-size:16px;margin:6px 0 12px;color:var(--fg)}
-footer{margin-top:72px;font:12px var(--mono);color:var(--faint)}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;padding:9px 20px;text-align:center;font:12px var(--mono);color:var(--faint);background:var(--bg);border-top:1px solid var(--line)}
 footer .heart{color:#d9534f;margin:0 2px}footer a.gh{color:var(--faint);margin-left:8px;display:inline-flex;align-items:center;gap:5px;vertical-align:-2px}footer a.gh:hover{text-decoration:none}footer a.gh:hover{color:var(--head)}
-@media (max-width:1060px){
-  main.wide{padding-bottom:80px}
-  .tiers{grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:20px 32px;overflow:visible;align-items:start}
-  .tier-1,.tier-2,.tier-3{height:auto;overflow:visible;padding-bottom:0}
-  .tier-1{grid-column:1 / -1}
-  .t-head{position:static}
-  .t-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
-  .t-list button{width:auto;white-space:nowrap;border:1px solid var(--line)}.t-list button.on{border-color:transparent}
-}
 @media (max-width:740px){
-  main.wide{padding:24px 16px 72px}
-  .tiers{grid-template-columns:1fr;gap:24px}
-  header.ch .back{order:-1;margin:0 2px 0 0;font-size:20px;color:var(--faint)}header.ch .bt{display:none}header.ch h1 .stats{flex-basis:100%}
+  header.ch .back{display:none}header.ch .bt{display:none}header.ch h1 .stats{flex-basis:100%}
   .vopen .top{grid-template-columns:88px 1fr;gap:0 12px}
   .vopen h3{font-size:15.5px}
   h1{font-size:25px}.lede{font-size:17px}
   ul.points li{display:block}ul.points li span{display:inline}.t{margin-left:6px;font-size:11px}
+}
+main.wiki-page{max-width:1160px;padding-top:28px}
+.wiki{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 56px;margin-top:24px;align-items:start}
+details.toc{position:sticky;top:20px;max-height:calc(100vh - 90px);overflow-y:auto;scrollbar-width:none}
+details.toc::-webkit-scrollbar{display:none}
+details.toc>summary{display:none}
+.tree{font-size:13.5px;line-height:1.4}
+.tree a{display:block;color:var(--dim);padding:5px 10px;border-radius:7px}
+.tree a:hover{text-decoration:none;color:var(--head);background:var(--surf)}
+.tree a.on{color:var(--accent);background:var(--accent-soft)}
+.tree a span{font:11.5px var(--mono);color:var(--faint);margin-left:6px}
+.tree .tn-home{font-weight:550;color:var(--fg);margin-bottom:10px}
+.tree .tn-home span{margin-left:8px;font-weight:400}
+.tn-topic{margin:0 0 12px}
+.tree .tn-t{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--faint);display:flex;justify-content:space-between}
+.tree .tn-t span{margin:0}
+.tree ul{list-style:none;margin:2px 0 0;padding:0 0 0 10px;border-left:1px solid var(--line);margin-left:10px}
+.tree ul a{padding:4px 10px}
+.view{display:none;max-width:70ch;animation:ins-in .15s ease}.view.on{display:block}
+.vh{font-size:26px;line-height:1.25;letter-spacing:-.02em;margin:0 0 14px}
+.vsub{color:var(--faint);font-size:14px;margin:-6px 0 20px}
+.crumb{font:12.5px var(--mono);color:var(--faint);margin:0 0 8px}.crumb a{color:var(--faint)}.crumb a:hover{color:var(--accent)}
+.why{font-size:16.5px;line-height:1.7;color:var(--fg);margin:0 0 18px}
+.take{background:var(--accent-soft);border-radius:10px;padding:12px 16px;color:var(--head);font-size:15px;line-height:1.6;margin:0 0 8px}
+.take b{display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:2px}
+.asec{margin:30px 0 0}
+.asec h2{font:600 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+ul.ev{list-style:none;margin:0;padding:0}
+.evi{display:grid;grid-template-columns:120px 1fr;gap:0 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.evi:first-child{padding-top:4px}
+.evt{display:block}.evt:hover{text-decoration:none;filter:brightness(1.1)}
+.evb{min-width:0}
+.evb .f{font-size:15px;line-height:1.4;font-weight:550}.evb .f a{color:var(--fg)}.evb .f a:hover{color:var(--head)}
+.evb .m{font-size:12.5px;color:var(--faint);margin-top:2px}
+.claim{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--fg)}.claim .t{margin-left:4px}
+.claim.ten{border-left:2px solid var(--warn);padding-left:10px;color:var(--dim)}.claim.ten b{color:var(--warn);font-weight:600}
+ul.tlist{list-style:none;padding:0;margin:0}
+ul.tlist li{padding:14px 0;border-bottom:1px solid var(--line)}ul.tlist li>a{font-size:16px;font-weight:550}
+ul.tlist p{margin:4px 0 0;color:var(--dim);font-size:14.5px}
+.rc{margin:0 0 30px}.rc .day{margin:0 0 6px}
+.rc .changes{margin:0 0 8px}.rc .changes li{gap:0}.rc .changes .tag{flex:none;width:70px;text-align:center}.rc .changes li a{flex:none;margin-right:5px}
+.rc a.row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:var(--fg)}
+.rc a.row:hover{text-decoration:none}.rc a.row:hover .f{color:var(--head)}
+.rc .f{font-size:15px;line-height:1.4;font-weight:550}.rc .m{font-size:12.5px;color:var(--faint);margin-top:2px}
+@media (max-width:860px){
+  .wiki{grid-template-columns:1fr;margin-top:16px}
+  details.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:10px;padding:4px 8px;margin-bottom:22px}
+  details.toc>summary{display:block;cursor:pointer;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim);padding:8px 4px}
+  details.toc[open]>summary{margin-bottom:6px}
+  .vh{font-size:23px}
+  .evi{grid-template-columns:88px 1fr;gap:0 12px}
 }
 """
 
@@ -553,7 +570,7 @@ def render_changes(changes: list[tuple[str, str]], ins: dict) -> str:
         i = find_insight(label, ins)
         if i:  # show the insight's full heading and live talk count, linked to its card
             n = len(i["talks"])
-            txt = (f"<a href='#insights' data-go='{anchor(i['head'])}'>{inline(i['head'])}</a>"
+            txt = (f"<a href='#{anchor(i['head'])}'>{inline(i['head'])}</a>"
                    f" <span class=stats>· {n} talk{'s' if n != 1 else ''}</span>")
         else:
             txt = inline(label)
@@ -736,81 +753,147 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
     return page(finding or vtitle or ch_name, nav + head + "".join(sec_html) + pn, wide=False, cls="brief", up="../", dated=False)
 
 
-def render_insights(ins: dict, changed: dict | None = None) -> str:
-    if not ins["themes"]:
-        return "<p class=empty>No insights yet: an insight needs two videos that agree.</p>"
-    out = []
-    first = True
+def tslug(name: str) -> str:
+    return "t-" + slugify(name, 40)
+
+
+def evidence(lines: list[str], kind: str, groups: dict, order: list) -> None:
+    """Group an insight's evidence lines by talk: video id → [(kind, claim html, ▶ chip)]."""
+    for line in lines:
+        line = re.sub(r"^\d\d-\d\d\s*·\s*", "", line)
+        txt, who, chip = stamp(line)
+        m = re.search(r"\]\((https?://[^)\s]+)\)\s*$", line)
+        key = vid_of(m.group(1)) if m else line
+        if key not in groups:
+            groups[key] = {"who": who, "claims": []}
+            order.append(key)
+        groups[key]["claims"].append((kind, inline(txt[:1].upper() + txt[1:]), chip))
+
+
+def ev_entry(key: str, g: dict, briefs: dict, slug: str) -> str:
+    """One talk: thumbnail, title (→ brief), speaker · date · length, then what it says here."""
+    br = briefs.get(key, {})
+    fm = br.get("fm", {})
+    talk = fm.get("title", "").partition(" — ")[0]
+    mins = f"{fm['minutes']} min" if fm.get("minutes") else ""
+    by = " · ".join(esc(x) for x in (fm.get("speaker", "") or g["who"], nice_date(br.get("published", "")), mins) if x)
+    href = f"{esc(slug)}/{key}.html" if br.get("path") else ""
+    title = f"<a href='{href}'>{esc(talk)}</a>" if href and talk else esc(talk or g["who"])
+    th = thumb(key, "").replace("<a ", "<span ").replace("</a>", "</span>") if br else ""
+    if href and th:
+        th = f"<a class=evt href='{href}' tabindex=-1 aria-hidden=true>{th}</a>"
+    claims = "".join(f"<p class='claim{' ten' if k == 'ten' else ''}'>"
+                     + ("<b>Counterpoint:</b> " if k == "ten" else "") + f"{c}{(' ' + ch) if ch else ''}</p>"
+                     for k, c, ch in g["claims"])
+    ten = " ten" if g["claims"] and all(k == "ten" for k, _, _ in g["claims"]) else ""
+    return (f"<li class='evi{ten}'>{th}<div class=evb><div class=f>{title}</div>"
+            + (f"<div class=m>{by}</div>" if by else "") + claims + "</div></li>")
+
+
+def render_tree(ins: dict) -> str:
+    rows = ["<a class=tn-home href='#overview' data-v=overview>Feed</a>"]
     for t in ins["themes"]:
-        tslug = slugify(t["name"], 40)
-        for i in t["items"]:
-            aid = anchor(i["head"])
-            pts = []
-            why_pts = i["why"] if len(i["why"]) > 1 else re.split(r"(?<=[.!?])\s+", i["why"][0]) if i["why"] else []
-            for p in why_pts:
-                if p:
-                    pts.append(f"<li>{inline(p)}</li>")
-            if i["sowhat"]:
-                pts.append(f"<li class=act><b>Takeaway:</b> {inline(i['sowhat'])}</li>")
-            for x in i["tension"]:
-                x = re.sub(r"^\d\d-\d\d\s*·\s*", "", x)
-                txt, who, chip = stamp(x)
-                txt = txt[0].upper() + txt[1:] if txt else txt
-                by = f" <span class=dim>— {esc(who)}</span>" if who else ""
-                pts.append(f"<li class=ten><b>Counterpoint:</b> {inline(txt)}{by}{(' ' + chip) if chip else ''}</li>")
-            pts_html = f"<ul class=fpts>{''.join(pts)}</ul>" if pts else ""
-            see = "".join(f"<div class=see>See also: {inline(x)}</div>" for x in i["see"])
-            op = " open" if first else ""
-            first = False
-            out.append(f"<details class=ins name=insights{op} id='{aid}' data-theme='{tslug}' data-aid='{aid}'>"
-                       f"<summary><h3>{inline(i['head'])}</h3></summary>"
-                       f"<div class=ins-body>{pts_html}{see}</div></details>")
+        kids = "".join(f"<li><a href='#{anchor(i['head'])}' data-v='{anchor(i['head'])}'>{inline(i['head'])}</a></li>"
+                       for i in t["items"])
+        rows.append(f"<div class=tn-topic><a class=tn-t href='#{tslug(t['name'])}' data-v='{tslug(t['name'])}'>{esc(t['name'])}"
+                    f"<span>{len(t['items'])}</span></a><ul>{kids}</ul></div>")
     if ins["loose"]:
+        rows.append(f"<a class=tn-home href='#loose' data-v=loose>Not yet connected <span>{len(ins['loose'])}</span></a>")
+    return f"<nav class=tree aria-label=Contents>{''.join(rows)}</nav>"
+
+
+def render_overview(ins: dict, days: list[dict], briefs: dict, slug: str) -> str:
+    out = ["<section class=view id=overview><h1 class=vh>Feed</h1>"]
+    for day in days:
+        parts = [p.strip() for p in day["head"].split("·")]
+        rest = [x for x in parts[1:] if not re.search(r"skipped|failed", x, re.I)]
+        out.append(f"<div class=rc><h2 class=day>Added {esc(nice_date(parts[0]))}"
+                   f"{(' · ' + esc(' · '.join(rest))) if rest else ''}</h2>")
         rows = []
-        for line in ins["loose"]:
-            line = re.sub(r"^\d\d-\d\d\s*·\s*", "", line)
-            line, _, hint = line.partition(" — ")
-            text, who, chip = stamp(line)
-            rows.append(f"<li><span>{f'<span class=who>{esc(who)}</span> · ' if who else ''}{inline(text)}</span>{chip}</li>")
-        out.append(f"<details class=loose><summary>{len(rows)} idea{'s' if len(rows) != 1 else ''} not yet connected</summary>"
-                   f"<ul class=points>{''.join(rows)}</ul></details>")
-    return "".join(out)
+        for it in day["items"]:
+            m = re.match(r"\[(.+?)\]\((https?://[^)]+)\)\s*(?:·\s*(.+))?", it["head"])
+            title, url, mins = (m.group(1), m.group(2), m.group(3) or "") if m else (it["head"], "", "")
+            talk, _, who = title.partition(" — ")
+            vid = vid_of(url)
+            br = briefs.get(vid, {})
+            href = f"{slug}/{vid}.html" if br.get("path") else url
+            pub = nice_date(br.get("published", "")) if br.get("published") else ""
+            length = re.sub(r"\s*min$", " min", mins.strip())
+            by = " · ".join(esc(x) for x in (who, pub, length) if x)
+            rows.append(f"<a class=row href='{esc(href)}'>{thumb(vid, '').replace('<a ', '<span ').replace('</a>', '</span>')}"
+                        f"<div><div class=f>{esc(talk)}</div><div class=m>{by}</div></div></a>")
+        out.append(f"<div class=rows>{''.join(rows)}</div></div>")
+    return "".join(out) + "</section>"
 
 
-TIERS_JS = """<script>
-var firstTopic=document.querySelector('.t-list button');
-var F=firstTopic?firstTopic.dataset.f:'all',I='',IL='';
-function apply(){
-document.querySelectorAll('.t-list button').forEach(function(b){var on=b.dataset.f==F;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-var ivis=0;
-document.querySelectorAll('details.ins').forEach(function(d){
-var show=F=='all'||d.dataset.theme==F;d.classList.toggle('hide',!show);if(!show&&d.open)d.open=false;if(show)ivis++});
-var ic=document.getElementById('icnt');if(ic)ic.textContent=ivis;
-var vis=0;
-document.querySelectorAll('.vopen').forEach(function(v){
-var okT=F=='all'||(v.dataset.themes||'').split(' ').indexOf(F)>=0, okI=!I||(v.dataset.ins||'').split(' ').indexOf(I)>=0;
-var show=okT&&okI;v.classList.toggle('hide',!show);if(show)vis++});
-document.querySelectorAll('.dayitems').forEach(function(d){
-var n=d.querySelectorAll('.vopen:not(.hide)').length;d.classList.toggle('hide',!n);
-if(d.previousElementSibling)d.previousElementSibling.classList.toggle('hide',!n)});
-var bar=document.querySelector('.only');if(bar){bar.classList.toggle('hide',!I);if(I)bar.querySelector('b').textContent=IL}
-var fc=document.getElementById('fcnt');if(fc)fc.textContent=vis+(vis==1?' video':' videos');
-var t3=document.querySelector('.tier-3');if(t3)t3.scrollTop=0}
-document.addEventListener('click',function(e){
-var b=e.target.closest('.t-list button');
-if(b){F=b.dataset.f;I='';IL='';document.querySelectorAll('details.ins[open]').forEach(function(d){d.open=false});apply();
-var first=document.querySelector('details.ins:not(.hide)');if(first)first.open=true;return}
-if(e.target.closest('#clr')){I='';IL='';document.querySelectorAll('details.ins[open]').forEach(function(d){d.open=false});apply();return}});
-document.addEventListener('toggle',function(e){var d=e.target;
-if(d.matches&&d.matches('details.ins')){
-if(d.open){document.querySelectorAll('details.ins[open]').forEach(function(o){if(o!==d)o.open=false});
-I=d.dataset.aid;IL=d.querySelector('h3').textContent.trim();apply()}
-else if(I===d.dataset.aid){I='';IL='';apply()}}},true);
-var hd=location.hash&&document.getElementById(location.hash.slice(1));
-if(hd&&hd.matches('details.ins')){F=hd.dataset.theme;document.querySelectorAll('details.ins[open]').forEach(function(o){o.open=false});hd.open=true;setTimeout(function(){hd.scrollIntoView({block:'nearest'})},0)}
-var init=document.querySelector('details.ins[open]');
-if(init){I=init.dataset.aid;IL=init.querySelector('h3').textContent.trim()}
-apply();
+def render_topic(t: dict) -> str:
+    rows = []
+    for i in t["items"]:
+        n = len(i["talks"])
+        rows.append(f"<li><a href='#{anchor(i['head'])}'>{inline(i['head'])}</a>"
+                    f"<span class=stats> · {n} talk{'s' if n != 1 else ''}</span>"
+                    + (f"<p>{inline(i['sowhat'])}</p>" if i["sowhat"] else "") + "</li>")
+    return (f"<section class=view id='{tslug(t['name'])}'><div class=crumb>Topic</div>"
+            f"<h1 class=vh>{esc(t['name'])}</h1><ul class=tlist>{''.join(rows)}</ul></section>")
+
+
+def render_article(t: dict, i: dict, briefs: dict, slug: str) -> str:
+    why = " ".join(i["why"])
+    n = len(i["talks"])
+    groups: dict = {}
+    order: list = []
+    evidence(i["talks"], "for", groups, order)
+    evidence(i["tension"], "ten", groups, order)
+    extra = sorted((v for v, b in briefs.items() if i["head"] in b.get("insights", []) and v not in groups),
+                   key=lambda v: (briefs[v]["published"], v), reverse=True)
+    for v in extra:
+        groups[v] = {"who": "", "claims": []}
+        order.append(v)
+    ev = [ev_entry(k, groups[k], briefs, slug) for k in order]
+    see = "".join(f"<p class=see>See also: {inline(x)}</p>" for x in i["see"])
+    return (f"<article class=view id='{anchor(i['head'])}'>"
+            f"<div class=crumb><a href='#{tslug(t['name'])}'>{esc(t['name'])}</a> · {n} talk{'s' if n != 1 else ''}</div>"
+            f"<h1 class=vh>{inline(i['head'])}</h1>"
+            + (f"<p class=why>{inline(why)}</p>" if why else "")
+            + (f"<div class=take><b>Takeaway</b>{inline(i['sowhat'])}</div>" if i["sowhat"] else "")
+            + (f"<section class=asec><h2>Evidence · {len(ev)} talk{'s' if len(ev) != 1 else ''}</h2><ul class=ev>{''.join(ev)}</ul></section>" if ev else "")
+            + see
+            + "</article>")
+
+
+def render_loose(ins: dict) -> str:
+    rows = []
+    for line in ins["loose"]:
+        line = re.sub(r"^\d\d-\d\d\s*·\s*", "", line)
+        line, _, hint = line.partition(" — ")
+        text, who, chip = stamp(line)
+        rows.append(f"<li><span>{f'<span class=who>{esc(who)}</span> · ' if who else ''}{inline(text)}</span>{chip}</li>")
+    return ("<section class=view id=loose><h1 class=vh>Not yet connected</h1>"
+            "<p class=vsub>Ideas from one talk so far. They become insights when a second talk agrees.</p>"
+            f"<ul class=points>{''.join(rows)}</ul></section>")
+
+
+def render_wiki(ins: dict, days: list[dict], briefs: dict, slug: str) -> str:
+    views = [render_overview(ins, days, briefs, slug)]
+    for t in ins["themes"]:
+        views.append(render_topic(t))
+        views += [render_article(t, i, briefs, slug) for i in t["items"]]
+    if ins["loose"]:
+        views.append(render_loose(ins))
+    return (f"<div class=wiki><details class=toc><summary>Contents</summary>{render_tree(ins)}</details>"
+            f"<div class=pane>{''.join(views)}</div></div>{WIKI_JS}")
+
+
+WIKI_JS = """<script>
+var toc=document.querySelector('details.toc'),wide=matchMedia('(min-width:861px)');
+function syncToc(){toc.open=wide.matches}
+function show(){var id=location.hash.slice(1),v=id&&document.getElementById(id);
+if(!v||!v.classList.contains('view')){v=document.getElementById('overview');id='overview'}
+document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x===v)});
+document.querySelectorAll('.tree a').forEach(function(a){a.classList.toggle('on',a.dataset.v===id)});
+if(!wide.matches)toc.open=false;
+window.scrollTo(0,0)}
+wide.addEventListener('change',syncToc);addEventListener('hashchange',show);syncToc();show();
 </script>"""
 
 
@@ -824,6 +907,12 @@ def render_latest(latest: list[tuple], n: int = 6) -> str:
 
 
 REPO = "https://github.com/smarchone/ytb"
+LOGO_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' class='logo' viewBox='0 0 32 32' width='34' height='34' aria-hidden='true'>"
+            "<rect width='32' height='32' rx='9' fill='{tile}'/>"
+            "<path d='M11.5 8.6v14.8a1.2 1.2 0 0 0 1.8 1l11.6-7.4a1.2 1.2 0 0 0 0-2L13.3 7.6a1.2 1.2 0 0 0-1.8 1z' fill='{mark}'/>"
+            "<path d='M9 13.1h17M9 18.9h17' stroke='{tile}' stroke-width='1.8'/></svg>")
+LOGO = LOGO_SVG.format(tile="var(--accent)", mark="var(--bg)")              # inline: follows the page theme
+FAVICON = LOGO_SVG.format(tile="#3d4fd6", mark="#fff").replace(" class='logo'", "").replace(" aria-hidden='true'", "")
 GH_ICON = ("<svg viewBox='0 0 16 16' width=14 height=14 aria-hidden=true fill=currentColor><path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 "
            "2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15"
            "-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31"
@@ -840,7 +929,7 @@ def page(title: str, inner: str, wide: bool = False, cls: str = "", up: str = ""
     built = f"built {nice_date(dt.date.today().isoformat())} · " if dated else ""
     return ("<!doctype html><html lang=en><head><meta charset=utf-8>"
             "<meta name=viewport content='width=device-width,initial-scale=1'>"
-            f"<title>{esc(title)}</title><link rel=stylesheet href='{up}style.css'></head><body>{main}{inner}"
+            f"<title>{esc(title)}</title><link rel=icon type='image/svg+xml' href='{up}favicon.svg'><link rel=stylesheet href='{up}style.css'></head><body>{main}{inner}"
             f"<footer>{built}made with <span class=heart aria-label=love>♥</span>"
             f"<a class=gh href='{REPO}' target=_blank rel=noopener aria-label='Source on GitHub' title='Source on GitHub'>{GH_ICON}<span>smarchone/ytb</span></a>"
             "</footer></main></body></html>")
@@ -850,6 +939,7 @@ def cmd_render(a) -> None:
     docs = ROOT / "docs"
     docs.mkdir(parents=True, exist_ok=True)
     (docs / "style.css").write_text(CSS)
+    (docs / "favicon.svg").write_text(FAVICON)
     cards = []
     latest: list[tuple] = []
     for ch in sorted(ROOT.glob("*/channel.md")):
@@ -865,18 +955,11 @@ def cmd_render(a) -> None:
         lede = ins["stance"] or meta.get("about", "")
         stats = f"{n_ins} insights · {n_vid} videos" + (f" · updated {esc(updated)}" if updated else "")
 
-        changed = {}  # insight heading → new | joined | tension, from the newest refresh block
-        if days:
-            for kind, label in parse_changes(days[0]["changes"]):
-                hit = find_insight(label, ins)
-                if hit:
-                    changed[hit["head"]] = kind
-
-        head_html = (f"<header class=ch><h1><a class=yt href='{esc(meta.get('url', ''))}' target=_blank rel=noopener "
+        home = LOGO.replace("width='34' height='34'", "width='26' height='26'")
+        head_html = (f"<header class=ch><h1><a class=home href='index.html' aria-label='YTB home' title='YTB home'>{home}</a><a class=yt href='{esc(meta.get('url', ''))}' target=_blank rel=noopener "
                      f"title='Open the channel on YouTube'>{esc(name)}<span class=ext aria-hidden=true>↗</span></a>"
                      f"{f'<span class=stats>updated {esc(updated)}</span>' if updated else ''}<a class=back href='index.html' aria-label='All channels'>←<span class=bt> All channels</span></a></h1>"
                      f"<p class=lede>{inline(lede)}</p></header>")
-        n_items = sum(len(x["items"]) for x in days)
         brief_dir = docs / slug
         if briefs:
             brief_dir.mkdir(parents=True, exist_ok=True)
@@ -892,23 +975,14 @@ def cmd_render(a) -> None:
                     render_brief(briefs[vid]["path"], briefs[vid].get("fm", {}), slug, name, prev, nxt, known))
                 latest.append((briefs[vid]["published"], slug, name, vid, title_of[vid], briefs[vid]["fm"]))
         if ins["themes"]:
-            btns = [f"<button data-f='{slugify(t['name'], 40)}' class='{'on' if idx == 0 else ''}' aria-pressed='{'true' if idx == 0 else 'false'}'>"
-                    f"{esc(t['name'])}</button>"
-                    for idx, t in enumerate(ins["themes"])]
-            inner = (head_html
-                     + "<div class=tiers>"
-                     + f"<aside class=tier-1 aria-label='Topics'><div class=t-head><h2>Topics</h2></div><div class=t-list>{''.join(btns)}</div></aside>"
-                     + f"<section class=tier-2 aria-label='Insights'><div class=t-head><h2>Insights</h2><span class=cnt id=icnt>{n_ins}</span></div>{render_insights(ins)}</section>"
-                     + f"<section class=tier-3 aria-label='Feed'><div class=t-head><h2>Feed</h2><span class=cnt id=fcnt>{n_items} videos</span></div>{render_feed(days, ins, briefs, slug)}</section>"
-                     + f"</div>{TIERS_JS}")
-            (docs / f"{slug}.html").write_text(page(name, inner, wide=True))
+            (docs / f"{slug}.html").write_text(page(name, head_html + render_wiki(ins, days, briefs, slug), cls="wiki-page"))
         else:
             (docs / f"{slug}.html").write_text(page(name, head_html + render_feed(days, ins, briefs, slug), wide=False))
 
         cards.append(f"<a class=chan href='{slug}.html'><div class=name>{esc(name)}</div>"
                      f"<p class=lede>{inline(lede)}</p>"
                      + f"<p class=stats>{stats}</p></a>")
-    idx = ("<header><h1>YTB : channel feed &amp; insights</h1>"
+    idx = (f"<header><h1 class=brand>{LOGO}<span class=wm>YTB</span><span class=tag-line>channel feed &amp; insights</span></h1>"
            "<p class=lede>What each YouTube channel said that's new, and the ideas that keep coming back across its videos.</p></header>"
            + ("".join(cards) or "<p class=empty>No channels yet.</p>")
            + render_latest(latest))
