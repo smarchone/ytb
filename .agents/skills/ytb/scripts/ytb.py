@@ -223,10 +223,10 @@ def cmd_pending(a) -> None:
 # ---------- render: parse feed.md / insights.md into entries, lay them out for scanning ----------
 
 CSS = """
-:root{--bg:#fbfaf7;--card:#fff;--line:#e7e4dc;--fg:#2b2a27;--dim:#6b6860;--faint:#9a968c;--head:#141310;
+:root{--bg:#fbfaf7;--card:#fff;--surf:#f2efe8;--line:#e7e4dc;--fg:#2b2a27;--dim:#6b6860;--faint:#9a968c;--head:#141310;
 --accent:#3d4fd6;--accent-soft:#eef0fd;--new:#1f7a4d;--new-soft:#e6f4ec;--warn:#a2620b;--warn-soft:#fbf1e1;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--line:#262830;--fg:#d3d5db;--dim:#959aa5;--faint:#6c717c;
+@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--surf:#181a20;--line:#262830;--fg:#d3d5db;--dim:#959aa5;--faint:#6c717c;
 --head:#f1f2f5;--accent:#9fabff;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}}
 *{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0;height:100%;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.tier-1::-webkit-scrollbar,.tier-2::-webkit-scrollbar,.tier-3::-webkit-scrollbar{display:none}html{zoom:.88}@media (max-width:560px){html{zoom:.96}}
 body{font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -260,29 +260,30 @@ header.ch .lede{font-size:15px;line-height:1.5;color:var(--dim);margin:0;max-wid
 .t-list button.on{color:var(--accent);background:var(--accent-soft);font-weight:550}
 .t-list button span{font:11.5px var(--mono);color:var(--faint)}
 .t-list button.on span{color:var(--accent)}
-.ins{display:block;padding:0;margin:0;border-bottom:1px solid var(--line)}
+.ins{display:block;padding:4px 0;margin:0;border-bottom:1px solid var(--line)}
 .ins:last-of-type{border-bottom:0}
-.ins>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:10px;padding:11px 0}
+.ins>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;transition:background .14s ease}
+.ins>summary:hover{background:var(--surf)}
+.ins[open]>summary{background:var(--accent-soft)}
 .ins>summary::-webkit-details-marker{display:none}
-.ins h3{flex:1;font-size:15.5px;line-height:1.38;margin:0;color:var(--head);letter-spacing:-.01em;font-weight:600;transition:color .14s ease}
-.ins>summary:hover h3,.ins[open]>summary h3{color:var(--accent)}
-.ins>summary .scnt{flex:none;font:12px var(--mono);color:var(--faint);margin-top:2px;white-space:nowrap;transition:opacity .14s ease}
-.ins[open]>summary .scnt{opacity:0;pointer-events:none}
-.ins .ins-body{margin:0 0 14px;padding:0;animation:ins-in .15s ease}
+.ins h3{flex:1;font-size:14px;line-height:1.45;margin:0;color:var(--dim);letter-spacing:0;font-weight:500;transition:color .14s ease}
+.ins>summary:hover h3,.ins[open]>summary h3{color:var(--fg)}
+.ins .ins-body{margin:0 0 12px;padding:8px 10px 0;animation:ins-in .15s ease}
 .ins ul.fpts li{font-size:14px;line-height:1.55}
 .dim{color:var(--faint)}
 .day{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 2px}
 .tier-3 .day:first-of-type{margin-top:4px}
-.vopen{padding:18px 0;border-bottom:1px solid var(--line)}
+.vopen{padding:16px 0;border-bottom:1px solid var(--line)}
 .vopen:first-of-type{padding-top:6px}
 .dayitems .vopen:last-child{border-bottom:0}
-.vopen .top{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center}
+.vopen .top{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center;background:var(--surf);padding:10px 12px;border-radius:10px}
 .vopen .main{min-width:0}
-.vopen h3{font-size:17px;line-height:1.35;margin:0;color:var(--head);font-weight:600;letter-spacing:-.01em}
-.vopen h3 a{color:inherit}.vopen h3 a:hover{color:var(--accent);text-decoration:none}
-.vopen .body{margin-top:12px}
-.vopen .meta{font:12px var(--mono);color:var(--faint);margin:10px 0 0;padding-left:16px;display:flex;gap:12px;flex-wrap:wrap}
-.vopen .meta a{color:var(--accent)}.vopen .meta a.ytl{color:var(--dim)}.vopen .meta a.ytl:hover{color:var(--head)}
+.vopen h3{font-size:16.5px;line-height:1.35;margin:0;color:var(--fg);font-weight:550;letter-spacing:-.01em}
+.vopen h3 a{color:inherit}.vopen h3 a:hover{color:var(--head);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.vopen .body{margin-top:10px;padding:0 4px}
+main.brief{--head:#33312c;--fg:#3f3d38;--dim:#5c5952}
+@media (prefers-color-scheme:dark){main.brief{--head:#c8cbd2;--fg:#b8bbc3;--dim:#a2a6af;--accent:#8e99e0}}
+main.brief b{font-weight:550}
 .bnav{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--dim);margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .bnav a{color:var(--dim)}.bnav a:hover{color:var(--head);text-decoration:none}.bnav a.ytb{color:var(--accent)}
 .bhead{display:grid;grid-template-columns:1fr 210px;gap:16px 24px;align-items:center;margin:0 0 22px}
@@ -577,17 +578,11 @@ def render_feed(days: list[dict], ins: dict, briefs: dict, slug: str = "") -> st
                     txt, _, chip = stamp(pt)
                     rows.append(f"<li>{inline(txt)}{(' ' + chip) if chip else ''}</li>")
                 pts = f"<ul class=fpts>{''.join(rows)}</ul>"
-            links = []
-            if brief_href:
-                links.append(f"<a href='{esc(brief_href)}'>Read brief →</a>")
-            if url:
-                links.append(f"<a class=ytl href='{esc(url)}' target=_blank rel=noopener>▶ Watch on YouTube ↗</a>")
-            meta_html = f"<div class=meta>{''.join(links)}</div>" if links else ""
             out.append(f"<article class=vopen data-themes='{th}' data-ins='{ia}'><div class=top>"
                        + thumb(vid, url, length)
                        + f"<div class=main><h3>{h}</h3>" + (f"<div class=by>{by}</div>" if by else "") + "</div></div>"
                        + "<div class=body>" + (f"<p class=pitch>{lead_sentence(it['pitch'])}</p>" if it["pitch"] else "")
-                       + pts + meta_html + "</div></article>")
+                       + pts + "</div></article>")
         if day["changes"] and not day["items"]:
             out.append(f"<ul class='points changes'>{render_changes(parse_changes(day['changes']), ins)}</ul>")
         out.append("</div>")
@@ -698,7 +693,7 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str) -> str:
                 inner.append(f"<ul class=fpts>{''.join(bullets)}</ul>")
         if inner:
             sec_html.append(f"<section class=bsec><h2>{esc(title)}</h2>{''.join(inner)}</section>")
-    return page(finding or vtitle or ch_name, nav + head + "".join(sec_html), wide=False)
+    return page(finding or vtitle or ch_name, nav + head + "".join(sec_html), wide=False, cls="brief")
 
 
 def render_insights(ins: dict, changed: dict | None = None) -> str:
@@ -709,7 +704,6 @@ def render_insights(ins: dict, changed: dict | None = None) -> str:
     for t in ins["themes"]:
         tslug = slugify(t["name"], 40)
         for i in t["items"]:
-            n = len(i["talks"])
             aid = anchor(i["head"])
             pts = []
             why_pts = i["why"] if len(i["why"]) > 1 else re.split(r"(?<=[.!?])\s+", i["why"][0]) if i["why"] else []
@@ -729,8 +723,7 @@ def render_insights(ins: dict, changed: dict | None = None) -> str:
             op = " open" if first else ""
             first = False
             out.append(f"<details class=ins name=insights{op} id='{aid}' data-theme='{tslug}' data-aid='{aid}'>"
-                       f"<summary><h3>{inline(i['head'])}</h3>"
-                       f"<span class=scnt>{n}</span></summary>"
+                       f"<summary><h3>{inline(i['head'])}</h3></summary>"
                        f"<div class=ins-body>{pts_html}{see}</div></details>")
     if ins["loose"]:
         rows = []
@@ -779,8 +772,9 @@ apply();
 </script>"""
 
 
-def page(title: str, inner: str, wide: bool = False) -> str:
-    main = "<main class=wide>" if wide else "<main>"
+def page(title: str, inner: str, wide: bool = False, cls: str = "") -> str:
+    cls = " ".join(c for c in ("wide" if wide else "", cls) if c)
+    main = f"<main class='{cls}'>" if cls else "<main>"
     return ("<!doctype html><html lang=en><head><meta charset=utf-8>"
             "<meta name=viewport content='width=device-width,initial-scale=1'>"
             f"<title>{esc(title)}</title><style>{CSS}</style></head><body>{main}{inner}"

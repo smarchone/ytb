@@ -1,8 +1,8 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Models eat the harness: one bash tool matches a 20-tool agent on score at half the cost</title><style>
-:root{--bg:#fbfaf7;--card:#fff;--line:#e7e4dc;--fg:#2b2a27;--dim:#6b6860;--faint:#9a968c;--head:#141310;
+:root{--bg:#fbfaf7;--card:#fff;--surf:#f2efe8;--line:#e7e4dc;--fg:#2b2a27;--dim:#6b6860;--faint:#9a968c;--head:#141310;
 --accent:#3d4fd6;--accent-soft:#eef0fd;--new:#1f7a4d;--new-soft:#e6f4ec;--warn:#a2620b;--warn-soft:#fbf1e1;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--line:#262830;--fg:#d3d5db;--dim:#959aa5;--faint:#6c717c;
+@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--surf:#181a20;--line:#262830;--fg:#d3d5db;--dim:#959aa5;--faint:#6c717c;
 --head:#f1f2f5;--accent:#9fabff;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}}
 *{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0;height:100%;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.tier-1::-webkit-scrollbar,.tier-2::-webkit-scrollbar,.tier-3::-webkit-scrollbar{display:none}html{zoom:.88}@media (max-width:560px){html{zoom:.96}}
 body{font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -36,29 +36,30 @@ header.ch .lede{font-size:15px;line-height:1.5;color:var(--dim);margin:0;max-wid
 .t-list button.on{color:var(--accent);background:var(--accent-soft);font-weight:550}
 .t-list button span{font:11.5px var(--mono);color:var(--faint)}
 .t-list button.on span{color:var(--accent)}
-.ins{display:block;padding:0;margin:0;border-bottom:1px solid var(--line)}
+.ins{display:block;padding:4px 0;margin:0;border-bottom:1px solid var(--line)}
 .ins:last-of-type{border-bottom:0}
-.ins>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:10px;padding:11px 0}
+.ins>summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;transition:background .14s ease}
+.ins>summary:hover{background:var(--surf)}
+.ins[open]>summary{background:var(--accent-soft)}
 .ins>summary::-webkit-details-marker{display:none}
-.ins h3{flex:1;font-size:15.5px;line-height:1.38;margin:0;color:var(--head);letter-spacing:-.01em;font-weight:600;transition:color .14s ease}
-.ins>summary:hover h3,.ins[open]>summary h3{color:var(--accent)}
-.ins>summary .scnt{flex:none;font:12px var(--mono);color:var(--faint);margin-top:2px;white-space:nowrap;transition:opacity .14s ease}
-.ins[open]>summary .scnt{opacity:0;pointer-events:none}
-.ins .ins-body{margin:0 0 14px;padding:0;animation:ins-in .15s ease}
+.ins h3{flex:1;font-size:14px;line-height:1.45;margin:0;color:var(--dim);letter-spacing:0;font-weight:500;transition:color .14s ease}
+.ins>summary:hover h3,.ins[open]>summary h3{color:var(--fg)}
+.ins .ins-body{margin:0 0 12px;padding:8px 10px 0;animation:ins-in .15s ease}
 .ins ul.fpts li{font-size:14px;line-height:1.55}
 .dim{color:var(--faint)}
 .day{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 2px}
 .tier-3 .day:first-of-type{margin-top:4px}
-.vopen{padding:18px 0;border-bottom:1px solid var(--line)}
+.vopen{padding:16px 0;border-bottom:1px solid var(--line)}
 .vopen:first-of-type{padding-top:6px}
 .dayitems .vopen:last-child{border-bottom:0}
-.vopen .top{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center}
+.vopen .top{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center;background:var(--surf);padding:10px 12px;border-radius:10px}
 .vopen .main{min-width:0}
-.vopen h3{font-size:17px;line-height:1.35;margin:0;color:var(--head);font-weight:600;letter-spacing:-.01em}
-.vopen h3 a{color:inherit}.vopen h3 a:hover{color:var(--accent);text-decoration:none}
-.vopen .body{margin-top:12px}
-.vopen .meta{font:12px var(--mono);color:var(--faint);margin:10px 0 0;padding-left:16px;display:flex;gap:12px;flex-wrap:wrap}
-.vopen .meta a{color:var(--accent)}.vopen .meta a.ytl{color:var(--dim)}.vopen .meta a.ytl:hover{color:var(--head)}
+.vopen h3{font-size:16.5px;line-height:1.35;margin:0;color:var(--fg);font-weight:550;letter-spacing:-.01em}
+.vopen h3 a{color:inherit}.vopen h3 a:hover{color:var(--head);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.vopen .body{margin-top:10px;padding:0 4px}
+main.brief{--head:#33312c;--fg:#3f3d38;--dim:#5c5952}
+@media (prefers-color-scheme:dark){main.brief{--head:#c8cbd2;--fg:#b8bbc3;--dim:#a2a6af;--accent:#8e99e0}}
+main.brief b{font-weight:550}
 .bnav{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--dim);margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .bnav a{color:var(--dim)}.bnav a:hover{color:var(--head);text-decoration:none}.bnav a.ytb{color:var(--accent)}
 .bhead{display:grid;grid-template-columns:1fr 210px;gap:16px 24px;align-items:center;margin:0 0 22px}
@@ -127,4 +128,4 @@ footer{margin-top:72px;font:12px var(--mono);color:var(--faint)}
   h1{font-size:25px}.lede{font-size:17px}
   ul.points li{display:block}ul.points li span{display:inline}.t{margin-left:6px;font-size:11px}
 }
-</style></head><body><main><nav class=bnav><a href='../ai-engineer.html'>← AI Engineer</a><a class=ytb href='https://youtu.be/AnUH-wLTizU' target=_blank rel=noopener>▶ Watch on YouTube ↗</a></nav><header class=bhead><div class=bh-main><div class=vtitle>I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind</div><h1>Models eat the harness: one bash tool matches a 20-tool agent on score at half the cost</h1><div class=bmeta>Philipp Schmid, Google DeepMind · Dec 7 · 16 min</div></div><a class=thumb href='https://youtu.be/AnUH-wLTizU' target=_blank rel=noopener tabindex=-1 aria-hidden=true><img loading=lazy alt='' src='https://i.ytimg.com/vi/AnUH-wLTizU/mqdefault.jpg'><span class=len>16 min</span></a></header><p class=bpitch>Coding agents grew 10-20 dedicated tools and long system prompts to help weaker models. Schmid rebuilds his harness every six months and this time gave the agent a single bash tool. On his ~350-task eval it scores the same as structured-tool harnesses at about half the cost, because stronger models chain many commands in one call, often writing one Python script for every edit. Accuracy-only evals hide this, so he argues for measuring tokens per task, and for deleting the harness before the model makes it obsolete.</p><section class=bsec><h2>Claims</h2><ol class=claims><li><b>Models learn to route around a harness they don&#x27;t need.</b> Post-training rewards results, not tool choice.<a class=t href='https://youtu.be/AnUH-wLTizU?t=98' target=_blank rel=noopener>▶ 1:38</a></li><li><b>One bash tool covers what 10-20 tools did.</b> Files, planning, memory, and sub-agents by calling itself.<a class=t href='https://youtu.be/AnUH-wLTizU?t=251' target=_blank rel=noopener>▶ 4:11</a></li><li><b>Equal scores hide a ~2x cost gap.</b> Harnesses differ in dollars per task, not in accuracy.<a class=t href='https://youtu.be/AnUH-wLTizU?t=435' target=_blank rel=noopener>▶ 7:15</a></li><li><b>The better the model, the more fewer tools pay off.</b> Stronger models chain more commands per bash call.<a class=t href='https://youtu.be/AnUH-wLTizU?t=671' target=_blank rel=noopener>▶ 11:11</a><blockquote>&quot;Models will keep eating the harness.&quot;</blockquote></li><li><b>Token efficiency is the next eval axis.</b> 2027 is about tokens per task.<a class=t href='https://youtu.be/AnUH-wLTizU?t=671' target=_blank rel=noopener>▶ 11:11</a></li><li><b>Code mode over MCP may come back.</b> Typed calls can be watched and secured where bash can&#x27;t.<a class=t href='https://youtu.be/AnUH-wLTizU?t=838' target=_blank rel=noopener>▶ 13:58</a><blockquote>&quot;Give your model a computer, not a toolbox.&quot;</blockquote></li></ol></section><section class=bsec><h2>Takeaways</h2><ul class=fpts><li>A complex harness doesn&#x27;t fail on score; the model works around it, <b>which</b> means the cost shows up only in tokens.</li><li><b>Rebuild</b> the harness from scratch each model generation and delete what the model no longer needs.</li><li><b>Measure</b> cost per task next to accuracy when comparing harnesses.</li></ul></section><footer>built Dec 8 · channel feeds &amp; insights</footer></main></body></html>
+</style></head><body><main class='brief'><nav class=bnav><a href='../ai-engineer.html'>← AI Engineer</a><a class=ytb href='https://youtu.be/AnUH-wLTizU' target=_blank rel=noopener>▶ Watch on YouTube ↗</a></nav><header class=bhead><div class=bh-main><div class=vtitle>I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind</div><h1>Models eat the harness: one bash tool matches a 20-tool agent on score at half the cost</h1><div class=bmeta>Philipp Schmid, Google DeepMind · Dec 7 · 16 min</div></div><a class=thumb href='https://youtu.be/AnUH-wLTizU' target=_blank rel=noopener tabindex=-1 aria-hidden=true><img loading=lazy alt='' src='https://i.ytimg.com/vi/AnUH-wLTizU/mqdefault.jpg'><span class=len>16 min</span></a></header><p class=bpitch>Coding agents grew 10-20 dedicated tools and long system prompts to help weaker models. Schmid rebuilds his harness every six months and this time gave the agent a single bash tool. On his ~350-task eval it scores the same as structured-tool harnesses at about half the cost, because stronger models chain many commands in one call, often writing one Python script for every edit. Accuracy-only evals hide this, so he argues for measuring tokens per task, and for deleting the harness before the model makes it obsolete.</p><section class=bsec><h2>Claims</h2><ol class=claims><li><b>Models learn to route around a harness they don&#x27;t need.</b> Post-training rewards results, not tool choice.<a class=t href='https://youtu.be/AnUH-wLTizU?t=98' target=_blank rel=noopener>▶ 1:38</a></li><li><b>One bash tool covers what 10-20 tools did.</b> Files, planning, memory, and sub-agents by calling itself.<a class=t href='https://youtu.be/AnUH-wLTizU?t=251' target=_blank rel=noopener>▶ 4:11</a></li><li><b>Equal scores hide a ~2x cost gap.</b> Harnesses differ in dollars per task, not in accuracy.<a class=t href='https://youtu.be/AnUH-wLTizU?t=435' target=_blank rel=noopener>▶ 7:15</a></li><li><b>The better the model, the more fewer tools pay off.</b> Stronger models chain more commands per bash call.<a class=t href='https://youtu.be/AnUH-wLTizU?t=671' target=_blank rel=noopener>▶ 11:11</a><blockquote>&quot;Models will keep eating the harness.&quot;</blockquote></li><li><b>Token efficiency is the next eval axis.</b> 2027 is about tokens per task.<a class=t href='https://youtu.be/AnUH-wLTizU?t=671' target=_blank rel=noopener>▶ 11:11</a></li><li><b>Code mode over MCP may come back.</b> Typed calls can be watched and secured where bash can&#x27;t.<a class=t href='https://youtu.be/AnUH-wLTizU?t=838' target=_blank rel=noopener>▶ 13:58</a><blockquote>&quot;Give your model a computer, not a toolbox.&quot;</blockquote></li></ol></section><section class=bsec><h2>Takeaways</h2><ul class=fpts><li>A complex harness doesn&#x27;t fail on score; the model works around it, <b>which</b> means the cost shows up only in tokens.</li><li><b>Rebuild</b> the harness from scratch each model generation and delete what the model no longer needs.</li><li><b>Measure</b> cost per task next to accuracy when comparing harnesses.</li></ul></section><footer>built Dec 8 · channel feeds &amp; insights</footer></main></body></html>
