@@ -5,14 +5,14 @@
 # ///
 """ytb: the deterministic half of channel feeds and insights.
 
-Finds the ytb/ root from its own location (ytb/.agents/skills/ytb/scripts/), or pass --root.
+Finds the repo root from its own location (<root>/.agents/skills/ytb/scripts/), or pass --root.
 
-  ytb.py add <channel-url> [--name NAME] [--about TEXT]   create ytb/<slug>/channel.md
+  ytb.py add <channel-url> [--name NAME] [--about TEXT]   create <slug>/channel.md
   ytb.py new <slug> [--limit N]        list uploads not in seen.md (TSV: id, minutes, title)
   ytb.py fetch <slug> <id>...          write transcripts/<date>-<title>.md, mark fetched
   ytb.py skip <slug> <id> <reason>     mark a video skipped (never offered again)
   ytb.py pending <slug>                transcripts with no brief yet
-  ytb.py render                        build ytb/docs/ (index + one page per channel)
+  ytb.py render                        build docs/ (index + one page per channel)
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]   # ytb/ (scripts → skill → skills → .claude → ytb)
+ROOT = Path(__file__).resolve().parents[4]   # repo root (scripts → ytb → skills → .agents → root)
 
 
 # ---------- small helpers ----------

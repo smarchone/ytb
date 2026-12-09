@@ -14,7 +14,7 @@ title: "<video title>"
 speaker: "<name, org>"          # from the title or description; several: comma-separated
 published: <YYYY-MM-DD>
 minutes: <n>
-cite: "[[ytb/<channel>/transcripts/<file>]]"   # vault-relative, so it resolves in Obsidian
+cite: "[[ytb/<channel>/transcripts/<file>]]"   # Obsidian link: this repo sits at ytb/ in the vault
 insights: []                    # filled by the insight pass: ### headings this brief supports
 ---
 # <what the talk found, as a statement: the feed's one-liner>

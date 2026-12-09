@@ -6,7 +6,6 @@ description: YouTube channel feeds and insights. Each channel is isolated: its v
 # ytb · channel feeds & insights
 
 One channel, one isolated folder. Nothing crosses channels: no shared themes, no cross-channel links.
-Not part of `wiki2/` insights either.
 
 ```
 video ─▶ transcripts/ ─▶ briefs/ ─┬─▶ feed.md       what's new, per refresh (fast, append)
@@ -14,13 +13,12 @@ video ─▶ transcripts/ ─▶ briefs/ ─┬─▶ feed.md       what's new, 
                                           └─▶ docs/ (render) ─▶ GitHub Pages (/ytb deploy)
 ```
 
-This skill lives inside the `ytb/` folder it manages, so the folder is self-contained and deploys with
-its own skill. Run every command from `ytb/`; all paths below are relative to it. The script finds
-the root on its own. It does every fetch and render; you do triage, briefs, feed and insights.
+This skill ships inside the repo it manages. Run every command from the repo root; all paths below
+are relative to it. The script finds the root on its own. It does every fetch and render; you do triage, briefs, feed and insights.
 
 ```
 S=.agents/skills/ytb/scripts/ytb.py      # uv script; needs `uv`, nothing else
-ytb/                         # this repo's root
+.                            # repo root
   .agents/skills/ytb/        # this skill (.claude/skills links here)
   .gitignore                 # */transcripts/ (the creators' words stay local)
   <channel>/channel.md       # name, url, about           (ytb.py add)
@@ -33,8 +31,7 @@ ytb/                         # this repo's root
 
 ## Rules
 
-- **No approvals** for triage, briefs, feed or insights. Decide, write, report. (Deploy's first-time
-  repo setup is the one question; see below.)
+- **No approvals** for triage, briefs, feed or insights. Decide, write, report.
 - **Isolation.** A brief, feed item or insight cites only its own channel's videos.
 - **Everything is the speaker's.** No `(theirs)` marks; the user's own takes don't live here.
 - **Timestamps are the citation.** Every claim and insight line links to the moment:
@@ -71,7 +68,7 @@ No channel: every `*/channel.md`, one at a time.
    and 3–4 short bullet points from the brief's Pitch, nothing else), then the insight changes. Copy the block to `runs/<YYYY-MM-DD>-incremental.md` (`-2` on a clash).
 6. `$S render`.
 7. Report in 3 lines per channel: videos fetched / skipped / failed, insights new · joined ·
-   tension, the path `ytb/docs/<slug>.html`.
+   tension, the path `docs/<slug>.html`.
 
 ## `/ytb refresh <channel> full` (rare)
 
@@ -86,18 +83,13 @@ No channel: every `*/channel.md`, one at a time.
 
 ## `/ytb deploy [message]`
 
-`ytb/` is its own git repo (skill, briefs, feed, insights and docs; never transcripts), served by GitHub Pages from `main` /docs (like 2ndorder's `people/`).
+The repo (skill, briefs, feed, insights and docs; never transcripts) is served by GitHub Pages from
+`main` /docs.
 
 1. `$S render`.
-2. Not a git repo yet: `git init -b main`.
-3. `git status --short`. Nothing changed and not ahead of origin: say "nothing to deploy", stop.
-4. `git add -A && git commit -m "<message or: Deploy <date>: <n> channels, <m> videos>"`.
-5. No remote yet (first deploy): ask the user for the repo (`owner/name`, default
-   `<gh user>/ytb-insights` from `gh api user --jq .login`) and public or private (the Pages site
-   is public either way). Then
-   `gh repo create <owner/name> --<visibility> --source . --push && gh api -X POST repos/<owner/name>/pages -f 'source[branch]=main' -f 'source[path]=/docs'`.
-   Otherwise `git push`.
-6. Print the commit, files changed and `gh api repos/<owner/name>/pages --jq .html_url`.
+2. `git status --short`. Nothing changed and not ahead of origin: say "nothing to deploy", stop.
+3. `git add -A && git commit -m "<message or: Deploy <date>: <n> channels, <m> videos>"`, then `git push`.
+4. Print the commit, files changed and `gh api repos/{owner}/{repo}/pages --jq .html_url`.
 
 ## When fetching breaks
 
@@ -106,4 +98,4 @@ SABR, signature), upgrade the script's pinned deps: `uv run --upgrade --script $
 Ignore the "no JavaScript runtime" warning. Transcripts come from `youtube-transcript-api`; repeated
 429s mean rate limiting, so fetch fewer per run and retry next refresh.
 
-Never commit transcripts (check `.gitignore` holds `*/transcripts/` before the first commit), never force-push.
+Never commit transcripts (`.gitignore` holds `*/transcripts/`), never force-push.
