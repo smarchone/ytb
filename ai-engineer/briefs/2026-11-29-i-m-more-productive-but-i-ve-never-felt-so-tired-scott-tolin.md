@@ -7,10 +7,18 @@ speaker: "Scott Tolinski, Syntax"
 published: 2026-11-29
 minutes: 27
 cite: "[[ytb/ai-engineer/transcripts/2026-11-29-i-m-more-productive-but-i-ve-never-felt-so-tired-scott-tolin]]"
-insights: ["People stop reading code and start making the calls"]
+ideas: ["Attention is the scarce resource"]
 ---
 # AI coding burns developers out through variable rewards, org pressure and parallel decision fatigue
 Scott Tolinski, Syntax · 27 min · [▶ watch](https://youtu.be/6zJIyE-Wy_8)
+
+**Context:** AI coding tools made developers faster and left many exhausted. Tolinski draws on his own stress relapse and a survey of 4,000+ developers.
+
+**Questions**
+- Why does AI coding feel like a slot machine?
+- Where do the productivity gains actually go?
+- Are fading hand-coding skills a problem?
+- What habits protect you when agents never stop?
 
 **Pitch:** AI coding tools have made developers faster while leaving many physically and mentally exhausted. Drawing on his own stress relapse and a survey of over 4,000 developers, Tolinski argues the fatigue comes from slot-machine-like prompting loops, rising expectations to ship daily, and the decision fatigue of babysitting parallel agents. While most respondents feel their hand-coding skills eroding, he frames that loss as normal neuroplasticity rather than a crisis. Recovering requires systems rather than willpower: run fewer agents at once, keep coding agents off your phone during downtime, and invest in grounded offline habits.
 

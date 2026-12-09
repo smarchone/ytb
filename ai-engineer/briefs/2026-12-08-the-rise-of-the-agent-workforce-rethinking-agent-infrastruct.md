@@ -7,10 +7,17 @@ speaker: "Ankit Mathur, Databricks"
 published: 2026-12-08
 minutes: 17
 cite: "[[ytb/ai-engineer/transcripts/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrastruct]]"
-insights: ["Distill traces and outcomes into memory offline", "Isolate agents in sandboxes and branches to cap damage"]
+ideas: ["Branch the whole working state", "Offline dreaming memory"]
 ---
 # Parallel agent workforces need branchable databases, memories, and sandboxes to explore reality safely
 Ankit Mathur, Databricks · 17 min · [▶ watch](https://youtu.be/1KedACPCONk)
+
+**Context:** Agents do best exploring many fixes in parallel, but trying them on live production is too risky and tests go stale when agents merge constantly. Mathur builds agent infrastructure at Databricks.
+
+**Questions**
+- Why do agent teams need parallel copies of reality?
+- What has to be branchable beyond the conversation?
+- How does branching change human approval?
 
 **Pitch:** Agents excel when they can explore many hypotheses in parallel and verify them against reality, just as chess engines search moves—but running experimental fixes on live production systems is too risky, and unit tests go stale the moment software factories merge tens of PRs a minute. Mathur argues agent infrastructure must make the entire working state branchable: not just conversation history, but databases, unstructured memories, file systems, and sandboxes. Built on Neon's copy-on-write Postgres branching and local-to-remote filesystem syncing, Databricks lets parallel agents test competing fixes on realistic isolated copies of data pipelines or security incidents and merge back only what works.
 

@@ -7,10 +7,17 @@ speaker: "Ankit Jain, Aviator"
 published: 2026-12-04
 minutes: 24
 cite: "[[ytb/ai-engineer/transcripts/2026-12-04-fighting-slop-ankit-jain-aviator]]"
-insights: ["Stop reading every PR; flag the risky ones for a person", "An AI can't fairly review its own code", "People stop reading code and start making the calls", "Turn repeated feedback into automatic rules and scripts"]
+ideas: ["Review decisions, not diffs", "Isolated critic", "Turn repeated feedback into checks"]
 ---
 # Stop reading diffs: review intent, evidence and decisions, and own the rules instead of the code
 Ankit Jain, Aviator · 24 min · [▶ watch](https://youtu.be/Hs6nyeN5-bw)
+
+**Context:** AI now writes 600-line PRs nobody can really review, and bots already catch most bugs. Jain's team at Aviator rethought what review is for.
+
+**Questions**
+- What is code review really for?
+- What should people review when they stop reading diffs?
+- How do repeated comments become checks?
 
 **Pitch:** AI now writes 600-line PRs that nobody can really review, and AI bots already catch
 most bugs. Jain argues review was never about bugs: it's how a team keeps a shared model of the

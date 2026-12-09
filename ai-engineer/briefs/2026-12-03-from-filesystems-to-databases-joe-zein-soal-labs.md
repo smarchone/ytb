@@ -7,10 +7,17 @@ speaker: "Joe Zein, Soal Labs"
 published: 2026-12-03
 minutes: 27
 cite: "[[ytb/ai-engineer/transcripts/2026-12-03-from-filesystems-to-databases-joe-zein-soal-labs]]"
-insights: ["Structured company data beats wiring agents to raw tools"]
+ideas: ["Context is the moat", "Agents on the modeled warehouse", "Route each step to the cheapest model"]
 ---
 # Turning messy enterprise folders into an AI-ready system of record requires an eight-stage Postgres pipeline, not just RAG or MCP connectors
 Joe Zein, Soal Labs · 27 min · [▶ watch](https://youtu.be/EQHbmhPT4oY)
+
+**Context:** Pointing agents at 20 years of messy private-equity folders through RAG or raw connectors gives inconsistent answers and burns tokens. Zein's Soal Labs builds the alternative.
+
+**Questions**
+- If models and harnesses are rented, what is a firm's lasting edge?
+- How do you turn legacy archives into a system of record cheaply?
+- How should agents read and write it?
 
 **Pitch:** Connecting an AI agent to 20 years of messy private equity folders via RAG or raw MCP connectors produces inconsistent answers, missed relationships, and high token burn. Zein argues that models, harnesses, and skills are all rented commodities, so a firm's only durable edge is its structured institutional context—facts, relationships, and past judgment stored in a relational system of record. Soal Labs builds that asset with an eight-stage pipeline that exhausts cheap deterministic tools first (hashing, MinHash, PyMuPDF, OCR, spaCy, GLiNER) before escalating leftovers to LLMs, resolves entities with co-occurrence graphs and Splink, and stores everything in Postgres with mandatory provenance. Thin, permission-scoped MCP tools then serve compact SQL rows to any agent while confidence-gated human review keeps the database trustworthy.
 

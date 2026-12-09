@@ -7,10 +7,17 @@ speaker: "Sydney Runkle, LangChain"
 published: 2026-11-30
 minutes: 30
 cite: "[[ytb/ai-engineer/transcripts/2026-11-30-proactive-agent-engineering-sydney-runkle-langchain]]"
-insights: ["People stop reading code and start making the calls", "Distill traces and outcomes into memory offline"]
+ideas: ["Offline dreaming memory", "Governed org memory", "Attention is the scarce resource", "Bounded autonomy"]
 ---
 # Proactive agents flip the bottleneck to human attention, solved by dreaming memory and review UX
 Sydney Runkle, LangChain · 30 min · [▶ watch](https://youtu.be/cjiIvQqN5eI)
+
+**Context:** Personal agents are moving from one-off sessions to always-on threads that wake on events and give work back to you. Runkle builds them at LangChain.
+
+**Questions**
+- What changes when an agent acts before you ask?
+- How should agent memory learn, and from what?
+- How do you keep proactive agents from becoming noise?
 
 **Pitch:** Personal agents are shifting from reactive, single-task sessions to proactive, continuous threads that wake on events and schedules to pursue long-term goals. Once an agent gives work back to you instead of waiting for prompts, human attention becomes the scarcest resource—and noisy pings quickly get ignored. Runkle argues protecting attention requires two things: memory that learns from initial precedent, human feedback and real-world outcomes via offline "dreaming" jobs, and review-focused UX embedded where you already work. Paired with explicit goal constraints and gradual autonomy, agents can earn trust and stay usefully silent until they truly need a human.
 

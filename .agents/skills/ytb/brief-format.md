@@ -1,9 +1,11 @@
 # Brief format (one per video)
 
 Written once, same filename as its transcript, in `<channel>/briefs/`. Six parts, each with one
-shape, so a reader knows what each one holds before reading it. The title and the Pitch tell the
-whole talk. Claims are its argument, and the parts below go deeper. The insight pass reads Claims and
-Takeaways. The feed uses the title as its one-liner.
+shape, so a reader knows what each one holds before reading it. The title says what the talk found;
+Context and Questions say what it is about, so a reader decides in seconds whether it matters to them;
+the Pitch tells the whole talk in a paragraph.
+Claims are its answers, and the parts below go deeper. The brain pass places Claims (with their
+Evidence) under ideas; Takeaways stay in the brief.
 
 ```md
 ---
@@ -15,10 +17,15 @@ speaker: "<name, org>"          # from the title or description; several: comma-
 published: <YYYY-MM-DD>
 minutes: <n>
 cite: "[[ytb/<channel>/transcripts/<file>]]"   # Obsidian link: this repo sits at ytb/ in the vault
-insights: []                    # filled by the insight pass: ### headings this brief supports
+ideas: []                       # filled by the brain pass: the ideas its claims landed under
 ---
-# <what the talk found, as a statement: the feed's one-liner>
+# <what the talk found, as a statement>
 <speaker, org> · <n> min · [▶ watch](https://youtu.be/<id>)
+
+**Context:** <1-2 sentences: the situation or problem the talk starts from, and who the speaker is to it>
+
+**Questions**
+- <2-4 questions the talk answers, in the reader's words>
 
 **Pitch:** <the elevator pitch, 3-5 sentences: the problem, the speaker's argument, how it works,
 and the result. Someone who reads only this can retell the talk.>
@@ -50,7 +57,9 @@ Trade-off: <one line>. Failure mode: <one line>.
 |---|---|---|
 | title | one statement | The finding, not the topic. Without the speaker's name (the byline carries it). |
 | byline | speaker · length · ▶ watch | Straight from frontmatter. |
-| Pitch | 3-5 sentences | Problem → argument → how → result. No list, no jargon left undefined. |
+| Context | 1-2 sentences | The problem or situation, and the speaker's vantage point. No answers: those are Claims. |
+| Questions | 2-4 bullets | What the talk answers, phrased as a reader would ask it. Each is answered by at least one claim. |
+| Pitch | 3-5 sentences | Problem → argument → how → result. No list, no jargon left undefined. Sits above Claims. |
 | Claims | numbered, 3-8 | `**Bold claim.**` naming its subject, one line of support, a ▶ chip. Talk order. Add a verbatim `>` quote under a claim only when the line is worth keeping; that's where the highlights live. |
 | Concepts | term: meaning (#n) | Only terms the claims use; each points to the claim it serves. |
 | How it works | ≤ 3-line flow + 2 lines | Skip it when the talk has no mechanism. |

@@ -7,10 +7,17 @@ speaker: "George Fraser, Fivetran"
 published: 2026-12-05
 minutes: 27
 cite: "[[ytb/ai-engineer/transcripts/2026-12-05-the-new-job-of-the-data-team-is-providing-context-to-ai-geor]]"
-insights: ["Better models need fewer tools and prompts", "Have domain experts grade real traces in CI", "Structured company data beats wiring agents to raw tools"]
+ideas: ["Context is the moat", "Agents on the modeled warehouse", "Less scaffolding for stronger models"]
 ---
 # Connect AI agents to your modeled data warehouse with an in-database map, not an MCP web
 George Fraser, Fivetran · 27 min · [▶ watch](https://youtu.be/jluFLznjXSo)
+
+**Context:** Agents can write SQL and throwaway analyses, so dashboards matter less, but agents still need trustworthy business context. Fraser runs Fivetran.
+
+**Questions**
+- What is the data team's job once agents do analysis?
+- Should agents call SaaS tools or the warehouse?
+- Do you need a separate context catalog or vector database?
 
 **Pitch:** AI agents can already write SQL and generate short-lived analytical artifacts, making traditional human-built BI dashboards less central—but agents still need trustworthy business context to give right answers. Fraser argues that data teams should own AI context by reusing the same replicated, dbt-modeled data warehouse they built for human analysts rather than wiring agents directly to messy SaaS systems through an "MCP web." To help agents navigate without buying a separate context catalog or vector database, he proposes storing a lightweight metadata map inside an `AGENTS` schema and indexing unstructured text with the warehouse's built-in vector indexes. As demonstrated with an F1 analyst on BigQuery, this simple, code-defined pattern supports hybrid structured-plus-unstructured queries and improves automatically as models get smarter.
 

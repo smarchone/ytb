@@ -7,10 +7,17 @@ speaker: "Kent C. Dodds, Kody"
 published: 2026-12-02
 minutes: 63
 cite: "[[ytb/ai-engineer/transcripts/2026-12-02-closing-the-agentic-loop-kent-c-dodds]]"
-insights: ["Stop reading every PR; flag the risky ones for a person", "Better models need fewer tools and prompts", "Turn repeated feedback into automatic rules and scripts", "Distill traces and outcomes into memory offline", "Isolate agents in sandboxes and branches to cap damage"]
+ideas: ["Risk-scored merge lanes", "Less scaffolding for stronger models", "Turn repeated feedback into checks", "Offline dreaming memory", "Bounded autonomy", "Cap the blast radius"]
 ---
 # Autonomous coding agents scale to a 1.5M-line codebase when primitives, deterministic ship loops and friction logs close the loop
 Kent C. Dodds, Kody · 63 min · [▶ watch](https://youtu.be/Zo4hSRXD1Ww)
+
+**Context:** Dodds runs a 1.5M-line codebase alone with coding agents, which bloat code, forget steps and can break production quietly.
+
+**Questions**
+- What earns an agent the right to merge on its own?
+- How do you steer agents in a huge codebase with a tiny AGENTS.md?
+- How do you make agent mistakes cheap?
 
 **Pitch:** Managing a massive codebase solo with coding agents breaks down when agents bloat code, forget workflow steps, or break production silently. Dodds argues that earning autonomy rests on the same three pillars used to manage human teams: good PRs up front, automated verification, and a bounded production blast radius. In Kody, he pairs a YAML catalog of codebase primitives, architectural decision records, and a CI-capped 21-line `AGENTS.md` with a deterministic tick-based Ship PR script, risk-gated merges, feature flags, and post-ship friction logs. The result is a self-improving loop where agents ship and clean up overnight while the human focuses on product and architectural decisions.
 

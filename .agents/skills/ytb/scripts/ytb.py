@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["yt-dlp", "youtube-transcript-api"]
 # ///
-"""ytb: the deterministic half of channel feeds and insights.
+"""ytb: the deterministic half of channel briefs and brains (topics › ideas › claims).
 
 Finds the repo root from its own location (<root>/.agents/skills/ytb/scripts/), or pass --root.
 
@@ -102,7 +102,7 @@ def cmd_add(a) -> None:
     if (d / "channel.md").exists():
         print(f"exists\t{slug}\t{d}/channel.md")
         return
-    for sub in ("transcripts", "briefs", "runs"):
+    for sub in ("transcripts", "briefs", "topics", "runs"):
         (d / sub).mkdir(parents=True, exist_ok=True)
     (d / "channel.md").write_text(
         f"---\nname: \"{name}\"\nslug: {slug}\nurl: {url}\nadded: {dt.date.today().isoformat()}\n"
@@ -220,7 +220,7 @@ def cmd_pending(a) -> None:
             print(t)
 
 
-# ---------- render: parse feed.md / insights.md into entries, lay them out for scanning ----------
+# ---------- render: parse index.md + topics/*.md (the brain) and briefs, lay them out for scanning ----------
 
 CSS = """
 :root{--bg:#fbfaf7;--card:#fff;--surf:#f2efe8;--line:#e7e4dc;--fg:#3f3d38;--dim:#5c5952;--faint:#8f8b81;--head:#33312c;
@@ -336,6 +336,23 @@ footer .heart{color:#d9534f;margin:0 2px}footer a.gh{color:var(--faint);margin-l
   ul.points li{display:block}ul.points li span{display:inline}.t{margin-left:6px;font-size:11px}
 }
 main.wiki-page{max-width:1160px;padding-top:28px}
+.bpitch .ctx{margin:0 0 10px}.bpt{margin:0;font-size:15.5px;line-height:1.65;color:var(--fg)}ul.qs{margin:0;padding-left:20px;color:var(--fg);font-size:15.5px;line-height:1.55}ul.qs li{margin:3px 0}
+.run{margin:0 0 34px}.rbs{display:flex;gap:8px;margin:8px 0 6px}.rbs a.rb{width:96px;display:block;border-radius:6px;outline-offset:2px}.rbs a.rb.cur{outline:2px solid var(--accent)}
+.rsum{margin:12px 0 4px;padding-left:20px;font-size:16px;line-height:1.6;color:var(--fg);max-width:66ch}.rsum li{margin:4px 0}
+.run{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.rt{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.07em;margin:22px 0 4px}
+.ri{margin:8px 0 14px}.rh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.rh a.ei{font-size:17px;font-weight:600;color:var(--head)}.rh a.ei:hover{color:var(--accent);text-decoration:none}
+.rh .tag{margin:0}.ri p.rd{margin:6px 0 0;color:var(--dim);font-size:15px;line-height:1.6}.ri ul.claims2{margin:4px 0 0}
+ul.delta{list-style:none;margin:0 0 8px;padding:0}ul.delta li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.delta .tag{flex:none;width:74px;text-align:center}ul.delta a.ei{font-weight:600;color:var(--head)}ul.delta a.ei:hover{color:var(--accent);text-decoration:none}
+ul.delta .et{font-size:13px;color:var(--faint)}ul.delta .ed{font-size:14px;color:var(--dim);margin-top:2px;line-height:1.5}
+ul.claims2{list-style:none;margin:26px 0 0;padding:0}
+ul.claims2 li{position:relative;padding:6px 0 6px 16px;font-size:15.5px;line-height:1.6;color:var(--fg)}
+ul.claims2 li::before{content:'';position:absolute;left:2px;top:16px;width:5px;height:5px;border-radius:50%;background:var(--faint)}
+ul.claims2 li.ten{color:var(--dim)}ul.claims2 li.ten::before{background:var(--warn)}ul.claims2 li.ten>b{color:var(--warn);font-weight:600}
+ul.claims2 .by,ul.delta .by{white-space:nowrap;font-size:13px;color:var(--faint);margin-left:4px}
+span.by a.eb{color:var(--faint);margin-left:2px}span.by a.eb:hover,span.by a.eb.cur{color:var(--accent);text-decoration:none}
+
 .wiki{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 56px;margin-top:24px;align-items:start}
 main.wiki-page:has(.wiki.has-b){max-width:1600px}
 .wiki.has-b{grid-template-columns:250px minmax(0,1fr) 24px var(--bw,minmax(0,1fr));gap:0 12px}
@@ -455,26 +472,18 @@ def thumb(vid: str, url: str, length: str = "", cls: str = "thumb") -> str:
 
 
 def load_briefs(d: Path) -> dict[str, dict]:
-    """video id → {published, insights[]} from each brief's frontmatter."""
+    """video id → {published, ideas[]} from each brief's frontmatter."""
     import json
     out = {}
     for b in (d / "briefs").glob("*.md"):
         fm = frontmatter(b)
         try:
-            ins = json.loads(fm.get("insights", "[]")) if fm.get("insights") else []
+            ins = json.loads(fm.get("ideas", "[]")) if fm.get("ideas") else []
         except ValueError:
             ins = []
         if fm.get("video"):
-            out[fm["video"]] = {"published": fm.get("published", ""), "insights": ins, "path": b, "fm": fm}
+            out[fm["video"]] = {"published": fm.get("published", ""), "ideas": ins, "path": b, "fm": fm}
     return out
-
-
-def lead_sentence(p: str) -> str:
-    """Bold the pitch's first sentence: the scan path is title → first sentence."""
-    m = re.match(r"(.+?[.!?])(\s+.*)?$", p, re.S)
-    if not m:
-        return inline(p)
-    return f"<b>{inline(m.group(1))}</b>{inline(m.group(2) or '')}"
 
 
 def pitch_html(p: str) -> str:
@@ -485,11 +494,6 @@ def pitch_html(p: str) -> str:
     return f"<span class=lead>{inline(m.group(1))}</span>{inline(m.group(2) or '')}"
 
 
-def dots(n: int, top: int = 5) -> str:
-    n = min(n, top)
-    return f"<span class=dots aria-hidden=true>{'●' * n}<i>{'●' * (top - n)}</i></span>"
-
-
 def nice_date(s: str) -> str:
     try:
         d = dt.date.fromisoformat(s.strip()[:10])
@@ -498,155 +502,226 @@ def nice_date(s: str) -> str:
         return s
 
 
-def parse_feed(text: str) -> list[dict]:
-    days, day, item = [], None, None
-    for raw in re.sub(r"\A# .*\n", "", text.lstrip()).splitlines():
-        line = raw.rstrip()
-        if line.startswith("## "):
-            day = {"head": line[3:].strip(), "items": [], "changes": ""}
-            days.append(day); item = None
-        elif day is None:
+REF = re.compile(r"\s*\(\[\[([^|\]]+)\|([^\]]+)\]\]\s+(\d+(?::\d\d){1,2})\)\s*$")
+
+
+def ref_split(s: str, vids: dict[str, str]) -> dict:
+    """'<text> ([[<brief stem>|Who]] m:ss)' → text, who, video id, and a ▶ chip to the moment."""
+    m = REF.search(s)
+    if not m:
+        return {"text": s.strip(), "who": "", "vid": "", "chip": "", "stem": "", "t": ""}
+    stem = m.group(1).split("/")[-1]
+    vid, t = vids.get(stem, ""), m.group(3)
+    p = [int(x) for x in t.split(":")]
+    sec = p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2]
+    chip = (f"<a class=t href='https://youtu.be/{esc(vid)}?t={sec}' target=_blank rel=noopener>▶ {esc(t)}</a>" if vid else "")
+    return {"text": s[:m.start()].strip(), "who": m.group(2).strip(), "vid": vid, "chip": chip, "stem": stem, "t": t}
+
+
+def parse_brain(d: Path, briefs: dict) -> dict:
+    """topics/*.md (the brain) + runs/*.md (the delta, newest first) + channel.md (stance)."""
+    vids = {b["path"].stem: v for v, b in briefs.items() if b.get("path")}
+    meta = frontmatter(d / "channel.md") if (d / "channel.md").exists() else {}
+    res = {"stance": meta.get("stance", ""), "refreshes": [], "themes": [], "updated": ""}
+    runs = sorted((d / "runs").glob("*.md"), key=lambda p: (p.stem[:10], p.stem), reverse=True) if (d / "runs").exists() else []
+    for run in runs:                       # only runs in the brain's shape; older feed-style runs are skipped
+        r = parse_run(run.read_text(), vids)
+        if any(t["ideas"] for t in r["topics"]):
+            res["refreshes"].append(r)
+    for t in sorted((d / "topics").glob("*.md")):
+        res["themes"].append(parse_topic(t, vids))
+        res["updated"] = max(res["updated"], frontmatter(t).get("updated", ""))
+    # most-supported topics first; ties keep file order
+    res["themes"].sort(key=lambda t: -sum(len(i["claims"]) for i in t["items"]))
+    return res
+
+
+def write_index(d: Path, brain: dict, name: str) -> Path:
+    """<channel>/index.md, generated: every topic and idea with its full description. Never edit by hand."""
+    out = ["---", "type: index", f"channel: {d.name}", f"updated: {brain['updated']}",
+           "generated: ytb.py render (from topics/*.md); edit the topic files, not this one", "---",
+           f"# {name}", ""]
+    if brain["stance"]:
+        out += [brain["stance"], ""]
+    for t in brain["themes"]:
+        out += [f"## {t['name']}", f"[[ytb/{d.name}/topics/{t['slug']}|{t['name']} →]]", ""]
+        if t["stance"]:
+            out += [t["stance"], ""]
+        for i in t["items"]:
+            n = len(talks_of(i))
+            out += [f"### {i['head']}", f"{i['def']} _({plural(n, 'brief')})_", ""]
+    p = d / "index.md"
+    p.write_text("\n".join(out).rstrip() + "\n")
+    return p
+
+
+def parse_point(raw: str, vids: dict[str, str]) -> dict:
+    """'- <text> ([[brief|Who]] m:ss)' or '- Against: …' → point dict; key = brief + moment."""
+    s = raw.strip()[2:]
+    kind = "ten" if s.lower().startswith("against:") else "for"
+    c = ref_split(s.split(":", 1)[1].strip() if kind == "ten" else s, vids)
+    c.update(kind=kind, raw=raw.strip(), key=(c["stem"], c["t"]) if c["stem"] else raw.strip())
+    return c
+
+
+def parse_topic_text(stem: str, text: str, vids: dict[str, str]) -> dict:
+    """# Topic, an intro paragraph, then per idea: ## name, paragraph, points, See also."""
+    text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+    t = {"name": stem, "slug": stem, "stance": "", "items": []}
+    idea = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if raw.startswith("# "):
+            t["name"] = raw[2:].strip()
+        elif raw.startswith("## "):
+            idea = {"head": raw[3:].strip(), "def": "", "claims": [], "see": []}
+            t["items"].append(idea)
+        elif not line:
             continue
-        elif line.startswith("### "):
-            item = {"head": line[4:].strip(), "pitch": "", "points": []}
-            day["items"].append(item)
-        elif line.startswith("**Insights:**"):
-            day["changes"] = line.split("**Insights:**", 1)[1].strip(); item = None
-        elif day["changes"] and line and not line.startswith(("- ", "#")):
-            day["changes"] += " " + line.strip()
-        elif item is not None and line.startswith("- "):
-            item["points"].append(line[2:])
-        elif item is not None and line.strip():  # the pitch: a multi-line paragraph
-            item["pitch"] = (item["pitch"] + " " + line.strip()).strip()
-    return days
+        elif idea is None:
+            t["stance"] = (t["stance"] + " " + line).strip()
+        elif line.lower().startswith("see also:"):
+            idea["see"] += [x.strip() for x in line.split(":", 1)[1].split(" · ") if x.strip()]
+        elif raw.startswith("- "):
+            idea["claims"].append(parse_point(raw, vids))
+        elif not idea["claims"]:
+            idea["def"] = (idea["def"] + " " + line).strip()
+    return t
 
 
-def parse_changes(s: str) -> list[tuple[str, str]]:
-    """'new › X (2 talks) · joined › Y' → [('new','X (2 talks)'), ('joined','Y')]."""
-    out = []
-    for part in re.split(r"\s+·\s+(?=\w+\s+›)", s):
-        m = re.match(r"(\w+)\s+›\s+(.+)", part.strip())
-        if m:
-            out.append((m.group(1).lower(), m.group(2).strip()))
+def parse_topic(path: Path, vids: dict[str, str]) -> dict:
+    return parse_topic_text(path.stem, path.read_text(), vids)
+
+
+# ---------- delta: the brain's additions since the last commit, in the brain's own shape ----------
+
+def compute_delta(old: dict[str, str], new: dict[str, str], arrived: list[str]) -> list[str]:
+    """old/new: topic file stem → text. Returns the run file's body lines (without the date heading)."""
+    def ideas(texts):
+        out = {}
+        for stem, text in texts.items():
+            t = parse_topic_text(stem, text, {})
+            for i in t["items"]:
+                out[i["head"]] = (t["name"], i)
+        return out
+    before, after = ideas(old), ideas(new)
+    cited_before = {c["stem"] for _, i in before.values() for c in i["claims"]}
+    by_topic: dict[str, list[tuple[int, list[str]]]] = {}
+    for head, (topic, i) in after.items():
+        old_keys = {c["key"] for c in before[head][1]["claims"]} if head in before else set()
+        added = [c for c in i["claims"] if c["key"] not in old_keys]
+        if not added:
+            continue
+        if head not in before:
+            rank, label, lines = 0, "new idea", [i["def"], ""]
+        elif any(c["kind"] == "ten" for c in added):
+            rank, label, lines = 1, "pushback", []
+        else:
+            nb = len({c["stem"] for c in added})
+            now = len({c["stem"] for c in i["claims"] if c["stem"]})
+            rank, label, lines = 2, f"+{plural(nb, 'brief')}, now {now}", []
+        block = [f"#### {head} · {label}"] + lines + [c["raw"] for c in added] + [""]
+        by_topic.setdefault(topic, []).append((rank, block))
+        for c in added:
+            if c["stem"] and c["stem"] not in cited_before and c["stem"] not in arrived:
+                arrived.append(c["stem"])
+    if not by_topic:
+        return []
+    out = ["briefs: " + " · ".join(f"[[{s}|{brief_label(s, new)}]]" for s in arrived)] if arrived else []
+    out += ["", "summary:", "- TODO (2-4 bullets: what this run changed in the brain)", ""]
+    for topic in sorted(by_topic, key=lambda t: (min(r for r, _ in by_topic[t]), -len(by_topic[t]))):
+        out += [f"### {topic}", ""]
+        for _, block in sorted(by_topic[topic], key=lambda x: x[0]):
+            out += block
     return out
 
 
-def parse_insights(text: str) -> dict:
-    text = re.sub(r"\A# .*\n", "", text.lstrip())
-    m = re.search(r"^stance:\s*(.+)$", text, re.M)
-    res = {"stance": m.group(1).strip() if m else "", "themes": [], "loose": []}
-    theme = ins = None
+def brief_label(stem: str, texts: dict[str, str]) -> str:
+    """The speaker label a topic file already uses for this brief, else the file name."""
+    for text in texts.values():
+        m = re.search(r"\[\[" + re.escape(stem) + r"\|([^\]]+)\]\]", text)
+        if m:
+            return m.group(1)
+    return stem
+
+
+def git(*args: str) -> str:
+    import subprocess
+    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ""
+
+
+def cmd_delta(a) -> None:
+    d = channel_dir(a.slug)
+    rel = d.relative_to(ROOT).as_posix()
+    new = {p.stem: p.read_text() for p in sorted((d / "topics").glob("*.md"))}
+    if a.base:
+        old = {p.stem: p.read_text() for p in sorted(Path(a.base).glob("*.md"))}
+        arrived: list[str] = []
+    else:
+        files = [f for f in git("ls-tree", "--name-only", a.since, f"{rel}/topics/").splitlines() if f.endswith(".md")]
+        old = {Path(f).stem: git("show", f"{a.since}:{f}") for f in files}
+        had = {Path(f).stem for f in git("ls-tree", "--name-only", a.since, f"{rel}/briefs/").splitlines()}
+        arrived = sorted(p.stem for p in (d / "briefs").glob("*.md") if p.stem not in had)
+    lines = compute_delta(old, new, arrived)
+    if not lines:
+        print(f"no changes\t{a.slug}")
+        return
+    date = a.date or dt.date.today().isoformat()
+    n = len(arrived)
+    text = "\n".join([f"## {date} · {plural(n, 'new brief')}", ""] + lines).rstrip() + "\n"
+    if a.dry:
+        print(text)
+        return
+    (d / "runs").mkdir(exist_ok=True)
+    out, k = d / "runs" / f"{date}.md", 2
+    while out.exists():
+        out, k = d / "runs" / f"{date}-{k}.md", k + 1
+    out.write_text(text)
+    print(f"delta\t{a.slug}\t{out}")
+
+
+def parse_run(text: str, vids: dict[str, str]) -> dict:
+    """A run file in the brain's shape: ## date · n briefs, briefs:, ### topic, #### idea · label, def, points."""
+    r = {"head": "", "briefs": [], "summary": [], "topics": []}
+    topic = idea = None
+    in_sum = False
     for raw in text.splitlines():
-        line = raw.rstrip()
-        if line.startswith("## "):
-            name = line[3:].strip()
-            theme = None if name.lower() == "unthreaded" else {"name": name, "items": []}
-            if theme:
-                res["themes"].append(theme)
-            ins = None
-        elif line.startswith("### ") and theme is not None:
-            ins = {"head": line[4:].strip(), "meta": {}, "why": [], "talks": [], "tension": [], "see": [], "sowhat": ""}
-            theme["items"].append(ins)
-        elif theme is None and line.startswith("- "):
-            res["loose"].append(line[2:])
-        elif ins is None or not line.strip() or line.startswith("stance:"):
-            continue
-        elif re.match(r"(new|joined|merged|split|renamed):", line):
-            for kv in line.split("·"):
-                if ":" in kv:
-                    k, v = kv.split(":", 1)
-                    ins["meta"][k.strip()] = v.strip()
-        elif line.startswith("tension:"):
-            ins["tension"].append(line.split(":", 1)[1].strip())
-        elif line.startswith("see:"):
-            ins["see"].append(line.split(":", 1)[1].strip())
-        elif line.startswith("so what:"):
-            ins["sowhat"] = line.split(":", 1)[1].strip()
-        elif line.startswith("- "):
-            ins["talks"].append(line[2:])
-        else:
-            ins["why"].append(line.strip())
-    for t in res["themes"]:
-        t["items"].sort(key=lambda i: -len(i["talks"]))
-    res["themes"].sort(key=lambda t: -sum(len(i["talks"]) for i in t["items"]))
-    return res
+        line = raw.strip()
+        if raw.startswith("## "):
+            r["head"] = raw[3:].strip()
+        elif line.startswith("summary:"):
+            in_sum = True
+        elif in_sum and raw.startswith("- "):
+            r["summary"].append(line[2:].strip())
+        elif in_sum and not line:
+            in_sum = False
+        elif line.startswith("briefs:"):
+            r["briefs"] = [vids.get(s, "") for s in re.findall(r"\[\[([^|\]]+)\|", line)]
+        elif raw.startswith("### "):
+            topic = {"name": raw[4:].strip(), "ideas": []}
+            r["topics"].append(topic)
+        elif raw.startswith("#### ") and topic is not None:
+            head, _, label = raw[5:].strip().rpartition(" · ")
+            idea = {"head": head, "label": label, "def": "", "claims": []}
+            topic["ideas"].append(idea)
+        elif idea is not None and raw.startswith("- "):
+            idea["claims"].append(parse_point(raw, vids))
+        elif idea is not None and line and not idea["claims"]:
+            idea["def"] = (idea["def"] + " " + line).strip()
+    return r
+
+
+def talks_of(i: dict) -> list[str]:
+    return list(dict.fromkeys(c["vid"] for c in i["claims"] if c["vid"]))
 
 
 def anchor(s: str) -> str:
     return "i-" + slugify(s, 50)
 
 
-def find_insight(label: str, ins: dict) -> dict | None:
-    """Match a feed change ('Scaffolding built for … (2)') to its insight, by heading prefix."""
-    core = re.sub(r"\s*\([^)]*\)\s*$", "", label).strip().lower()
-    for t in ins["themes"]:
-        for i in t["items"]:
-            h = i["head"].lower()
-            if core and (h.startswith(core) or core.startswith(h[:40])):
-                return i
-    return None
-
-
-def render_changes(changes: list[tuple[str, str]], ins: dict) -> str:
-    rows = []
-    for kind, label in changes:
-        i = find_insight(label, ins)
-        if i:  # show the insight's full heading and live talk count, linked to its card
-            n = len(i["talks"])
-            txt = (f"<a href='#{anchor(i['head'])}'>{inline(i['head'])}</a>"
-                   f" <span class=stats>· {n} talk{'s' if n != 1 else ''}</span>")
-        else:
-            txt = inline(label)
-        cls = "new" if kind == "new" else "tension" if kind == "tension" else ""
-        rows.append(f"<li><span class='tag {cls}'>{esc(kind)}</span>{txt}</li>")
-    return "".join(rows)
-
-
-def render_feed(days: list[dict], ins: dict, briefs: dict, slug: str = "") -> str:
-    if not days:
-        return "<p class=empty>No feed yet. Run <code>/ytb refresh</code>.</p>"
-    heads = {i["head"]: i for t in ins["themes"] for i in t["items"]}
-    theme_of = {i["head"]: slugify(t["name"], 40) for t in ins["themes"] for i in t["items"]}
-    out = ["<div class='only hide'><span>Talks for <b></b></span><button type=button id=clr>✕ Show all</button></div>"]
-    for day in days:
-        parts = [p.strip() for p in day["head"].split("·")]
-        parts = [nice_date(parts[0])] + [x for x in parts[1:] if not re.search(r"skipped|failed", x, re.I)]
-        out.append(f"<div class=day>{esc(' · '.join(parts))}</div><div class=dayitems>")
-        for it in day["items"]:
-            m = re.match(r"\[(.+?)\]\((https?://[^)]+)\)\s*(?:·\s*(.+))?", it["head"])
-            title, url, mins = (m.group(1), m.group(2), m.group(3) or "") if m else (it["head"], "", "")
-            talk, _, who = title.partition(" — ")
-            vid = vid_of(url)
-            br = briefs.get(vid, {})
-            brief_href = f"{slug}/{vid}.html" if (slug and vid and br.get("path")) else ""
-            if brief_href:
-                h = f"<a href='{esc(brief_href)}'>{esc(talk)}</a>"
-            elif url:
-                h = f"<a href='{esc(url)}' target=_blank rel=noopener>{esc(talk)}</a>"
-            else:
-                h = esc(talk)
-            pub = nice_date(br.get("published", "")) if br.get("published") else ""
-            length = re.sub(r"\s*min$", " min", mins.strip())
-            by = " · ".join(x for x in (esc(who), esc(pub), esc(length)) if x)
-            joins = [heads[x] for x in br.get("insights", []) if x in heads]
-            th = " ".join(sorted({theme_of[i["head"]] for i in joins}))
-            ia = " ".join(anchor(i["head"]) for i in joins)
-            pts = ""
-            if it["points"]:
-                rows = []
-                for pt in it["points"]:
-                    txt, _, chip = stamp(pt)
-                    rows.append(f"<li>{inline(txt)}{(' ' + chip) if chip else ''}</li>")
-                pts = f"<ul class=fpts>{''.join(rows)}</ul>"
-            out.append(f"<article class=vopen data-themes='{th}' data-ins='{ia}'><div class=top>"
-                       + thumb(vid, url, length)
-                       + f"<div class=main><h3>{h}</h3>" + (f"<div class=by>{by}</div>" if by else "") + "</div></div>"
-                       + "<div class=body>" + (f"<p class=pitch>{lead_sentence(it['pitch'])}</p>" if it["pitch"] else "")
-                       + pts + "</div></article>")
-        if day["changes"] and not day["items"]:
-            out.append(f"<ul class='points changes'>{render_changes(parse_changes(day['changes']), ins)}</ul>")
-        out.append("</div>")
-    return "".join(out)
+def plural(n: int, w: str) -> str:
+    return f"{n} {w}{'s' if n != 1 else ''}"
 
 
 def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
@@ -656,7 +731,10 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
     text = body(path).strip()
     lines = text.splitlines()
     finding = ""
+    context = ""
     pitch = ""
+    questions: list[str] = []
+    part = ""                  # which intro block the current line continues: ctx | q | pitch
     sections: list[tuple[str, list[str]]] = []
     cur_sec: tuple[str, list[str]] | None = None
     in_code = False
@@ -678,9 +756,17 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
             sections.append(cur_sec)
         elif cur_sec is not None:
             cur_sec[1].append(line)
+        elif line.startswith("**Context:**"):
+            context, part = line.split("**Context:**", 1)[1].strip(), "ctx"
+        elif line.startswith("**Questions"):
+            part = "q"
         elif line.startswith("**Pitch:**"):
-            pitch = line.split("**Pitch:**", 1)[1].strip()
-        elif pitch and line.strip():
+            pitch, part = line.split("**Pitch:**", 1)[1].strip(), "pitch"
+        elif part == "q" and line.startswith("- "):
+            questions.append(line[2:].strip())
+        elif part == "ctx" and line.strip():
+            context += " " + line.strip()
+        elif part == "pitch" and line.strip():
             pitch += " " + line.strip()
 
     url = fm.get("url", "")
@@ -699,7 +785,10 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
             + (f"<div class=bmeta>{bmeta}</div>" if bmeta else "")
             + "</div>" + thumb(vid, url, mins)
             + "</header>"
-            + (f"<p class=bpitch>{pitch_html(pitch)}</p>" if pitch else ""))
+            + ((f"<div class=bpitch>" + (f"<p class=ctx>{pitch_html(context)}</p>" if context else "")
+                + (f"<ul class=qs>{''.join(f'<li>{inline(q)}</li>' for q in questions)}</ul>" if questions else "")
+                + "</div>") if context or questions else "")
+            + (f"<section class=bsec><h2>Pitch</h2><p class=bpt>{inline(pitch)}</p></section>" if pitch else ""))
 
     sec_html = []
     for title, slines in sections:
@@ -760,12 +849,12 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
             sec_html.append(f"<section class=bsec><h2>{esc(title)}</h2>{''.join(inner)}</section>")
     import json
     try:
-        feeds = [x for x in json.loads(fm.get("insights", "[]") or "[]") if not known or x in known]
+        idea_names = [x for x in json.loads(fm.get("ideas", "[]") or "[]") if not known or x in known]
     except ValueError:
-        feeds = []
-    if feeds:
-        links = "".join(f"<a href='../{esc(ch_slug)}.html#{anchor(x)}'>{inline(x)}</a>" for x in feeds)
-        sec_html.append(f"<section class=bsec><h2>Feeds into</h2><p class=bins>{links}</p></section>")
+        idea_names = []
+    if idea_names:
+        links = "".join(f"<a href='../{esc(ch_slug)}.html#{anchor(x)}'>{inline(x)}</a>" for x in idea_names)
+        sec_html.append(f"<section class=bsec><h2>Ideas</h2><p class=bins>{links}</p></section>")
     pn = ""
     if prev or nxt:
         pn = "<nav class=bpn>"
@@ -782,140 +871,96 @@ def tslug(name: str) -> str:
     return "t-" + slugify(name, 40)
 
 
-def evidence(lines: list[str], kind: str, groups: dict, order: list) -> None:
-    """Group an insight's evidence lines by talk: video id → [(kind, claim html, ▶ chip)]."""
-    for line in lines:
-        line = re.sub(r"^\d\d-\d\d\s*·\s*", "", line)
-        txt, who, chip = stamp(line)
-        m = re.search(r"\]\((https?://[^)\s]+)\)\s*$", line)
-        key = vid_of(m.group(1)) if m else line
-        if key not in groups:
-            groups[key] = {"who": who, "claims": []}
-            order.append(key)
-        groups[key]["claims"].append((kind, inline(txt[:1].upper() + txt[1:]), chip))
+def video_row(v: str, briefs: dict) -> str:
+    fm = briefs[v]["fm"]
+    talk = fm.get("title", "").partition(" — ")[0]
+    mins = f"{fm['minutes']} min" if fm.get("minutes") else ""
+    by = " · ".join(esc(x) for x in (fm.get("speaker", ""), nice_date(briefs[v]["published"]), mins) if x)
+    return (f"<a class=row href='#v-{esc(v)}' data-b=v-{esc(v)}>{thumb(v, '').replace('<a ', '<span ').replace('</a>', '</span>')}"
+            f"<div><div class=f>{esc(talk)}</div><div class=m>{by}</div></div></a>")
 
 
-def render_tree(ins: dict) -> str:
-    rows = ["<a class=tn-home href='#overview' data-v=overview>Feed</a>"]
-    for t in ins["themes"]:
+def render_tree(brain: dict) -> str:
+    rows = ["<a class=tn-home href='#overview' data-v=overview>Latest</a>"]
+    for t in brain["themes"]:
         kids = "".join(f"<li><a href='#{anchor(i['head'])}' data-v='{anchor(i['head'])}'>{inline(i['head'])}</a></li>"
                        for i in t["items"])
         rows.append(f"<div class=tn-topic><a class=tn-t href='#{tslug(t['name'])}' data-v='{tslug(t['name'])}' title='{esc(t['name'])}'><span class=tn-n>{esc(t['name'])}</span>"
                     f"<span>{len(t['items'])}</span></a><ul>{kids}</ul></div>")
-    if ins["loose"]:
-        rows.append(f"<a class=tn-home href='#loose' data-v=loose>Not yet connected <span>{len(ins['loose'])}</span></a>")
     return f"<nav class=tree aria-label=Contents>{''.join(rows)}</nav>"
 
 
-def render_overview(ins: dict, days: list[dict], briefs: dict, slug: str) -> str:
-    out = ["<section class=view id=overview><h1 class=vh>Feed</h1>"]
-    rows, seen = [], set()
-    for day in days:
-        for it in day["items"]:
-            m = re.match(r"\[(.+?)\]\((https?://[^)]+)\)\s*(?:·\s*(.+))?", it["head"])
-            title, url, mins = (m.group(1), m.group(2), m.group(3) or "") if m else (it["head"], "", "")
-            talk, _, who = title.partition(" — ")
-            vid = vid_of(url)
-            if vid in seen:
-                continue
-            seen.add(vid)
-            br = briefs.get(vid, {})
-            href = f"#v-{vid}" if br.get("path") else url
-            pub = nice_date(br.get("published", "")) if br.get("published") else ""
-            length = re.sub(r"\s*min$", " min", mins.strip())
-            by = " · ".join(esc(x) for x in (who, pub, length) if x)
-            rows.append((br.get("published", ""), len(rows),
-                         f"<a class=row href='{esc(href)}'{f' data-b=v-{vid}' if br.get('path') else ''}>{thumb(vid, '').replace('<a ', '<span ').replace('</a>', '</span>')}"
-                         f"<div><div class=f>{esc(talk)}</div><div class=m>{by}</div></div></a>"))
-    rows.sort(key=lambda r: (r[0], -r[1]), reverse=True)  # newest published first; ties keep feed order
-    out.append(f"<div class=rc><div class=rows>{''.join(r[2] for r in rows)}</div></div>")
+def find_idea(brain: dict, name: str) -> dict | None:
+    low = name.lower()
+    return next((i for t in brain["themes"] for i in t["items"] if i["head"].lower() == low), None)
+
+
+def who_chip(c: dict, briefs: dict) -> str:
+    """A minimal → that opens the claim's brief beside the page."""
+    v = c["vid"]
+    br = briefs.get(v, {})
+    arrow = (f"<a class=eb href='#v-{esc(v)}' data-b=v-{esc(v)} title='Brief: {esc(br['fm'].get('title', ''))}' aria-label='Open brief'>→</a>"
+             if v and br.get("path") else "")
+    return f"<span class=by>{arrow}</span>" if arrow else ""
+
+
+def render_overview(brain: dict, briefs: dict) -> str:
+    """Latest: per run, the briefs that arrived and a short pointwise summary."""
+    out = ["<section class=view id=overview><h1 class=vh>Latest</h1>"]
+    for r in brain["refreshes"]:
+        parts = [p.strip() for p in r["head"].split("·")]
+        thumbs = "".join(f"<a class=rb href='#v-{esc(v)}' data-b=v-{esc(v)} title='{esc(briefs[v]['fm'].get('title', ''))}'>"
+                         f"{thumb(v, '').replace('<a ', '<span ').replace('</a>', '</span>')}</a>"
+                         for v in r["briefs"] if v and briefs.get(v, {}).get("path"))
+        summary = [x for x in r["summary"] if not x.startswith("TODO")]
+        out.append(f"<div class=run><div class=day>{esc(' · '.join([nice_date(parts[0])] + parts[1:]))}</div>"
+                   + (f"<div class=rbs>{thumbs}</div>" if thumbs else "")
+                   + (f"<ul class=rsum>{''.join(f'<li>{inline(x)}</li>' for x in summary)}</ul>" if summary else "")
+                   + "</div>")
+    vids = sorted((v for v, b in briefs.items() if b.get("path")), key=lambda v: (briefs[v]["published"], v), reverse=True)
+    if vids:
+        out.append(f"<section class='asec rc'><h2>Videos · {len(vids)}</h2><div class=rows>{''.join(video_row(v, briefs) for v in vids)}</div></section>")
     return "".join(out) + "</section>"
 
 
-def render_topic(t: dict, briefs: dict) -> str:
-    """A topic: totals, then each insight with one paragraph: its why, ending on the takeaway."""
-    rows, all_v = [], set()
-    for i in t["items"]:
-        vids = list(dict.fromkeys(v for v in (vid_of(LINK.search(x).group(2)) if LINK.search(x) else ""
-                                               for x in i["talks"] + i["tension"]) if v))
-        all_v.update(vids)
-        n, nt = len(i["talks"]), len(i["tension"])
-        why = " ".join(i["why"])
-        rows.append(f"<li><a class=th href='#{anchor(i['head'])}'>{inline(i['head'])}</a>"
-                    f"<div class=stats>{n} talk{'s' if n != 1 else ''}"
-                    + (f" · <span class=tw>{nt} counterpoint{'s' if nt != 1 else ''}</span>" if nt else "") + "</div>"
-                    + (f"<p class=why>{inline(why)}"
-                       + (f" <span class=tk>{inline(i['sowhat'])}</span>" if i["sowhat"] else "") + "</p>"
-                       if why or i["sowhat"] else "") + "</li>")
-    ni = len(t["items"])
-    sub = f"{ni} insight{'s' if ni != 1 else ''} · {len(all_v)} talk{'s' if len(all_v) != 1 else ''}"
-    return (f"<section class=view id='{tslug(t['name'])}'><div class=crumb>Topic</div>"
-            f"<h1 class=vh>{esc(t['name'])}</h1><p class=vsub>{sub}</p><ul class=tlist>{''.join(rows)}</ul></section>")
-
-
-def render_article(t: dict, i: dict, briefs: dict, slug: str) -> str:
-    why = " ".join(i["why"])
-    n = len(i["talks"])
-    groups: dict = {}
-    order: list = []
-    evidence(i["talks"], "for", groups, order)
-    evidence(i["tension"], "ten", groups, order)
-    extra = sorted((v for v, b in briefs.items() if i["head"] in b.get("insights", []) and v not in groups),
-                   key=lambda v: (briefs[v]["published"], v), reverse=True)
-    for v in extra:
-        groups[v] = {"who": "", "claims": []}
-        order.append(v)
-    # Evidence: every claim, in the insight's order. Videos: the talks behind them, newest first.
-    claims = []
-    for k in order:
-        br = briefs.get(k, {})
-        link = (f"&nbsp;<a class=eb href='#v-{esc(k)}' data-b=v-{esc(k)} title='Brief: {esc(br['fm'].get('title', ''))}' aria-label='Open brief'>→</a>"
-                if br.get("path") else "")
-        for kind, c, _ in groups[k]["claims"]:
-            claims.append(f"<li class='{'ten' if kind == 'ten' else ''}'>"
-                          + ("<b>Counterpoint</b> " if kind == "ten" else "") + c + link + "</li>")
-    vids = sorted((k for k in order if briefs.get(k, {}).get("path")),
-                  key=lambda v: (briefs[v]["published"], v), reverse=True)
+def render_topic(t: dict) -> str:
     rows = []
-    for v in vids:
-        fm = briefs[v]["fm"]
-        talk = fm.get("title", "").partition(" — ")[0]
-        mins = f"{fm['minutes']} min" if fm.get("minutes") else ""
-        by = " · ".join(esc(x) for x in (fm.get("speaker", ""), nice_date(briefs[v]["published"]), mins) if x)
-        rows.append(f"<a class=row href='#v-{esc(v)}' data-b=v-{esc(v)}>{thumb(v, '').replace('<a ', '<span ').replace('</a>', '</span>')}"
-                    f"<div><div class=f>{esc(talk)}</div><div class=m>{by}</div></div></a>")
-    see = "".join(f"<p class=see>See also: {inline(x)}</p>" for x in i["see"])
+    for i in t["items"]:
+        rows.append(f"<li><a class=th href='#{anchor(i['head'])}'>{inline(i['head'])}</a>"
+                    + (f"<p>{inline(i['def'])}</p>" if i["def"] else "") + "</li>")
+    return (f"<section class=view id='{tslug(t['name'])}'><div class=crumb>Topic</div>"
+            f"<h1 class=vh>{esc(t['name'])}</h1>"
+            + (f"<p class=why>{inline(t['stance'])}</p>" if t["stance"] else "")
+            + f"<ul class=tlist>{''.join(rows)}</ul></section>")
+
+
+def render_article(t: dict, i: dict, briefs: dict, brain: dict) -> str:
+    n = len(talks_of(i))
+    rows = [video_row(v, briefs) for v in sorted((v for v in talks_of(i) if briefs.get(v, {}).get("path")),
+                                                   key=lambda v: (briefs[v]["published"], v), reverse=True)]
+    lis = "".join(f"<li class='{'ten' if c['kind'] == 'ten' else ''}'>"
+                  + ("<b>Against:</b> " if c["kind"] == "ten" else "")
+                  + inline(c["text"]) + " " + who_chip(c, briefs) + "</li>" for c in i["claims"])
+    see = []
+    for x in i["see"]:
+        j = find_idea(brain, x.split("›")[-1].strip())
+        see.append(f"<a href='#{anchor(j['head'])}'>{inline(j['head'])}</a>" if j else inline(x))
     return (f"<article class=view id='{anchor(i['head'])}'>"
-            f"<div class=crumb><a href='#{tslug(t['name'])}'>{esc(t['name'])}</a> · {n} talk{'s' if n != 1 else ''}</div>"
+            f"<div class=crumb><a href='#{tslug(t['name'])}'>{esc(t['name'])}</a> · {plural(n, 'talk')}</div>"
             f"<h1 class=vh>{inline(i['head'])}</h1>"
-            + (f"<p class=why>{inline(why)}</p>" if why else "")
-            + (f"<div class=take><b>Takeaway</b>{inline(i['sowhat'])}</div>" if i["sowhat"] else "")
-            + (f"<section class=asec><h2>Evidence · {len(claims)}</h2><ul class=evl>{''.join(claims)}</ul></section>" if claims else "")
+            + (f"<p class=why>{inline(i['def'])}</p>" if i["def"] else "")
+            + (f"<ul class=claims2>{lis}</ul>" if lis else "")
             + (f"<section class='asec rc'><h2>Videos · {len(rows)}</h2><div class=rows>{''.join(rows)}</div></section>" if rows else "")
-            + see
+            + (f"<p class=see>See also: {' · '.join(see)}</p>" if see else "")
             + "</article>")
 
 
-def render_loose(ins: dict) -> str:
-    rows = []
-    for line in ins["loose"]:
-        line = re.sub(r"^\d\d-\d\d\s*·\s*", "", line)
-        line, _, hint = line.partition(" — ")
-        text, who, chip = stamp(line)
-        rows.append(f"<li><span>{f'<span class=who>{esc(who)}</span> · ' if who else ''}{inline(text)}</span>{chip}</li>")
-    return ("<section class=view id=loose><h1 class=vh>Not yet connected</h1>"
-            "<p class=vsub>Ideas from one talk so far. They become insights when a second talk agrees.</p>"
-            f"<ul class=points>{''.join(rows)}</ul></section>")
-
-
-def render_wiki(ins: dict, days: list[dict], briefs: dict, slug: str) -> str:
-    views = [render_overview(ins, days, briefs, slug)]
-    for t in ins["themes"]:
-        views.append(render_topic(t, briefs))
-        views += [render_article(t, i, briefs, slug) for i in t["items"]]
-    if ins["loose"]:
-        views.append(render_loose(ins))
-    return (f"<div class=wiki><details class=toc><summary>Contents</summary>{render_tree(ins)}</details>"
+def render_wiki(brain: dict, briefs: dict, slug: str) -> str:
+    views = [render_overview(brain, briefs)]
+    for t in brain["themes"]:
+        views.append(render_topic(t))
+        views += [render_article(t, i, briefs, brain) for i in t["items"]]
+    return (f"<div class=wiki><details class=toc><summary>Contents</summary>{render_tree(brain)}</details>"
             f"<div class=pane>{''.join(views)}</div><div class=split role=separator aria-orientation=vertical aria-label='Resize brief' title='Drag to resize · double-click to reset'></div><aside class=side aria-label=Brief data-slug='{esc(slug)}'></aside></div>{WIKI_JS}")
 
 
@@ -1025,15 +1070,17 @@ def cmd_render(a) -> None:
     for ch in sorted(ROOT.glob("*/channel.md")):
         d, meta = ch.parent, frontmatter(ch)
         slug, name = d.name, meta.get("name", d.name)
-        days = parse_feed(body(d / "feed.md")) if (d / "feed.md").exists() else []
-        ins_path = d / "insights.md"
-        ins = parse_insights(body(ins_path)) if ins_path.exists() else {"stance": "", "themes": [], "loose": []}
         briefs = load_briefs(d)
+        brain = parse_brain(d, briefs)
+        write_index(d, brain, name)
+        for r in brain["refreshes"]:
+            if not r["summary"] or any(x.startswith("TODO") for x in r["summary"]):
+                print(f"warn\t{slug}\trun {r['head']} has no summary", file=sys.stderr)
         n_vid = len(briefs)
-        n_ins = sum(len(t["items"]) for t in ins["themes"])
-        updated = nice_date(frontmatter(ins_path).get("updated", meta.get("added", ""))) if ins_path.exists() else ""
-        lede = ins["stance"] or meta.get("about", "")
-        stats = f"{n_ins} insights · {n_vid} videos" + (f" · updated {esc(updated)}" if updated else "")
+        n_ideas = sum(len(t["items"]) for t in brain["themes"])
+        updated = nice_date(brain["updated"] or meta.get("added", ""))
+        lede = brain["stance"] or meta.get("about", "")
+        stats = f"{n_ideas} ideas · {n_vid} videos" + (f" · updated {esc(updated)}" if updated else "")
 
         home = LOGO.replace("width='34' height='34'", "width='26' height='26'")
         head_html = (f"<header class=ch><h1><a class=home href='index.html' aria-label='YTB home' title='YTB home'>{home}</a><a class=yt href='{esc(meta.get('url', ''))}' target=_blank rel=noopener "
@@ -1047,22 +1094,19 @@ def cmd_render(a) -> None:
                            key=lambda v: (briefs[v]["published"], v), reverse=True)
             title_of = {v: re.sub(r"\A# ", "", next((l for l in body(briefs[v]["path"]).splitlines() if l.startswith("# ")),
                                                      "# " + briefs[v]["fm"].get("title", v))) for v in order}
-            known = {i["head"] for t in ins["themes"] for i in t["items"]}
+            known = {i["head"] for t in brain["themes"] for i in t["items"]}
             for k, vid in enumerate(order):
                 prev = (order[k - 1], title_of[order[k - 1]]) if k > 0 else None
                 nxt = (order[k + 1], title_of[order[k + 1]]) if k + 1 < len(order) else None
                 (brief_dir / f"{vid}.html").write_text(
                     render_brief(briefs[vid]["path"], briefs[vid].get("fm", {}), slug, name, prev, nxt, known))
                 latest.append((briefs[vid]["published"], slug, name, vid, title_of[vid], briefs[vid]["fm"]))
-        if ins["themes"]:
-            (docs / f"{slug}.html").write_text(page(name, head_html + render_wiki(ins, days, briefs, slug), cls="wiki-page"))
-        else:
-            (docs / f"{slug}.html").write_text(page(name, head_html + render_feed(days, ins, briefs, slug), wide=False))
+        (docs / f"{slug}.html").write_text(page(name, head_html + render_wiki(brain, briefs, slug), cls="wiki-page"))
 
         cards.append(f"<a class=chan href='{slug}.html'><span class=name>{esc(name)}</span>"
                      f"<span class=stats>{stats}</span><span class=go aria-hidden=true>→</span></a>")
     gh = GH_ICON.replace("width=14 height=14", "width=20 height=20")
-    idx = (f"<header><h1 class=brand>{LOGO}<span class=wm>YTB</span><span class=tag-line>channel feed &amp; insights</span>"
+    idx = (f"<header><h1 class=brand>{LOGO}<span class=wm>YTB</span><span class=tag-line>channel ideas &amp; what's new</span>"
            f"<a class=ghb href='{REPO}' target=_blank rel=noopener aria-label='Source on GitHub' title='Source on GitHub'>{gh}</a></h1>"
            "<div class=pitch><p class=lede><b>Keep up with a YouTube channel without watching it.</b></p>"
            "<p class=lede>Good channels post more hours of talks than anyone can watch, and you can't skim a video. "
@@ -1071,7 +1115,7 @@ def cmd_render(a) -> None:
            "</div></header>"
            + (f"<section class=chans><h2>Channels</h2>{''.join(cards)}</section>" if cards else "<p class=empty>No channels yet.</p>")
            + render_latest(latest))
-    (docs / "index.html").write_text(page("YTB : channel feed & insights", idx))
+    (docs / "index.html").write_text(page("YTB : channel ideas & what's new", idx))
     print(f"rendered\t{len(cards)} channels\t{docs}/")
 
 
@@ -1085,11 +1129,14 @@ def main() -> None:
     p = sp.add_parser("fetch"); p.add_argument("slug"); p.add_argument("ids", nargs="+"); p.add_argument("--force", action="store_true")
     p = sp.add_parser("skip"); p.add_argument("slug"); p.add_argument("id"); p.add_argument("reason"); p.add_argument("--title")
     p = sp.add_parser("pending"); p.add_argument("slug")
-    sp.add_parser("render")
+    sp.add_parser("render")  # also regenerates every <channel>/index.md
+    p = sp.add_parser("delta"); p.add_argument("slug"); p.add_argument("--since", default="HEAD")
+    p.add_argument("--base", help="compare against a folder of topic files instead of git"); p.add_argument("--date")
+    p.add_argument("--dry", action="store_true", help="print, don't write runs/<date>.md")
     a = ap.parse_args()
     ROOT = Path(a.root)
     {"add": cmd_add, "new": cmd_new, "fetch": cmd_fetch, "skip": cmd_skip,
-     "pending": cmd_pending, "render": cmd_render}[a.cmd](a)
+     "pending": cmd_pending, "render": cmd_render, "delta": cmd_delta}[a.cmd](a)
 
 
 if __name__ == "__main__":

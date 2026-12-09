@@ -7,10 +7,17 @@ speaker: "Philip Kiely, Baseten"
 published: 2026-12-06
 minutes: 25
 cite: "[[ytb/ai-engineer/transcripts/2026-12-06-inference-engineering-for-coding-agents-philip-kiely-baseten]]"
-insights: ["Better models need fewer tools and prompts", "Measure cost and speed per task, not just accuracy"]
+ideas: ["Measure cost per finished task", "Route each step to the cheapest model", "Optimize the system before kernels", "Improve the harness, not the weights"]
 ---
 # Inference engineering for coding agents starts with model routing and cache affinity, not isolated kernels
 Philip Kiely, Baseten · 25 min · [▶ watch](https://youtu.be/u-Gy1PQ4dYw)
+
+**Context:** Teams chase GPU kernel speedups for coding agents and miss bigger wins higher up, or find a faster kernel doesn't speed up serving. Kiely works on inference at Baseten.
+
+**Questions**
+- Where are the biggest inference savings?
+- How do you route between a frontier and a small model?
+- When does kernel work pay off?
 
 **Pitch:** Teams often chase low-level GPU kernel speedups for coding agents while ignoring much larger savings higher in the stack—or discovering that a faster kernel benchmark does not speed up the serving engine. Kiely walks through Baseten's whole-system approach: first route tasks between a frontier and a flash model using task embeddings and internal activations, then manage KV prefix cache affinity and model-driven context compaction across subagents, and only then let agents optimize kernels against end-to-end workload profiles. Focusing on system bottlenecks like kernel fusion, overlapped launches, and CPU host loops yields real production speedups and up to 72% lower routing cost.
 

@@ -7,10 +7,17 @@ speaker: "Philipp Schmid, Google DeepMind"
 published: 2026-12-07
 minutes: 16
 cite: "[[ytb/ai-engineer/transcripts/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid]]"
-insights: ["Better models need fewer tools and prompts", "Measure cost and speed per task, not just accuracy"]
+ideas: ["Less scaffolding for stronger models", "Measure cost per finished task", "Code as the tool interface"]
 ---
 # Models eat the harness: one bash tool matches a 20-tool agent on score at half the cost
 Philipp Schmid, Google DeepMind · 16 min · [▶ watch](https://youtu.be/AnUH-wLTizU)
+
+**Context:** Coding agents grew 10–20 dedicated tools and long prompts to help weaker models. Schmid rebuilds his harness every six months, and this time kept one tool.
+
+**Questions**
+- Do agents still need dedicated tools, or is one shell enough?
+- Why do harnesses with the same score differ in cost?
+- What should evals measure next to accuracy?
 
 **Pitch:** Coding agents grew 10-20 dedicated tools and long system prompts to help weaker models.
 Schmid rebuilds his harness every six months and this time gave the agent a single bash tool. On

@@ -7,10 +7,18 @@ speaker: "Tejas Kumar, IBM"
 published: 2026-12-03
 minutes: 61
 cite: "[[ytb/ai-engineer/transcripts/2026-12-03-build-a-coding-agent-harness-from-an-empty-loop-tejas-kumar]]"
-insights: ["Split long agent runs into fresh, bounded phases"]
+ideas: ["Fresh workers per phase", "A harness is a small loop", "Bounded autonomy"]
 ---
 # Every coding agent is a simple loop wrapped in tools, context controls and guardrails—and you only need to build the domain parts
 Tejas Kumar, IBM · 61 min · [▶ watch](https://youtu.be/hUCn9ZnXujQ)
+
+**Context:** Most developers treat coding agents as black boxes. Kumar builds one live, starting from a 10-line loop.
+
+**Questions**
+- How little separates a model from a coding agent?
+- What controls cost and safety in the loop?
+- Why do long tasks need fresh contexts?
+- What should you build and what should you buy?
 
 **Pitch:** Most developers treat coding agents like Claude Code or Codex as black boxes and don't realize how little machinery separates a raw language model from a production agent. Kumar builds a coding agent harness live from a 10-line `while (true)` loop, adding a tool registry, step/token budgets, permission gates, prompt caching, threshold-aware compaction, and clean-context task phases. He then swaps the backend to an offline IBM Granite model and swaps the coding tools for browser tools to prove the core loop is portable. The takeaway is a clear build-versus-buy split: build your domain tools, gates, budgets, and phase workflows, and buy durable execution.
 

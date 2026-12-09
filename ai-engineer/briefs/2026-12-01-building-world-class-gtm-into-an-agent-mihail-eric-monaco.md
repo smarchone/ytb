@@ -7,10 +7,17 @@ speaker: "Mihail Eric, Monaco"
 published: 2026-12-01
 minutes: 29
 cite: "[[ytb/ai-engineer/transcripts/2026-12-01-building-world-class-gtm-into-an-agent-mihail-eric-monaco]]"
-insights: ["Distill traces and outcomes into memory offline", "Structured company data beats wiring agents to raw tools", "Have domain experts grade real traces in CI"]
+ideas: ["Cheap building moves value to judgment", "Context is the moat", "Offline dreaming memory", "Domain experts define what good looks like"]
 ---
 # Vertical GTM agents win by encoding seller judgment in dynamic data, reflections and expert evals
 Mihail Eric, Monaco · 29 min · [▶ watch](https://youtu.be/TI9MiZJnFSg)
+
+**Context:** As software gets easier to build, go-to-market is one of the last edges, and automated outreach fails without sellers' judgment. Eric builds Monaco's sales agents.
+
+**Questions**
+- What does a vertical agent need beyond a model?
+- How does sales memory keep improving?
+- Who defines a correct answer in a domain like sales?
 
 **Pitch:** As software becomes easier to build, go-to-market becomes one of the few remaining sources of advantage, yet automating outreach fails without the judgment of experienced sellers. Eric explains how Monaco encodes sales craft into a five-layer vertical harness: a dynamically enriched world model, sandboxed workspaces with custom MCP tools, an evolving user-and-org memory updated via "reflections," opinionated plus customer-built workflows, and expert-graded evals. Equally important is org design—dogfooding the product internally, sharing traces and MCP tools across sales and engineering, and embedding top sellers directly into the product team. Focused agents built on this stack—such as re-engagement and lookalike prospecting—deliver multiples of standard cold-outbound reply rates.
 

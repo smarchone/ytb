@@ -7,10 +7,17 @@ speaker: "Yacine Mahdid, @deeplearningexplained"
 published: 2026-12-05
 minutes: 60
 cite: "[[ytb/ai-engineer/transcripts/2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d]]"
-insights: ["An AI can't fairly review its own code", "Better models need fewer tools and prompts", "Split long agent runs into fresh, bounded phases", "Have domain experts grade real traces in CI", "Isolate agents in sandboxes and branches to cap damage"]
+ideas: ["Fresh workers per phase", "Isolated critic", "Code as the tool interface", "Improve the harness, not the weights", "Less scaffolding for stronger models"]
 ---
 # Long-horizon agents succeed through structured harnesses and expert trace loops, not raw autonomy
 Yacine Mahdid, @deeplearningexplained · 60 min · [▶ watch](https://youtu.be/QMtY2ZVLyUY)
+
+**Context:** Standard agent loops degrade on long tasks: context balloons, tokens are wasted and the harness never learns. Mahdid surveys eight patterns and three real deployments.
+
+**Questions**
+- Which patterns keep long-running agents on track?
+- Where do long-horizon agents still fail?
+- Should you train weights or improve the harness?
 
 **Pitch:** Standard agent loops degrade on long tasks as context balloons, tokens go to waste, and static harnesses fail to learn. Mahdid surveys eight architectural patterns—from compaction and externalized context to code-as-tools, continual harnesses, sandboxes, and multi-agent orchestration—and exposes where current systems still break, including reward hacking, giving up early, and failing to infer implicit rules. Drawing on industrial manufacturing, technical quoting, and video-editing deployments, he shows that real-world long-horizon agents work when wrapped in explicit multi-step harnesses backed by specialized non-LLM tools and human trace review. Before attempting continual weight training, which still risks unrecoverable collapse, teams should log production traces paired with true outcomes and iterate on the harness first.
 

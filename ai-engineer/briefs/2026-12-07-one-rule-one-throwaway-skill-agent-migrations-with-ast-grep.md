@@ -7,10 +7,17 @@ speaker: "Justin Poehnelt, Helen’s Foundry"
 published: 2026-12-07
 minutes: 24
 cite: "[[ytb/ai-engineer/transcripts/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-with-ast-grep]]"
-insights: ["Turn repeated feedback into automatic rules and scripts"]
+ideas: ["Turn repeated feedback into checks", "Throwaway migration skill"]
 ---
 # Pairing ast-grep rules with a throwaway migration skill finishes agent migrations without shortcuts
 Justin Poehnelt, Helen’s Foundry · 24 min · [▶ watch](https://youtu.be/BLXKd0IUqM8)
+
+**Context:** Agent migrations often compile and pass CI while leaving two incompatible patterns behind and swallowing errors. Poehnelt finished migrating a monorepo to Effect.
+
+**Questions**
+- Why do agent migrations stall halfway?
+- Rules or skills: which finishes the job?
+- Should migration instructions live with permanent skills?
 
 **Pitch:** Naive agent migrations often compile and pass CI while leaving two incompatible patterns behind and silently swallowing errors. Poehnelt shows how he finished migrating a JavaScript monorepo to Effect by banning the old pattern with fast ast-grep static analysis rules, tracking remaining files in a shrinking ignore list, and pairing those rules with a temporary migration skill separate from permanent best-practice skills. Benchmarks across real and synthetic codebases show that rules alone drive completion but invite shortcuts and broken public interfaces, while skills alone preserve intent but stop short of 100%; combining both finishes the migration cleanly and cheaply.
 

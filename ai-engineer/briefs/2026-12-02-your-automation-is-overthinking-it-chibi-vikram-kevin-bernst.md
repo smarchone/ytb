@@ -7,10 +7,17 @@ speaker: "Chibi Vikram, Kevin Bernstein, UiPath"
 published: 2026-12-02
 minutes: 16
 cite: "[[ytb/ai-engineer/transcripts/2026-12-02-your-automation-is-overthinking-it-chibi-vikram-kevin-bernst]]"
-insights: ["Measure cost and speed per task, not just accuracy"]
+ideas: ["Route each step to the cheapest model", "Improve the harness, not the weights"]
 ---
 # Most automation steps need fast, focused decision models—not a general-purpose LLM
 Chibi Vikram, Kevin Bernstein, UiPath · 16 min · [▶ watch](https://youtu.be/L7hEflQAQeg)
+
+**Context:** Teams jumped from rigid if-else automations straight to full LLM agents for every step, and paid for it in latency and cost. UiPath builds the step in between.
+
+**Questions**
+- Which steps actually need a reasoning agent?
+- Can a small model match an LLM's accuracy, and how?
+- How do you keep the LLM out of production?
 
 **Pitch:** Teams jumped from rigid if-else RPA workflows straight to handing entire tasks to general-purpose LLM agents, paying heavily in latency and cost. Vikram and Bernstein argue that enterprise automations should insert a fast, parallel decision model (Jev) between deterministic steps and deep reasoning agents, reserving expensive "System 2" agents only for steps that need multi-tool investigation. Using evaluation-driven hill climbing, UiPath discovered call patterns like Tournament reranking and offline category distillation that let Jev match LLM quality at a fraction of the cost and latency. In production workflows, this yields order-of-magnitude speedups and can remove the LLM from the runtime path altogether.
 

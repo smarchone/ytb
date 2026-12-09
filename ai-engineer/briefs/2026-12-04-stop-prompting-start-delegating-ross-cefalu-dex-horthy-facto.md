@@ -7,10 +7,17 @@ speaker: "Ross Cefalu, Dex Horthy, Factory"
 published: 2026-12-04
 minutes: 61
 cite: "[[ytb/ai-engineer/transcripts/2026-12-04-stop-prompting-start-delegating-ross-cefalu-dex-horthy-facto]]"
-insights: ["Stop reading every PR; flag the risky ones for a person", "Turn repeated feedback into automatic rules and scripts", "Split long agent runs into fresh, bounded phases", "Isolate agents in sandboxes and branches to cap damage"]
+ideas: ["Review decisions, not diffs", "Fresh workers per phase", "Turn repeated feedback into checks", "Cap the blast radius"]
 ---
 # Delegating to an orchestrator scales agent output but makes PR review and shared context the real work
 Ross Cefalu, Dex Horthy, Factory · 61 min · [▶ watch](https://youtu.be/OU0iA4Xo3Xw)
+
+**Context:** Prompting one coding agent at a time breaks down once work spans weeks, many PRs and recurring upkeep. Cefalu and Horthy show Factory's workstreams.
+
+**Questions**
+- How do you delegate weeks of work to agents?
+- What keeps long agent projects coherent?
+- What becomes the bottleneck once agents ship dozens of PRs?
 
 **Pitch:** Prompting individual coding agents breaks down once work spans weeks, multiple PRs, and recurring maintenance. Cefalu and Horthy demonstrate Factory Workstreams, where a human converses with an always-on orchestrator that delegates implementation to worker agents in isolated cloud sandboxes, coordinates them through a shared file system, and triggers recurring cron or webhook automations. Once a workstream starts producing dozens of PRs, code review becomes the primary bottleneck—so teams need semantic PR walkthroughs, visual validation, upfront specs, and automated loops that turn repeated review comments into strict lint rules and skills.
 

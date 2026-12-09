@@ -7,10 +7,17 @@ speaker: "Ishaan Dey, Google DeepMind"
 published: 2026-12-05
 minutes: 14
 cite: "[[ytb/ai-engineer/transcripts/2026-12-05-judgement-is-the-last-job-ishaan-dey-google-deepmind]]"
-insights: ["Better models need fewer tools and prompts", "People stop reading code and start making the calls"]
+ideas: ["Less scaffolding for stronger models", "Cheap building moves value to judgment"]
 ---
 # When anything can be built instantly, judgment about what's better is the job left
 Ishaan Dey, Google DeepMind · 14 min · [▶ watch](https://youtu.be/JNcLmpm7Gds)
+
+**Context:** Building is now so cheap that the risk is accepting whatever an agent makes first. Dey draws lessons from shipping Antigravity at Google DeepMind.
+
+**Questions**
+- Which product decisions expire when models improve?
+- Why let users build their own tools?
+- What is left for human judgment?
 
 **Pitch:** Building is now so cheap that the risk is accepting whatever an agent makes first. From
 shipping Antigravity, Dey draws three lessons. Rebuild product decisions that encoded a weaker

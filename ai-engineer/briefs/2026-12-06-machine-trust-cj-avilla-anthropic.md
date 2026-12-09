@@ -7,10 +7,17 @@ speaker: "CJ Avilla, Anthropic"
 published: 2026-12-06
 minutes: 26
 cite: "[[ytb/ai-engineer/transcripts/2026-12-06-machine-trust-cj-avilla-anthropic]]"
-insights: ["People stop reading code and start making the calls", "Isolate agents in sandboxes and branches to cap damage"]
+ideas: ["Bounded autonomy", "Cap the blast radius"]
 ---
 # Agent trust requires institutional boundaries that grow and shrink from evidence, not human approval clicks
 CJ Avilla, Anthropic · 26 min · [▶ watch](https://youtu.be/_uyN-ie7L9g)
+
+**Context:** Software used to be verifiable by inspection; autonomous agents now act faster and further than people can review. Avilla works on this at Anthropic.
+
+**Questions**
+- What replaces verification when agents outrun review?
+- How do you set agent permissions without approval prompts?
+- What happens when an agent goes off-script?
 
 **Pitch:** For fifty years software was deterministic enough to verify by inspection, but autonomous agents now act faster and further than humans can review. Avilla frames machine trust as a four-layer system—model, boundaries, observation, and response—modeled on how societies manufacture institutional trust when personal supervision stops scaling. Instead of asking users to click "allow" on every tool call, teams bound agents between a minimum base policy and a human-signed ceiling, vault credentials outside the sandbox, and run online and offline policy checks that dynamically expand or shrink permissions. When an agent still goes off-script, global interrupts, key revocation, and tightened ceilings contain the blast radius.
 

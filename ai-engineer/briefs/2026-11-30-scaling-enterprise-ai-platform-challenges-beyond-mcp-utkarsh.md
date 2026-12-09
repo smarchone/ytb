@@ -7,10 +7,17 @@ speaker: "Utkarsh Shrivastava, Netflix"
 published: 2026-11-30
 minutes: 28
 cite: "[[ytb/ai-engineer/transcripts/2026-11-30-scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh]]"
-insights: ["Structured company data beats wiring agents to raw tools", "Have domain experts grade real traces in CI"]
+ideas: ["Context is the moat", "Agents on the modeled warehouse", "Resolve source conflicts by authority", "Domain experts define what good looks like", "Bounded autonomy", "Cap the blast radius"]
 ---
 # Connecting more MCP tools breaks enterprise AI until CI evals and three judges settle conflicts
 Utkarsh Shrivastava, Netflix · 28 min · [▶ watch](https://youtu.be/CPFzXqnxIfk)
+
+**Context:** Netflix rolled an internal agent suite out to 10,000+ employees. Adding more data connectors made answers less reliable, not more.
+
+**Questions**
+- Why do more connectors make an agent less reliable?
+- Who decides which source is right when two disagree?
+- What has to run in CI when models and connectors change?
 
 **Pitch:** Rolling out an internal agentic suite to over 10,000 Netflix employees showed that connecting more data through MCP actually degrades reliability as tools disagree. Different connectors can both be right—such as analytics reporting average viewership while transactional systems report peak live traffic—leaving the agent to pick one confident, trust-eroding answer. Shrivastava argues MCP solves connection but not authority, so teams must layer platform-level RBAC, domain-owned regression evals in CI across every model, and three conflict judges: owners, evidence and intuition. The result is a joint court between platform and domain teams rather than reactive escalation debugging.
 

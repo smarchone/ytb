@@ -6,13 +6,15 @@ Good channels post more hours of talks than anyone can watch, and you can't skim
 fall behind or burn evenings on talks that repeat each other, and the one idea three speakers agreed
 on never surfaces.
 
-ytb reads every video for you. Each channel becomes a feed you can scan in seconds, a one-page brief per
-talk, and insights: the ideas that hold across two or more talks, each claim linked to the moment it
-was said. Watch only the minutes that matter.
+ytb reads every video for you. Each talk gets a one-page brief: what it's about, the questions it
+answers, its claims. Each channel gets a brain: topics, the ideas speakers keep returning to, what each
+idea gets you, and every point linked to the moment it was said. Each refresh tells you what changed:
+new ideas, new pushback, better evidence. Watch only the minutes that matter.
 
 ```
-video ─▶ transcript ─▶ brief ─┬─▶ feed.md       what's new, per refresh
-                              └─▶ insights.md   what holds across 2+ videos
+video ─▶ transcript ─▶ brief ─▶ topics/*.md   topic › idea › point
+                              ├─▶ runs/*.md     what each refresh added
+                              └─▶ index.md      the whole brain in one file (generated)
                                       └─▶ docs/ (rendered) ─▶ GitHub Pages
 ```
 
@@ -24,9 +26,9 @@ that reads `AGENTS.md`). Needs [`uv`](https://docs.astral.sh/uv/).
 | command | does |
 |---|---|
 | `/ytb add <channel-url> [--last N]` | follow a channel and backfill its latest N videos |
-| `/ytb refresh [channel] [--limit N]` | daily: new videos → briefs → feed, joined to insights |
-| `/ytb refresh <channel> full` | rare: regroup all of a channel's insights |
+| `/ytb refresh [channel] [--limit N]` | daily: new videos → briefs → points placed under ideas, with a delta |
+| `/ytb refresh <channel> full` | rare: regroup a channel's topics and ideas |
 | `/ytb deploy [message]` | render `docs/`, commit, push to Pages |
 
-The agent triages videos and writes briefs, feed and insights. A script does every fetch and render:
+The agent triages videos and writes briefs and the brain. A script does every fetch and render:
 `.agents/skills/ytb/scripts/ytb.py`. The workflow itself is in `.agents/skills/ytb/SKILL.md`.

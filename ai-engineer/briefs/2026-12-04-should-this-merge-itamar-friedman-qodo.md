@@ -7,10 +7,17 @@ speaker: "Itamar Friedman, Qodo"
 published: 2026-12-04
 minutes: 12
 cite: "[[ytb/ai-engineer/transcripts/2026-12-04-should-this-merge-itamar-friedman-qodo]]"
-insights: ["Stop reading every PR; flag the risky ones for a person", "An AI can't fairly review its own code", "People stop reading code and start making the calls"]
+ideas: ["Risk-scored merge lanes", "Isolated critic"]
 ---
 # AI review should answer "should this merge?" with a risk score, not a list of findings
 Itamar Friedman, Qodo · 12 min · [▶ watch](https://youtu.be/u97zh6Rx8to)
+
+**Context:** Coding agents open piles of PRs at once, and AI review tools only list findings, so a person still reads every one. Friedman builds review at Qodo.
+
+**Questions**
+- What signal do review tools miss?
+- How do you decide which PRs a person must see?
+- Can an agent judge its own PR?
 
 **Pitch:** AI coding agents produce piles of PRs at once, and AI review tools only list findings,
 so a human still has to read every one. Friedman argues the missing signal is merge risk: how bad

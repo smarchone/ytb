@@ -7,10 +7,17 @@ speaker: "Natalie Serrino, Gimlet Labs"
 published: 2026-12-03
 minutes: 18
 cite: "[[ytb/ai-engineer/transcripts/2026-12-03-what-will-you-build-when-ai-is-10x-faster-natalie-serrino-gi]]"
-insights: ["Measure cost and speed per task, not just accuracy"]
+ideas: ["Speed changes what agents can do"]
 ---
 # Ten-times faster inference unlocks inline agents and shifts the bottleneck to tool calls
 Natalie Serrino, Gimlet Labs · 18 min · [▶ watch](https://youtu.be/5cLSqc4i3WY)
+
+**Context:** Coding agents take one to two minutes per turn, which breaks flow even when they win end to end. Serrino works on faster inference at Gimlet Labs.
+
+**Questions**
+- Is agent latency just a comfort problem?
+- Why can't you have both fast tokens and many tokens?
+- What becomes possible at 10x speed?
 
 **Pitch:** Coding agents routinely take one to two minutes per turn, breaking developer flow and forcing context switches even though they beat manual work end to end. Serrino argues that inference latency is not merely a comfort metric: just as sub-second web latency reshaped internet products, 10x faster tokens unlock entirely new real-time, in-path agent applications. Because fast tokens and high token volume trade off under fixed power budgets, she splits models across heterogeneous accelerators (such as GPUs and SRAM-centric chips) to push the latency-throughput frontier up and to the right. Once inference accelerates, tool calls become the dominant delay, and agents move from after-the-fact async monitors to inline defenders that block attacks in the live request path.
 
