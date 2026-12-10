@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 # Humans and agents
 
@@ -28,3 +28,11 @@ Agents that work in the background hand results back to people, and every interr
 
 - LangChain's proactive agents queue routine output for bulk review in tools people already use, like Slack, and interrupt only when something is urgent. ([[2026-11-30-proactive-agent-engineering-sydney-runkle-langchain|Runkle]] 14:43)
 - A survey of 4,000+ developers found 52% prompt past their planned stop time and that juggling parallel agents drains attention fast; the answer is structure, not willpower: fewer agents at once and none on the phone in downtime. ([[2026-11-29-i-m-more-productive-but-i-ve-never-felt-so-tired-scott-tolin|Tolinski]] 19:06)
+
+## Voice front, agent in the background
+
+Agents take minutes to finish, but a voice conversation can't pause for minutes. The idea is to split the two: a fast voice model keeps the conversation going and hands slow work to a reasoning model or a remote agent through tool calls, then narrates the progress that streams back.
+
+- With Gemini's Live API, a voice session delegates to a background reasoning model or a managed agent in a sandbox and speaks its streamed updates; in blind comparisons people preferred the more fluid voice over the smarter one, though cascaded pipelines still win where each stage must be measured and controlled. ([[2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-go|Schaeff]] 19:31)
+
+See also: Attention is the scarce resource

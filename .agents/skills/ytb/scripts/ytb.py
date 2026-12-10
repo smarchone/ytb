@@ -380,9 +380,9 @@ details.toc>summary{display:none}
 .tree a:hover{text-decoration:none;color:var(--head);background:var(--surf)}
 .tree a.on{color:var(--accent);background:var(--accent-soft)}
 .tree a span{font:11.5px var(--mono);color:var(--faint);margin-left:6px}
-.tree .tn-home{font-weight:550;color:var(--fg);margin-bottom:10px}
+.tree .tn-home{font-weight:550;color:var(--fg);margin-bottom:2px}.tree .tn-home+.tn-topic,.tree .tn-home:last-child{margin-top:10px}
 .tree .tn-home span{margin-left:8px;font-weight:400}
-.tn-topic{margin:0 0 12px}
+.tn-topic{margin:0 0 12px}.tn-topic:not(.open){margin:0 0 2px}.tn-topic:not(.open) ul{display:none}
 .tree .tn-t{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--faint);display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
 .tree .tn-t .tn-n{overflow:hidden;text-overflow:ellipsis}
 .tree .tn-t span{margin:0}.tree .tn-t span:last-child{flex:none}
@@ -391,7 +391,7 @@ details.toc>summary{display:none}
 .view{display:none;max-width:70ch;animation:ins-in .15s ease}.view.on{display:block}
 .vh{font-size:26px;line-height:1.25;letter-spacing:-.02em;margin:0 0 14px}
 .vsub{color:var(--faint);font-size:14px;margin:-6px 0 20px}
-.crumb{font:12.5px var(--mono);color:var(--faint);margin:0 0 8px}.crumb a{color:var(--faint)}.crumb a:hover{color:var(--accent)}
+.crumb{font:12.5px var(--mono);color:var(--faint);margin:0 0 8px}.crumb a{color:var(--accent)}.crumb a:hover{color:var(--head);text-decoration:none}
 .why{font-size:16.5px;line-height:1.7;color:var(--fg);margin:0 0 18px}
 .take{background:var(--accent-soft);border-radius:10px;padding:12px 16px;color:var(--head);font-size:15px;line-height:1.6;margin:0 0 8px}
 .take b{display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:2px}
@@ -880,8 +880,10 @@ def video_row(v: str, briefs: dict) -> str:
             f"<div><div class=f>{esc(talk)}</div><div class=m>{by}</div></div></a>")
 
 
-def render_tree(brain: dict) -> str:
+def render_tree(brain: dict, nvids: int = 0) -> str:
     rows = ["<a class=tn-home href='#overview' data-v=overview>Latest</a>"]
+    if nvids:
+        rows.append(f"<a class=tn-home href='#videos' data-v=videos>All videos<span>{nvids}</span></a>")
     for t in brain["themes"]:
         kids = "".join(f"<li><a href='#{anchor(i['head'])}' data-v='{anchor(i['head'])}'>{inline(i['head'])}</a></li>"
                        for i in t["items"])
@@ -917,10 +919,19 @@ def render_overview(brain: dict, briefs: dict) -> str:
                    + (f"<div class=rbs>{thumbs}</div>" if thumbs else "")
                    + (f"<ul class=rsum>{''.join(f'<li>{inline(x)}</li>' for x in summary)}</ul>" if summary else "")
                    + "</div>")
-    vids = sorted((v for v, b in briefs.items() if b.get("path")), key=lambda v: (briefs[v]["published"], v), reverse=True)
-    if vids:
-        out.append(f"<section class='asec rc'><h2>Videos · {len(vids)}</h2><div class=rows>{''.join(video_row(v, briefs) for v in vids)}</div></section>")
     return "".join(out) + "</section>"
+
+
+def all_vids(briefs: dict) -> list[str]:
+    return sorted((v for v, b in briefs.items() if b.get("path")), key=lambda v: (briefs[v]["published"], v), reverse=True)
+
+
+def render_videos(briefs: dict) -> str:
+    """All videos: every briefed talk, newest first."""
+    vids = all_vids(briefs)
+    return (f"<section class=view id=videos><div class=crumb><a href='#overview' data-v=overview>Latest</a> · videos</div>"
+            f"<h1 class=vh>All videos</h1><p class=vsub>{plural(len(vids), 'talk')}, newest first</p>"
+            f"<div class='rc rows'>{''.join(video_row(v, briefs) for v in vids)}</div></section>")
 
 
 def render_topic(t: dict) -> str:
@@ -928,7 +939,7 @@ def render_topic(t: dict) -> str:
     for i in t["items"]:
         rows.append(f"<li><a class=th href='#{anchor(i['head'])}'>{inline(i['head'])}</a>"
                     + (f"<p>{inline(i['def'])}</p>" if i["def"] else "") + "</li>")
-    return (f"<section class=view id='{tslug(t['name'])}'><div class=crumb>Topic</div>"
+    return (f"<section class=view id='{tslug(t['name'])}'><div class=crumb><a href='#overview' data-v=overview>Latest</a> · topic</div>"
             f"<h1 class=vh>{esc(t['name'])}</h1>"
             + (f"<p class=why>{inline(t['stance'])}</p>" if t["stance"] else "")
             + f"<ul class=tlist>{''.join(rows)}</ul></section>")
@@ -956,11 +967,11 @@ def render_article(t: dict, i: dict, briefs: dict, brain: dict) -> str:
 
 
 def render_wiki(brain: dict, briefs: dict, slug: str) -> str:
-    views = [render_overview(brain, briefs)]
+    views = [render_overview(brain, briefs), render_videos(briefs)]
     for t in brain["themes"]:
         views.append(render_topic(t))
         views += [render_article(t, i, briefs, brain) for i in t["items"]]
-    return (f"<div class=wiki><details class=toc><summary>Contents</summary>{render_tree(brain)}</details>"
+    return (f"<div class=wiki><details class=toc><summary>Contents</summary>{render_tree(brain, len(all_vids(briefs)))}</details>"
             f"<div class=pane>{''.join(views)}</div><div class=split role=separator aria-orientation=vertical aria-label='Resize brief' title='Drag to resize · double-click to reset'></div><aside class=side aria-label=Brief data-slug='{esc(slug)}'></aside></div>{WIKI_JS}")
 
 
@@ -993,6 +1004,8 @@ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x
 document.querySelectorAll('.bview').forEach(function(x){x.classList.toggle('on',x===b)});
 document.querySelectorAll('[data-b]').forEach(function(x){x.classList.toggle('cur',x.dataset.b===bid)});
 document.querySelectorAll('.tree a').forEach(function(a){a.classList.toggle('on',a.dataset.v===id)});
+// Only the current view's topic shows its ideas; the rest collapse to their heading.
+document.querySelectorAll('.tn-topic').forEach(function(t){t.classList.toggle('open',!!t.querySelector('a.on'))});
 wiki.classList.toggle('has-b',!!b);
 if(!wide.matches)toc.open=false;
 if(id!==lastV||(bid&&bid!==lastB&&getComputedStyle(side).position!=='sticky'))window.scrollTo(0,0);

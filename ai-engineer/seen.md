@@ -21,3 +21,7 @@ Every video triaged for this channel. Written by ytb.py; one line each.
 - CPFzXqnxIfk · fetched · 2026-12-08 · Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix
 - cjiIvQqN5eI · fetched · 2026-12-08 · Proactive Agent Engineering — Sydney Runkle, LangChain
 - 6zJIyE-Wy_8 · fetched · 2026-12-08 · "I'm more productive, but I've never felt so tired." — Scott Tolinski, @syntaxfm
+- G1vNAkHrKIQ · fetched · 2026-12-10 · AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind
+- 8y9S9nh60zQ · fetched · 2026-12-10 · AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind
+- GURwzKssTnk · fetched · 2026-12-10 · AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind
+- 8ySD9XA19_Y · fetched · 2026-12-10 · Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel

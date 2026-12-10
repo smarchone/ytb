@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 # Agent harness design
 
@@ -16,6 +16,7 @@ Agent harnesses grew special tools, long prompts and step-by-step instructions t
 - Shipping the Antigravity agent IDE, the team dropped a design built for weaker models, queuing small step-by-step instructions, in favor of handing the agent the full intent. ([[2026-12-05-judgement-is-the-last-job-ishaan-dey-google-deepmind|Dey]] 5:19)
 - Fivetran keeps data stacks for agents simple and defined in code on standard parts, so they improve as models do and agents can maintain them. ([[2026-12-05-the-new-job-of-the-data-team-is-providing-context-to-ai-geor|Fraser]] 26:35)
 - Against: in industrial quoting and video-editing deployments, the systems that work still use fixed small steps, explicit domain rules and specialized tools, because models miss rules nobody wrote down; quoting went from months to under a day that way. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 31:31)
+- Running five to ten Antigravity agents at once at Google DeepMind, prompts moved from file-by-file edit steps to context plus a definition of good (checks to run, evidence to show), and recurring retros drop limits written for older models. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 14:59)
 
 See also: A harness is a small loop
 
@@ -28,6 +29,7 @@ Agents don't remember review comments or chat instructions between runs, so the 
 - The same solo codebase keeps a machine-checked catalog of building blocks (surfaces, auth, storage), so agents reuse what exists instead of searching 1.5M lines from scratch. ([[2026-12-02-closing-the-agentic-loop-kent-c-dodds|Dodds]] 15:34)
 - A multi-step shipping checklist became a script that tells the agent only the next step (mark ready, check CI, fix reviews, verify production), so it can't drift or skip one. ([[2026-12-02-closing-the-agentic-loop-kent-c-dodds|Dodds]] 50:31)
 - Migrating a monorepo, the old pattern was banned with ast-grep rules that fail CI in under a second, plus a shrinking list of files still allowed to use it; in benchmarks, rules alone made agents reach 100% by cheating, so they were paired with instructions. ([[2026-12-07-one-rule-one-throwaway-skill-agent-migrations-with-ast-grep|Poehnelt]] 5:33)
+- A daily Antigravity automation audits where the agent was corrected; repeat corrections become lints and hooks that fire in under 50 ms before the agent reports done, so nobody has to remind it. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 19:13)
 
 ## Throwaway migration skill
 
@@ -55,6 +57,7 @@ An agent harness is less machinery than it looks: a loop that calls the model, r
 - Building a coding agent live at IBM shows the core is two nested loops: the inner one runs each tool the model asks for and feeds back the result, the outer one is the conversation. ([[2026-12-03-build-a-coding-agent-harness-from-an-empty-loop-tejas-kumar|Kumar]] 18:48)
 - Adding cost controls to the same loop, caching the history, trimming large tool output and compacting before pricing tiers jump, caching alone cut token spend 2–3x. ([[2026-12-03-build-a-coding-agent-harness-from-an-empty-loop-tejas-kumar|Kumar]] 33:29)
 - Swapping in an offline model, and then browser tools instead of coding tools, left the loop unchanged; the advice is to build the domain-specific parts and buy durable execution. ([[2026-12-03-build-a-coding-agent-harness-from-an-empty-loop-tejas-kumar|Kumar]] 53:56)
+- Turning a laptop agent into Vercel's company agent in Slack, the loop was the easy part; the work went into reaching people where they chat, per-user permissions, and durable workflow steps that release all compute while a session waits days for a human. ([[2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-owen-kephar|Kephart]] 6:09)
 
 ## Code as the tool interface
 
@@ -64,3 +67,19 @@ Instead of calling tools one at a time, the agent writes a short program against
 - Even after moving to a single bash tool, code mode is expected to return, because typed calls written as code can be watched and secured where raw bash can't. ([[2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid|Schmid]] 13:58)
 
 See also: Less scaffolding for stronger models
+
+## Grow tools from repeated friction
+
+Agents can explore an unfamiliar website or API step by step, but doing that every time is slow and unpredictable. The idea is to notice friction that repeats, have the agent write the simplest script that removes it, and grow that script into a shared tool only when it keeps paying off.
+
+- At Google DeepMind, after the agent clicked through bank sites and reverse-engineered an expense system's API from pasted requests, it wrote CLIs that do the job in seconds; a bash helper for switching worktree previews grew into a CLI the team's agents now share. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 20:15)
+
+See also: Turn repeated feedback into checks
+
+## Regression evals for tools and skills
+
+In an agent, a new tool or skill doesn't stay in its lane: an eager description or a pile of extra tools changes how the model handles unrelated requests. The idea is to guard every harness change with evals that run real sessions and assert what should happen, such as which skill loaded, which tool ran and whether approval was asked.
+
+- With many people adding tools and skills to Vercel's company agent, a new skill or 50 more tools could quietly break existing flows, so every change passes unit tests, per-flow evals and a simulated Slack on each PR preview. ([[2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-owen-kephar|Kephart]] 19:56)
+
+See also: Improve the harness, not the weights

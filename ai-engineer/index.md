@@ -1,7 +1,7 @@
 ---
 type: index
 channel: ai-engineer
-updated: 2026-12-09
+updated: 2026-12-10
 generated: ytb.py render (from topics/*.md); edit the topic files, not this one
 ---
 # AI Engineer
@@ -14,10 +14,10 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 The harness is everything around the model: its tools, prompts, loop and checks. As models improve, speakers keep it small, delete parts the model no longer needs, and turn what must always happen into scripts and rules rather than instructions.
 
 ### Less scaffolding for stronger models
-Agent harnesses grew special tools, long prompts and step-by-step instructions to make up for what early models couldn't do. Each model generation makes some of that unnecessary, and leftover scaffolding costs tokens and can get in the model's way. The idea: regularly strip the harness back to what the current model still needs. _(5 briefs)_
+Agent harnesses grew special tools, long prompts and step-by-step instructions to make up for what early models couldn't do. Each model generation makes some of that unnecessary, and leftover scaffolding costs tokens and can get in the model's way. The idea: regularly strip the harness back to what the current model still needs. _(6 briefs)_
 
 ### Turn repeated feedback into checks
-Agents don't remember review comments or chat instructions between runs, so the same mistakes come back. The idea is to move anything that must always hold out of prose and into code: linters, static checks and scripts that run every time and fail fast. _(4 briefs)_
+Agents don't remember review comments or chat instructions between runs, so the same mistakes come back. The idea is to move anything that must always hold out of prose and into code: linters, static checks and scripts that run every time and fail fast. _(5 briefs)_
 
 ### Throwaway migration skill
 Migrating a codebase from one pattern to another is temporary work, but its instructions tend to end up in an agent's permanent guidance and linger after the migration. The idea is to give the migration its own short-lived skill, pair it with checks that define the end state, and delete it once the migration is done. _(1 brief)_
@@ -26,10 +26,36 @@ Migrating a codebase from one pattern to another is temporary work, but its inst
 A single long agent session accumulates context until the model loses track and quality drops. The idea is to break long work into bounded phases, give each to a fresh worker with a clean context, and keep what must carry over in shared files rather than in the conversation. _(3 briefs)_
 
 ### A harness is a small loop
-An agent harness is less machinery than it looks: a loop that calls the model, runs the tools it asks for and feeds the results back, plus budgets, permission checks and caching around it. Seeing it this way makes clear which parts are generic and which are specific to your domain. _(1 brief)_
+An agent harness is less machinery than it looks: a loop that calls the model, runs the tools it asks for and feeds the results back, plus budgets, permission checks and caching around it. Seeing it this way makes clear which parts are generic and which are specific to your domain. _(2 briefs)_
 
 ### Code as the tool interface
 Instead of calling tools one at a time, the agent writes a short program against typed tools and runs it. Code is easier to inspect, constrain and improve than a stream of individual calls. _(2 briefs)_
+
+### Grow tools from repeated friction
+Agents can explore an unfamiliar website or API step by step, but doing that every time is slow and unpredictable. The idea is to notice friction that repeats, have the agent write the simplest script that removes it, and grow that script into a shared tool only when it keeps paying off. _(1 brief)_
+
+### Regression evals for tools and skills
+In an agent, a new tool or skill doesn't stay in its lane: an eager description or a pile of extra tools changes how the model handles unrelated requests. The idea is to guard every harness change with evals that run real sessions and assert what should happen, such as which skill loaded, which tool ran and whether approval was asked. _(1 brief)_
+
+## Agent safety and infrastructure
+[[ytb/ai-engineer/topics/agent-safety-and-infrastructure|Agent safety and infrastructure →]]
+
+Agents now act faster than anyone can approve each step. Speakers stop asking for approval on every action: they set limits up front, make mistakes cheap to undo, and give agents isolated copies of the world to work in.
+
+### Bounded autonomy
+Asking a person to approve every agent action doesn't scale and trains people to click through. The idea is to set limits up front, a floor and a ceiling on what the agent may do, and to widen or narrow them based on what monitoring shows. _(6 briefs)_
+
+### Cap the blast radius
+Agents will make mistakes; the question is how much one can break. The idea is to make mistakes cheap and contained: reversible launches, protected and tested backups, credentials out of reach, isolated environments, and a way to stop everything at once. _(4 briefs)_
+
+### Branch the whole working state
+Agents get the most done when they can try several fixes at once and check them against reality, but reality is production. The idea is to give each agent a cheap copy-on-write branch of everything it touches, so experiments are realistic and the winners can be merged back. _(1 brief)_
+
+### Act with the asker's permissions
+A shared agent that runs on one service account is either too powerful for most of the people using it or too restricted to be useful. The idea is for the agent to act with the access of whoever is asking: each person connects their own accounts, and the framework, not the model, checks whose request it is before any tool runs. _(1 brief)_
+
+### Secrets stay outside the sandbox
+Agents run code they wrote themselves, read files persistently and can be told by a prompt to print their environment, so any credential inside their sandbox will eventually leak. The idea is to keep secrets out entirely: the harness holds them, the sandbox only runs commands, and outbound calls pass a proxy that adds the real credential for approved destinations. _(2 briefs)_
 
 ## Inference cost and speed
 [[ytb/ai-engineer/topics/inference-cost-and-speed|Inference cost and speed →]]
@@ -47,20 +73,6 @@ Faster inference is usually treated as a convenience. The idea is that a large e
 
 ### Optimize the system before kernels
 Low-level GPU speedups look good in isolation but often don't make a production system faster. The idea is to optimize from the top: routing first, then caching and context handling, and kernels last, measured end to end. _(1 brief)_
-
-## Agent safety and infrastructure
-[[ytb/ai-engineer/topics/agent-safety-and-infrastructure|Agent safety and infrastructure →]]
-
-Agents now act faster than anyone can approve each step. Speakers stop asking for approval on every action: they set limits up front, make mistakes cheap to undo, and give agents isolated copies of the world to work in.
-
-### Bounded autonomy
-Asking a person to approve every agent action doesn't scale and trains people to click through. The idea is to set limits up front, a floor and a ceiling on what the agent may do, and to widen or narrow them based on what monitoring shows. _(5 briefs)_
-
-### Cap the blast radius
-Agents will make mistakes; the question is how much one can break. The idea is to make mistakes cheap and contained: reversible launches, protected and tested backups, credentials out of reach, isolated environments, and a way to stop everything at once. _(4 briefs)_
-
-### Branch the whole working state
-Agents get the most done when they can try several fixes at once and check them against reality, but reality is production. The idea is to give each agent a cheap copy-on-write branch of everything it touches, so experiments are realistic and the winners can be merged back. _(1 brief)_
 
 ## Enterprise context
 [[ytb/ai-engineer/topics/enterprise-context|Enterprise context →]]
@@ -90,6 +102,9 @@ Memory that one person's agent learns affects only that person; memory shared ac
 ### Improve the harness, not the weights
 When an agent underperforms, the tempting fix is to retrain the model. The idea is to first improve everything around it, such as prompts, call patterns and tools, measured against evals and real traces, because those changes are cheaper, faster and easy to undo. _(3 briefs)_
 
+### Dump raw context for later recall
+An agent that lacks a person's history guesses at what they mean, and writing that history up properly never happens. The idea is to capture context raw and cheaply, such as a spoken note at the end of each day, and store it where the agent can search it later, leaving the structuring to the agent when a question comes up. _(1 brief)_
+
 ## AI code review
 [[ytb/ai-engineer/topics/ai-code-review|AI code review →]]
 
@@ -99,7 +114,7 @@ Agents now open more pull requests than people can read. Speakers stop reading e
 Not every pull request deserves the same attention. Instead of asking whether a change has problems, ask how bad it would be if it went wrong, and let that decide who looks at it: nobody, a reviewer, or a reviewer who also checks the plan. People's review time then goes where the risk is. _(2 briefs)_
 
 ### Review decisions, not diffs
-Reading a diff line by line stops working when agents write the code: the changes are too large and too many. The idea is to move human review up a level, from the code to the intent, the decisions and the evidence that it works, and leave line-level checking to agents and automated checks. _(2 briefs)_
+Reading a diff line by line stops working when agents write the code: the changes are too large and too many. The idea is to move human review up a level, from the code to the intent, the decisions and the evidence that it works, and leave line-level checking to agents and automated checks. _(3 briefs)_
 
 ### Isolated critic
 An agent that reviews its own work, or works alongside the agents it reviews, tends to approve it. The idea is to separate authoring from reviewing: a second agent, in its own context and with the goal of finding faults, judges the work. _(3 briefs)_
@@ -117,3 +132,6 @@ In specialized work, whether an agent's output is good depends on knowledge only
 
 ### Attention is the scarce resource
 Agents that work in the background hand results back to people, and every interruption costs attention. The idea is to treat human attention as the limited resource: fewer, better-timed interruptions, delivered where people already work, and limits on how much agent work one person juggles. _(2 briefs)_
+
+### Voice front, agent in the background
+Agents take minutes to finish, but a voice conversation can't pause for minutes. The idea is to split the two: a fast voice model keeps the conversation going and hands slow work to a reasoning model or a remote agent through tool calls, then narrates the progress that streams back. _(1 brief)_
