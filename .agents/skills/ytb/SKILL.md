@@ -69,10 +69,12 @@ No channel: every `*/channel.md`, one at a time.
    - **for** an idea → add **one point** for this talk: situation → what was done or argued → how it
      went, its claims for that idea merged, no speaker name; a second point only for something unrelated;
    - **against** it → add an `- Against:` point;
-   - neither, and the talk leans on it → **new idea** (heading, paragraph, 1–2 points) under
-     the best topic; no topic fits → a new topic file with an intro;
+   - neither, and the talk leans on it → **new idea**, written as a short post: a claim title
+     (≤ 8 words, one a talk could argue for or against, not a label), a 2–4 sentence lede (problem,
+     claim, how it works), then 1–2 points; under the topic whose question it answers, or a new topic
+     file with an intro if none does;
    - neither, and minor → it stays in the brief only.
-   Sharpen the idea paragraph if the new talk changes what the idea is. Never rename or move ideas
+   Sharpen the lede if the new talk changes what the idea is. Never rename or move ideas
    in incremental. Set the brief's `ideas:` to the ideas it has points under.
 5. **Delta:** `$S delta <slug>` diffs the topic files against the last commit and writes
    `runs/<date>.md` (new ideas, pushback, briefs joined, each with the new points). Check it reads

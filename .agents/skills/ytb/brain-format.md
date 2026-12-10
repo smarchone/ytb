@@ -25,26 +25,25 @@ claim. No URLs, no dates in the text: the site finds the video from the brief an
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-09
+updated: 2026-12-10
 ---
-# Agent harness design
+# The harness
 
-The harness is everything around the model: its tools, prompts, loop and checks. As models improve,
-speakers keep it small, delete parts the model no longer needs, and turn what must always happen
-into scripts and rules rather than instructions.
+The harness is everything around the model: the loop, its tools, prompts and handoffs. Speakers find
+it smaller than it looks and getting smaller, as each model generation makes some of it unnecessary.
 
-## Less scaffolding for stronger models
+## Delete the scaffolding your model outgrew
 
-Agent harnesses grew special tools, long prompts and step-by-step instructions to make up for what
-early models couldn't do. Each model generation makes some of that unnecessary, and leftover
-scaffolding costs tokens and can get in the model's way. The idea: regularly strip the harness back
-to what the current model still needs.
+Harnesses grew special tools, long prompts and step-by-step instructions to cover for what early
+models couldn't do. Each new generation turns some of that into dead weight that costs tokens and
+gets in the model's way. The habit is to strip the harness back regularly to what the current model
+still needs, and hand it intent instead of steps.
 
 - Rebuilding a coding agent's harness, a routine every six months at Google DeepMind, 10–20 dedicated tools were replaced with one bash tool; on ~350 tasks it scored the same at about half the cost per task, because stronger models chain several commands per call. ([[…schmid|Schmid]] 7:15)
 - In a 1.5M-line codebase run solo with agents, AGENTS.md is capped at 21 lines by a CI check, and architecture lives in 100+ decision records the agent looks up when needed. ([[…dodds|Dodds]] 29:51)
 - Against: in industrial quoting and video-editing deployments, the systems that work still use fixed small steps, explicit domain rules and specialized tools, because models miss rules nobody wrote down. ([[…mahdid|Mahdid]] 31:31)
 
-See also: A harness is a small loop
+See also: An agent is just a loop
 ```
 
 | part | shape | rule |
