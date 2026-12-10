@@ -19,8 +19,8 @@ channel ──1:n── video ──1:1── brief ──1:n── point ──
 |---|---|---|
 | **channel** | one YouTube channel, fully isolated (never cites another) | `<channel>/channel.md` (name, url, about, stance) |
 | **brief** | one video, read once: title (the finding), Context, Questions, Pitch, Claims, Concepts, How it works, Evidence, Takeaways | `<channel>/briefs/<date>-<title>.md` |
-| **topic** | an area you'd browse (5–8 per channel), with a short intro | `<channel>/topics/<topic>.md` |
-| **idea** | a specific approach you could adopt or reject: a 2–4 sentence explanation, then its points | `## ` in a topic file |
+| **topic** | an area you'd browse, answering one reader question, with a short intro | `<channel>/topics/<topic>.md` |
+| **idea** | a short post: a claim as its title, a 2–4 sentence lede, then its points as evidence | `## ` in a topic file |
 | **point** | how one video contributes to an idea: situation → what was done or argued → how it went; `Against:` for pushback | `- ` under an idea |
 | **run** | one refresh: the videos that arrived, a pointwise summary, and the points it added | `<channel>/runs/<date>.md` |
 | **index** | every topic and idea with its full description, in one file | `<channel>/index.md` |
@@ -52,7 +52,7 @@ video ─▶ transcript ─▶ brief ─▶ topic files ─┬─▶ index.md   
 | render | `ytb.py render` | regenerate `index.md` and `docs/` |
 | deploy | `/ytb deploy` | commit and push; the next delta starts from this commit |
 
-Rare `full` refresh: regroup topics, merge or split ideas, rename. Daily refresh never renames or moves ideas.
+Rare `full` refresh: recluster points into new posts and topics, no count limits, then reset the feed (no delta: a regroup is not news). Daily refresh never renames or moves ideas.
 
 ## Site (`docs/<channel>.html`)
 

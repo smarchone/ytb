@@ -7,7 +7,7 @@ speaker: "Kent C. Dodds, Kody"
 published: 2026-12-02
 minutes: 63
 cite: "[[ytb/ai-engineer/transcripts/2026-12-02-closing-the-agentic-loop-kent-c-dodds]]"
-ideas: ["Risk-scored merge lanes", "Less scaffolding for stronger models", "Turn repeated feedback into checks", "Offline dreaming memory", "Bounded autonomy", "Cap the blast radius"]
+ideas: ["Delete the scaffolding your model outgrew", "If it must always happen, don't prompt it", "Agents earn autonomy the way new hires do", "Scale the checks to what can't be undone", "Make the worst case small", "Agents should learn while they sleep"]
 ---
 # Autonomous coding agents scale to a 1.5M-line codebase when primitives, deterministic ship loops and friction logs close the loop
 Kent C. Dodds, Kody · 63 min · [▶ watch](https://youtu.be/Zo4hSRXD1Ww)

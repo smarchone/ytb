@@ -7,7 +7,7 @@ speaker: "Jason Liu, OpenAI"
 published: 2026-11-26
 minutes: 19
 cite: "[[ytb/ai-engineer/transcripts/2026-11-26-execution-is-free-how-ambitious-are-you-jason-liu-openai]]"
-ideas: ["Cheap building moves value to judgment"]
+ideas: ["When building is free, judgment is the job"]
 ---
 # When execution is free, ambition means owning the work, naming what good looks like, and taking AI into fields you gave up
 Jason Liu, OpenAI · 19 min · [▶ watch](https://youtu.be/bFcob2p6u3A)

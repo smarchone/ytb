@@ -7,7 +7,7 @@ speaker: "Thor Schaeff, Google DeepMind"
 published: 2026-12-09
 minutes: 40
 cite: "[[ytb/ai-engineer/transcripts/2026-12-09-afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-go]]"
-ideas: ["Voice front, agent in the background"]
+ideas: ["Let voice talk while agents work behind it"]
 ---
 # A fast voice model can front a slow agent, narrating its progress, but cascaded pipelines still win on control
 Thor Schaeff, Google DeepMind · 40 min · [▶ watch](https://youtu.be/G1vNAkHrKIQ)

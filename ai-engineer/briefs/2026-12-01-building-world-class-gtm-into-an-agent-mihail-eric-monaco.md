@@ -7,7 +7,7 @@ speaker: "Mihail Eric, Monaco"
 published: 2026-12-01
 minutes: 29
 cite: "[[ytb/ai-engineer/transcripts/2026-12-01-building-world-class-gtm-into-an-agent-mihail-eric-monaco]]"
-ideas: ["Cheap building moves value to judgment", "Context is the moat", "Offline dreaming memory", "Domain experts define what good looks like"]
+ideas: ["Models are commodities; context is the moat", "Agents should learn while they sleep", "When building is free, judgment is the job", "Experts, not engineers, define good"]
 ---
 # Vertical GTM agents win by encoding seller judgment in dynamic data, reflections and expert evals
 Mihail Eric, Monaco · 29 min · [▶ watch](https://youtu.be/TI9MiZJnFSg)

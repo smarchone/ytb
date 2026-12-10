@@ -7,7 +7,7 @@ speaker: "Justin Poehnelt, Helen’s Foundry"
 published: 2026-12-07
 minutes: 24
 cite: "[[ytb/ai-engineer/transcripts/2026-12-07-one-rule-one-throwaway-skill-agent-migrations-with-ast-grep]]"
-ideas: ["Turn repeated feedback into checks", "Throwaway migration skill"]
+ideas: ["Migrations deserve disposable skills", "If it must always happen, don't prompt it"]
 ---
 # Pairing ast-grep rules with a throwaway migration skill finishes agent migrations without shortcuts
 Justin Poehnelt, Helen’s Foundry · 24 min · [▶ watch](https://youtu.be/BLXKd0IUqM8)

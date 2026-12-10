@@ -7,7 +7,7 @@ speaker: "Chibi Vikram, Kevin Bernstein, UiPath"
 published: 2026-12-02
 minutes: 16
 cite: "[[ytb/ai-engineer/transcripts/2026-12-02-your-automation-is-overthinking-it-chibi-vikram-kevin-bernst]]"
-ideas: ["Route each step to the cheapest model", "Improve the harness, not the weights"]
+ideas: ["Fix the harness before touching the weights", "Most agent steps don't need a frontier model"]
 ---
 # Most automation steps need fast, focused decision models—not a general-purpose LLM
 Chibi Vikram, Kevin Bernstein, UiPath · 16 min · [▶ watch](https://youtu.be/L7hEflQAQeg)

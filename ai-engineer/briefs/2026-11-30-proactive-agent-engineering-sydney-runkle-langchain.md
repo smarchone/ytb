@@ -7,7 +7,7 @@ speaker: "Sydney Runkle, LangChain"
 published: 2026-11-30
 minutes: 30
 cite: "[[ytb/ai-engineer/transcripts/2026-11-30-proactive-agent-engineering-sydney-runkle-langchain]]"
-ideas: ["Offline dreaming memory", "Governed org memory", "Attention is the scarce resource", "Bounded autonomy"]
+ideas: ["Agents earn autonomy the way new hires do", "Agents should learn while they sleep", "Shared memory deserves code review", "Your attention is the bottleneck now"]
 ---
 # Proactive agents flip the bottleneck to human attention, solved by dreaming memory and review UX
 Sydney Runkle, LangChain · 30 min · [▶ watch](https://youtu.be/cjiIvQqN5eI)

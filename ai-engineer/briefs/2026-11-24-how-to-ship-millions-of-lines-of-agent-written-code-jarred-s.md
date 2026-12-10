@@ -7,7 +7,7 @@ speaker: "Jarred Sumner, Anthropic"
 published: 2026-11-24
 minutes: 22
 cite: "[[ytb/ai-engineer/transcripts/2026-11-24-how-to-ship-millions-of-lines-of-agent-written-code-jarred-s]]"
-ideas: ["Build the verifier first"]
+ideas: ["Build the verifier before the agent"]
 ---
 # Tests that predate the project are what make millions of agent-written lines shippable
 Jarred Sumner, Anthropic · 22 min · [▶ watch](https://youtu.be/TvsF67C2F54)

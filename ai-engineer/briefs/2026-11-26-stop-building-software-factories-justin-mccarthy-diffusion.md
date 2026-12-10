@@ -7,7 +7,7 @@ speaker: "Justin McCarthy, Diffusion"
 published: 2026-11-26
 minutes: 18
 cite: "[[ytb/ai-engineer/transcripts/2026-11-26-stop-building-software-factories-justin-mccarthy-diffusion]]"
-ideas: ["Less scaffolding for stronger models", "Cheap building moves value to judgment", "Software factories for brownfield work"]
+ideas: ["Delete the scaffolding your model outgrew", "When building is free, judgment is the job", "Point software factories at products you already have"]
 ---
 # Point software factories at the brownfield customers already pay for, and put engineers on building demand
 Justin McCarthy, Diffusion · 18 min · [▶ watch](https://youtu.be/1S4hx3wgvBE)

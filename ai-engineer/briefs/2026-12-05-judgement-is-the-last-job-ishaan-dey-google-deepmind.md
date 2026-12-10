@@ -7,7 +7,7 @@ speaker: "Ishaan Dey, Google DeepMind"
 published: 2026-12-05
 minutes: 14
 cite: "[[ytb/ai-engineer/transcripts/2026-12-05-judgement-is-the-last-job-ishaan-dey-google-deepmind]]"
-ideas: ["Less scaffolding for stronger models", "Cheap building moves value to judgment"]
+ideas: ["Delete the scaffolding your model outgrew", "When building is free, judgment is the job"]
 ---
 # When anything can be built instantly, judgment about what's better is the job left
 Ishaan Dey, Google DeepMind · 14 min · [▶ watch](https://youtu.be/JNcLmpm7Gds)

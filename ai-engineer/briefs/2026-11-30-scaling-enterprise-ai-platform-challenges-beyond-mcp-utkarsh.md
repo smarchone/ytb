@@ -7,7 +7,7 @@ speaker: "Utkarsh Shrivastava, Netflix"
 published: 2026-11-30
 minutes: 28
 cite: "[[ytb/ai-engineer/transcripts/2026-11-30-scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh]]"
-ideas: ["Context is the moat", "Agents on the modeled warehouse", "Resolve source conflicts by authority", "Domain experts define what good looks like", "Bounded autonomy", "Cap the blast radius"]
+ideas: ["Scale the checks to what can't be undone", "Make the worst case small", "Models are commodities; context is the moat", "Give agents the warehouse, not more connectors", "When sources disagree, ask who owns the fact", "Experts, not engineers, define good"]
 ---
 # Connecting more MCP tools breaks enterprise AI until CI evals and three judges settle conflicts
 Utkarsh Shrivastava, Netflix · 28 min · [▶ watch](https://youtu.be/CPFzXqnxIfk)

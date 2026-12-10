@@ -7,7 +7,7 @@ speaker: "Itamar Friedman, Qodo"
 published: 2026-12-04
 minutes: 12
 cite: "[[ytb/ai-engineer/transcripts/2026-12-04-should-this-merge-itamar-friedman-qodo]]"
-ideas: ["Risk-scored merge lanes", "Isolated critic"]
+ideas: ["Agents shouldn't grade their own work", "Scale the checks to what can't be undone"]
 ---
 # AI review should answer "should this merge?" with a risk score, not a list of findings
 Itamar Friedman, Qodo · 12 min · [▶ watch](https://youtu.be/u97zh6Rx8to)

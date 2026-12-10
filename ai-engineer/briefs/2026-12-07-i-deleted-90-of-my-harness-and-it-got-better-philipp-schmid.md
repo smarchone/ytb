@@ -7,7 +7,7 @@ speaker: "Philipp Schmid, Google DeepMind"
 published: 2026-12-07
 minutes: 16
 cite: "[[ytb/ai-engineer/transcripts/2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid]]"
-ideas: ["Less scaffolding for stronger models", "Measure cost per finished task", "Code as the tool interface"]
+ideas: ["Delete the scaffolding your model outgrew", "Agents should write code, not tool calls", "Cheap tokens can still make an expensive agent"]
 ---
 # Models eat the harness: one bash tool matches a 20-tool agent on score at half the cost
 Philipp Schmid, Google DeepMind · 16 min · [▶ watch](https://youtu.be/AnUH-wLTizU)

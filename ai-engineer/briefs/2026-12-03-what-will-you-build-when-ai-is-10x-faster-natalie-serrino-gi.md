@@ -7,7 +7,7 @@ speaker: "Natalie Serrino, Gimlet Labs"
 published: 2026-12-03
 minutes: 18
 cite: "[[ytb/ai-engineer/transcripts/2026-12-03-what-will-you-build-when-ai-is-10x-faster-natalie-serrino-gi]]"
-ideas: ["Speed changes what agents can do"]
+ideas: ["10x faster isn't a speedup, it's a new product"]
 ---
 # Ten-times faster inference unlocks inline agents and shifts the bottleneck to tool calls
 Natalie Serrino, Gimlet Labs · 18 min · [▶ watch](https://youtu.be/5cLSqc4i3WY)

@@ -7,7 +7,7 @@ speaker: "Philipp Schmid, Google DeepMind"
 published: 2026-12-09
 minutes: 40
 cite: "[[ytb/ai-engineer/transcripts/2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-schmid]]"
-ideas: ["Secrets stay outside the sandbox"]
+ideas: ["The sandbox never sees the keys"]
 ---
 # Remote agents should hold only dummy tokens, with an egress proxy swapping in real credentials for allow-listed domains
 Philipp Schmid, Google DeepMind · 40 min · [▶ watch](https://youtu.be/8y9S9nh60zQ)

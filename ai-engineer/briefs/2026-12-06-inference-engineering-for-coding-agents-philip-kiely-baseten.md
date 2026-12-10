@@ -7,7 +7,7 @@ speaker: "Philip Kiely, Baseten"
 published: 2026-12-06
 minutes: 25
 cite: "[[ytb/ai-engineer/transcripts/2026-12-06-inference-engineering-for-coding-agents-philip-kiely-baseten]]"
-ideas: ["Measure cost per finished task", "Route each step to the cheapest model", "Optimize the system before kernels", "Improve the harness, not the weights"]
+ideas: ["Fix the harness before touching the weights", "Most agent steps don't need a frontier model", "Cheap tokens can still make an expensive agent", "Kernel wins rarely survive production"]
 ---
 # Inference engineering for coding agents starts with model routing and cache affinity, not isolated kernels
 Philip Kiely, Baseten · 25 min · [▶ watch](https://youtu.be/u-Gy1PQ4dYw)

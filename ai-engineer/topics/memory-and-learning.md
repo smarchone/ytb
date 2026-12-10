@@ -7,7 +7,7 @@ updated: 2026-12-10
 
 Agents that never learn repeat their mistakes, but raw logs go stale fast. Speakers have agents improve between runs: background jobs distill what happened into memory, and people improve the harness from traces and evals before anyone touches model weights.
 
-## Offline dreaming memory
+## Agents should learn while they sleep
 
 An agent that only remembers its current conversation repeats its mistakes. The idea is to learn between runs: background jobs review past runs, people's corrections and real outcomes, and distill them into memory the next run starts from.
 
@@ -18,15 +18,25 @@ An agent that only remembers its current conversation repeats its mistakes. The 
 - At Anthropic, a dreaming pass over transcripts and notes fixed a misplaced landmark in a Pokémon agent's memory that had trapped it at the same spot, and more dreaming tokens built a wiki that, with search, beat search alone on a company's documents. ([[2026-11-25-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-m|Martin]] 13:44)
 - In a software factory, agents write every ruling into append-only records and never delete any, so the notes grow into a garbage dump another model has to prune. ([[2026-11-24-software-factories-escape-from-trash-mountain-steve-yegge-ga|Yegge]] 10:28)
 
-## Governed org memory
+See also: Shared memory deserves code review
+
+## Shared memory deserves code review
 
 Memory that one person's agent learns affects only that person; memory shared across a company affects everyone. The idea is to treat the two differently: personal memory updates freely, shared memory changes only through review by its owners.
 
 - On LangChain's internal sales agent, used by hundreds of employees, personal memory updates freely, while org memory and shared skills change only through PR review by the owning team, and org memory wins on conflict. ([[2026-11-30-proactive-agent-engineering-sydney-runkle-langchain|Runkle]] 20:12)
 
-See also: Offline dreaming memory
+See also: Agents should learn while they sleep
 
-## Improve the harness, not the weights
+## Capture it raw now, let the agent sort it later
+
+An agent that lacks a person's history guesses at what they mean, and writing that history up properly never happens. The idea is to capture context raw and cheaply, such as a spoken note at the end of each day, and store it where the agent can search it later, leaving the structuring to the agent when a question comes up.
+
+- At Google DeepMind, a spoken end-of-day note to Antigravity, kept as markdown, let six months of work be summarized for a performance review in minutes. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 11:45)
+
+See also: Agents should learn while they sleep
+
+## Fix the harness before touching the weights
 
 When an agent underperforms, the tempting fix is to retrain the model. The idea is to first improve everything around it, such as prompts, call patterns and tools, measured against evals and real traces, because those changes are cheaper, faster and easy to undo.
 
@@ -35,10 +45,4 @@ When an agent underperforms, the tempting fix is to retrain the model. The idea 
 - At Baseten, agents optimize GPU kernels only after profiling the whole workload, and keep just the changes that pass correctness and end-to-end speed checks. ([[2026-12-06-inference-engineering-for-coding-agents-philip-kiely-baseten|Kiely]] 19:06)
 - Against: in a benchmark of brute-force automated research, 153 runs across 18 models reached ~80% of the human record without inventing a single new method. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 23:40)
 
-## Dump raw context for later recall
-
-An agent that lacks a person's history guesses at what they mean, and writing that history up properly never happens. The idea is to capture context raw and cheaply, such as a spoken note at the end of each day, and store it where the agent can search it later, leaving the structuring to the agent when a question comes up.
-
-- At Google DeepMind, a spoken end-of-day note to Antigravity, kept as markdown, let six months of work be summarized for a performance review in minutes. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 11:45)
-
-See also: Offline dreaming memory
+See also: Every new skill can break old behavior

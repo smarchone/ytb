@@ -7,7 +7,7 @@ speaker: "Ross Cefalu, Dex Horthy, Factory"
 published: 2026-12-04
 minutes: 61
 cite: "[[ytb/ai-engineer/transcripts/2026-12-04-stop-prompting-start-delegating-ross-cefalu-dex-horthy-facto]]"
-ideas: ["Review decisions, not diffs", "Fresh workers per phase", "Turn repeated feedback into checks", "Cap the blast radius"]
+ideas: ["Long sessions rot: hand off to fresh workers", "If it must always happen, don't prompt it", "Ask agents for proof, not code", "Stop reading diffs; review the decisions", "Make the worst case small"]
 ---
 # Delegating to an orchestrator scales agent output but makes PR review and shared context the real work
 Ross Cefalu, Dex Horthy, Factory · 61 min · [▶ watch](https://youtu.be/OU0iA4Xo3Xw)

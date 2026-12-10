@@ -7,7 +7,7 @@ speaker: "Ivan Leo, Google DeepMind"
 published: 2026-12-09
 minutes: 29
 cite: "[[ytb/ai-engineer/transcripts/2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l]]"
-ideas: ["Less scaffolding for stronger models", "Turn repeated feedback into checks", "Grow tools from repeated friction", "Dump raw context for later recall", "Review decisions, not diffs"]
+ideas: ["Delete the scaffolding your model outgrew", "Good tools grow out of friction", "If it must always happen, don't prompt it", "Ask agents for proof, not code", "Capture it raw now, let the agent sort it later"]
 ---
 # Agents produce "slop" when their definition of good differs from yours, so codify taste into context, checks and tools
 Ivan Leo, Google DeepMind · 29 min · [▶ watch](https://youtu.be/GURwzKssTnk)

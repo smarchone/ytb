@@ -7,7 +7,7 @@ speaker: "CJ Avilla, Anthropic"
 published: 2026-12-06
 minutes: 26
 cite: "[[ytb/ai-engineer/transcripts/2026-12-06-machine-trust-cj-avilla-anthropic]]"
-ideas: ["Bounded autonomy", "Cap the blast radius"]
+ideas: ["Agents earn autonomy the way new hires do", "Make the worst case small"]
 ---
 # Agent trust requires institutional boundaries that grow and shrink from evidence, not human approval clicks
 CJ Avilla, Anthropic · 26 min · [▶ watch](https://youtu.be/_uyN-ie7L9g)

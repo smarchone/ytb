@@ -7,7 +7,7 @@ speaker: "Ankit Jain, Aviator"
 published: 2026-12-04
 minutes: 24
 cite: "[[ytb/ai-engineer/transcripts/2026-12-04-fighting-slop-ankit-jain-aviator]]"
-ideas: ["Review decisions, not diffs", "Isolated critic", "Turn repeated feedback into checks"]
+ideas: ["If it must always happen, don't prompt it", "Agents shouldn't grade their own work", "Stop reading diffs; review the decisions"]
 ---
 # Stop reading diffs: review intent, evidence and decisions, and own the rules instead of the code
 Ankit Jain, Aviator · 24 min · [▶ watch](https://youtu.be/Hs6nyeN5-bw)

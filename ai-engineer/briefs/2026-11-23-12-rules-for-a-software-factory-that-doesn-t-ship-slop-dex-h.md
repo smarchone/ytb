@@ -7,7 +7,7 @@ speaker: "Dex Horthy, Factory"
 published: 2026-11-23
 minutes: 20
 cite: "[[ytb/ai-engineer/transcripts/2026-11-23-12-rules-for-a-software-factory-that-doesn-t-ship-slop-dex-h]]"
-ideas: ["Review decisions, not diffs", "Build the verifier first"]
+ideas: ["Build the verifier before the agent", "Stop reading diffs; review the decisions"]
 ---
 # A software factory is old engineering with an agent in the build step, and it still needs human review to avoid slop
 Dex Horthy, Factory · 20 min · [▶ watch](https://youtu.be/-NFMsM2y0Vk)

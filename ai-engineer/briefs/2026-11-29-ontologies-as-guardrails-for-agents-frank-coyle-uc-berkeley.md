@@ -7,7 +7,7 @@ speaker: "Frank Coyle, UC Berkeley"
 published: 2026-11-29
 minutes: 27
 cite: "[[ytb/ai-engineer/transcripts/2026-11-29-ontologies-as-guardrails-for-agents-frank-coyle-uc-berkeley]]"
-ideas: ["Ontology checks at tool steps"]
+ideas: ["Check every tool call against an ontology"]
 ---
 # Agents need logical constraints around a probabilistic core, and an ontology checked at the loop's tool steps supplies them
 Frank Coyle, UC Berkeley · 27 min · [▶ watch](https://youtu.be/438fSpJ-FjE)

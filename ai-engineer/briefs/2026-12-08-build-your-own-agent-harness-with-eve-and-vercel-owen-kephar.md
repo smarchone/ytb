@@ -7,7 +7,7 @@ speaker: "Owen Kephart, Vercel"
 published: 2026-12-08
 minutes: 60
 cite: "[[ytb/ai-engineer/transcripts/2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-owen-kephar]]"
-ideas: ["A harness is a small loop", "Act with the asker's permissions", "Secrets stay outside the sandbox", "Bounded autonomy", "Regression evals for tools and skills"]
+ideas: ["An agent is just a loop", "Every new skill can break old behavior", "The harness, not the model, decides what runs", "An agent should never outrank whoever asks", "The sandbox never sees the keys"]
 ---
 # A company agent's loop is trivial; the hard parts are per-user permissions, durable execution, credential isolation and regression evals
 Owen Kephart, Vercel · 60 min · [▶ watch](https://youtu.be/8ySD9XA19_Y)

@@ -7,7 +7,7 @@ speaker: "Brian Kennedy, ZoomInfo"
 published: 2026-11-28
 minutes: 12
 cite: "[[ytb/ai-engineer/transcripts/2026-11-28-your-llm-judge-is-hallucinating-too-brian-kennedy-zoominfo]]"
-ideas: ["Yes-or-no checks over one verdict", "Route each step to the cheapest model"]
+ideas: ["Ten yes-or-no checks beat one verdict", "Most agent steps don't need a frontier model"]
 ---
 # An LLM judge trusts the agent's story over the tool results; seven yes-or-no checks caught twice the failed tools at 40x lower cost
 Brian Kennedy, ZoomInfo · 12 min · [▶ watch](https://youtu.be/DQwcuXgAIA0)

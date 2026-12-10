@@ -7,7 +7,7 @@ speaker: "Chinmay Goyal, Glean"
 published: 2026-11-27
 minutes: 16
 cite: "[[ytb/ai-engineer/transcripts/2026-11-27-stop-paying-llm-prices-for-yes-or-no-answers-chinmay-goyal-g]]"
-ideas: ["Route each step to the cheapest model"]
+ideas: ["Most agent steps don't need a frontier model"]
 ---
 # Most AI product steps are bounded decisions, and a decision model beats a general LLM on them for latency, validity and recall
 Chinmay Goyal, Glean · 16 min · [▶ watch](https://youtu.be/K5_ST-kMrvY)

@@ -7,7 +7,7 @@ speaker: "Lance Martin, Anthropic"
 published: 2026-11-25
 minutes: 19
 cite: "[[ytb/ai-engineer/transcripts/2026-11-25-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-m]]"
-ideas: ["Less scaffolding for stronger models", "Offline dreaming memory"]
+ideas: ["Delete the scaffolding your model outgrew", "Agents should learn while they sleep"]
 ---
 # A thousand agents coordinate a long proof with only Git and a database, and dreaming fixes what agents misremember
 Lance Martin, Anthropic · 19 min · [▶ watch](https://youtu.be/wrfbI5eyLAI)

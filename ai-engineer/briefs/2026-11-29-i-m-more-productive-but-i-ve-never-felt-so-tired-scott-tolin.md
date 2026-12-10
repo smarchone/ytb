@@ -7,7 +7,7 @@ speaker: "Scott Tolinski, Syntax"
 published: 2026-11-29
 minutes: 27
 cite: "[[ytb/ai-engineer/transcripts/2026-11-29-i-m-more-productive-but-i-ve-never-felt-so-tired-scott-tolin]]"
-ideas: ["Attention is the scarce resource"]
+ideas: ["Your attention is the bottleneck now"]
 ---
 # AI coding burns developers out through variable rewards, org pressure and parallel decision fatigue
 Scott Tolinski, Syntax · 27 min · [▶ watch](https://youtu.be/6zJIyE-Wy_8)

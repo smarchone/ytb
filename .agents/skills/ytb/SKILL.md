@@ -87,14 +87,13 @@ No channel: every `*/channel.md`, one at a time.
 ## `/ytb refresh <channel> full` (rare)
 
 1. Run an incremental refresh first, so every fetched video has a brief.
-2. Read every topic file and every brief's Claims and Evidence. Regroup into **topics** (5-8) holding
-   **ideas** (3-10 each). Keep every idea whose mechanism still holds, under its name; merge ideas
-   with the same mechanism, fold a special case into its broader idea as claims, split an idea whose
-   claims argue different mechanisms. Rewrite each topic intro and each idea paragraph.
+2. Read every topic file and every brief's Claims and Evidence. Recluster the **points** into ideas
+   (short posts with claim titles) and the ideas into topics, with no count limits and no 1:1 with
+   the old ideas: merge what argues one mechanism, split what argues two, retitle freely. Move points
+   by reference, text unchanged. Rewrite each topic intro and each idea's lede.
    Reset every brief's `ideas:`.
-3. `$S delta <slug>`: after a regroup it lists ideas that are new by name; renamed or merged ideas
-   show as new, which is expected for a full refresh.
-   `$S render` (regenerates `index.md`). Report in 3 lines.
+3. **No delta**: a regroup is not news. Reset the feed (`git rm <channel>/runs/*.md`), `$S render`,
+   and commit the regroup on its own so the next daily delta starts from it. Report in 3 lines.
    Over ~80 briefs: regroup per topic in batches, then reconcile names across topics.
 
 ## `/ytb deploy [message]`

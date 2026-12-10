@@ -7,7 +7,7 @@ speaker: "Steve Yegge, Gas Town"
 published: 2026-11-24
 minutes: 21
 cite: "[[ytb/ai-engineer/transcripts/2026-11-24-software-factories-escape-from-trash-mountain-steve-yegge-ga]]"
-ideas: ["Less scaffolding for stronger models", "Attention is the scarce resource", "Offline dreaming memory"]
+ideas: ["Delete the scaffolding your model outgrew", "Agents should learn while they sleep", "Your attention is the bottleneck now"]
 ---
 # A software factory outruns its users, buries itself in its own notes, and works better when agents are trusted
 Steve Yegge, Gas Town · 21 min · [▶ watch](https://youtu.be/SRhXgeNluIk)

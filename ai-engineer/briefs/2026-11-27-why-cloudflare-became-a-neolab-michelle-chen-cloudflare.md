@@ -7,7 +7,7 @@ speaker: "Michelle Chen, Cloudflare"
 published: 2026-11-27
 minutes: 20
 cite: "[[ytb/ai-engineer/transcripts/2026-11-27-why-cloudflare-became-a-neolab-michelle-chen-cloudflare]]"
-ideas: ["Route each step to the cheapest model", "Speed changes what agents can do"]
+ideas: ["Most agent steps don't need a frontier model", "10x faster isn't a speedup, it's a new product"]
 ---
 # Small System 1 models made edge inference matter again, so Cloudflare trained its own and cut an agent's LLM tokens 94%
 Michelle Chen, Cloudflare · 20 min · [▶ watch](https://youtu.be/cYcYfM9Mvwo)

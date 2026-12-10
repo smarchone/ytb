@@ -7,7 +7,7 @@ speaker: "Quinn Slack, Amp"
 published: 2026-11-25
 minutes: 18
 cite: "[[ytb/ai-engineer/transcripts/2026-11-25-how-21-people-built-a-100m-agent-company-quinn-slack-amp]]"
-ideas: ["Cap the blast radius", "Build the verifier first"]
+ideas: ["Ask agents for proof, not code", "Make the worst case small"]
 ---
 # A hiring freeze forced a 21-person team to run everything through the agent, and it reached $100M+ ARR at 40-50x the efficiency
 Quinn Slack, Amp · 18 min · [▶ watch](https://youtu.be/Xyb1Bn_L2U4)

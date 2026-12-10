@@ -7,7 +7,7 @@ speaker: "Ankit Mathur, Databricks"
 published: 2026-12-08
 minutes: 17
 cite: "[[ytb/ai-engineer/transcripts/2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrastruct]]"
-ideas: ["Branch the whole working state", "Offline dreaming memory"]
+ideas: ["Fork the world, not just the code", "Agents should learn while they sleep"]
 ---
 # Parallel agent workforces need branchable databases, memories, and sandboxes to explore reality safely
 Ankit Mathur, Databricks · 17 min · [▶ watch](https://youtu.be/1KedACPCONk)

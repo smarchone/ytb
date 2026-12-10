@@ -7,7 +7,7 @@ speaker: "George Fraser, Fivetran"
 published: 2026-12-05
 minutes: 27
 cite: "[[ytb/ai-engineer/transcripts/2026-12-05-the-new-job-of-the-data-team-is-providing-context-to-ai-geor]]"
-ideas: ["Context is the moat", "Agents on the modeled warehouse", "Less scaffolding for stronger models"]
+ideas: ["Delete the scaffolding your model outgrew", "Models are commodities; context is the moat", "Give agents the warehouse, not more connectors"]
 ---
 # Connect AI agents to your modeled data warehouse with an in-database map, not an MCP web
 George Fraser, Fivetran · 27 min · [▶ watch](https://youtu.be/jluFLznjXSo)

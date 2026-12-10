@@ -7,7 +7,7 @@ speaker: "Yacine Mahdid, @deeplearningexplained"
 published: 2026-12-05
 minutes: 60
 cite: "[[ytb/ai-engineer/transcripts/2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d]]"
-ideas: ["Fresh workers per phase", "Isolated critic", "Code as the tool interface", "Improve the harness, not the weights", "Less scaffolding for stronger models"]
+ideas: ["Delete the scaffolding your model outgrew", "Long sessions rot: hand off to fresh workers", "Agents should write code, not tool calls", "Agents shouldn't grade their own work", "Fix the harness before touching the weights"]
 ---
 # Long-horizon agents succeed through structured harnesses and expert trace loops, not raw autonomy
 Yacine Mahdid, @deeplearningexplained · 60 min · [▶ watch](https://youtu.be/QMtY2ZVLyUY)

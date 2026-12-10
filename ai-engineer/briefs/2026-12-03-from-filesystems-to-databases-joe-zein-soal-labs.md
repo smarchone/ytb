@@ -7,7 +7,7 @@ speaker: "Joe Zein, Soal Labs"
 published: 2026-12-03
 minutes: 27
 cite: "[[ytb/ai-engineer/transcripts/2026-12-03-from-filesystems-to-databases-joe-zein-soal-labs]]"
-ideas: ["Context is the moat", "Agents on the modeled warehouse", "Route each step to the cheapest model"]
+ideas: ["Models are commodities; context is the moat", "Give agents the warehouse, not more connectors", "Most agent steps don't need a frontier model"]
 ---
 # Turning messy enterprise folders into an AI-ready system of record requires an eight-stage Postgres pipeline, not just RAG or MCP connectors
 Joe Zein, Soal Labs · 27 min · [▶ watch](https://youtu.be/EQHbmhPT4oY)

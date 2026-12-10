@@ -7,7 +7,7 @@ speaker: "Scott Roberts, Workday"
 published: 2026-11-28
 minutes: 12
 cite: "[[ytb/ai-engineer/transcripts/2026-11-28-autocomplete-for-actions-system-one-from-the-ui-to-the-db-sc]]"
-ideas: ["Regression evals for tools and skills", "Speed changes what agents can do"]
+ideas: ["Every new skill can break old behavior", "10x faster isn't a speedup, it's a new product"]
 ---
 # A System One model fast enough to run per keystroke turns typing into actions and replaces the retrieval stack with a SQL filter
 Scott Roberts, Workday · 12 min · [▶ watch](https://youtu.be/5hhlNHRVxB4)

@@ -7,7 +7,7 @@ speaker: "Tejas Kumar, IBM"
 published: 2026-12-03
 minutes: 61
 cite: "[[ytb/ai-engineer/transcripts/2026-12-03-build-a-coding-agent-harness-from-an-empty-loop-tejas-kumar]]"
-ideas: ["Fresh workers per phase", "A harness is a small loop", "Bounded autonomy"]
+ideas: ["An agent is just a loop", "Long sessions rot: hand off to fresh workers", "The harness, not the model, decides what runs"]
 ---
 # Every coding agent is a simple loop wrapped in tools, context controls and guardrails—and you only need to build the domain parts
 Tejas Kumar, IBM · 61 min · [▶ watch](https://youtu.be/hUCn9ZnXujQ)

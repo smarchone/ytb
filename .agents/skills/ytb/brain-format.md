@@ -49,9 +49,9 @@ See also: A harness is a small loop
 
 | part | shape | rule |
 |---|---|---|
-| **topic** (`#`, one file) | an area you'd browse, 1–4 words, then a 2–3 sentence intro | could a conference track be about it? 3–10 ideas each, 5–8 topics per channel |
-| **idea** (`##`) | a specific approach you could adopt or reject, ≤ 8 words | can a claim be **for or against** it? ("Memory" fails; "Offline dreaming memory" passes) |
-| idea paragraph | 2–4 sentences that explain the idea: the problem it answers and how it works | a newcomer understands the idea from this alone; no examples, numbers or speakers (those are the points) |
+| **topic** (`#`, one file) | an area you'd browse, 1–4 words, then a 2–3 sentence intro | it answers one question a reader would bring ("how do I know agent work is right?"); no count limits |
+| **idea** (`##`) | a short post; its title is the **claim**, ≤ 8 words, striking enough to click | can a talk be **for or against** it? ("Memory" fails, "Offline dreaming memory" is a label; "Agents should learn while they sleep" passes) |
+| idea paragraph | the post's lede, 2–4 sentences: the problem, the claim, how it works | a newcomer understands the idea from this alone; no examples, numbers or speakers (those are the points) |
 | point (`- `) | how one talk contributes: **situation → what was done or argued → how it went**, in 1–2 plain sentences + reference | **one point per talk per idea**, merging everything that serves the same argument; a second point only for something unrelated. Lead with the situation (the company, product or setting), never the speaker's name (it's in the reference). The outcome stays implicit in the sentence: no "Result:" label, no "not measured" |
 | `- Against:` | a point that pushes back on the idea, same shape | always its own point |
 | `See also:` | other idea names, ` · `-separated | optional |
@@ -59,7 +59,7 @@ See also: A harness is a small loop
 - **One home per idea.** Each of a brief's claims feeds at most one idea; a claim that fits no idea stays in its brief.
 - **An idea can start from one talk**, with one or two points. It grows when another talk adds a view.
 - **Same idea = same mechanism**, not the same subject. "Risk-scored lanes" and "isolated critic" are both review, different ideas.
-- **Idea names are stable**; topics can be regrouped. Rename an idea only in a full refresh, and update every brief's `ideas:`.
+- **Idea names are stable** between full refreshes. A full refresh reclusters from the points: ideas split, merge and get new titles freely (no 1:1 with the old ones), and every brief's `ideas:` is reset.
 - Plain words, no undefined jargon. Write for someone who hasn't seen the talk.
 - Not stored: status, counts, dates. The site derives them from the points.
 
