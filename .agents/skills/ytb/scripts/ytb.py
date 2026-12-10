@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["yt-dlp", "youtube-transcript-api"]
+# dependencies = ["yt-dlp"]
 # ///
 """ytb: the deterministic half of channel briefs and brains (topics › ideas › claims).
 
@@ -9,7 +9,7 @@ Finds the repo root from its own location (<root>/.agents/skills/ytb/scripts/), 
 
   ytb.py add <channel-url> [--name NAME] [--about TEXT]   create <slug>/channel.md
   ytb.py new <slug> [--limit N]        list uploads not in seen.md (TSV: id, minutes, title)
-  ytb.py fetch <slug> <id>...          write transcripts/<date>-<title>.md, mark fetched
+  ytb.py fetch <slug> <id>... [--max N] [--gap S]   write transcripts/<date>-<title>.md, mark fetched
   ytb.py skip <slug> <id> <reason>     mark a video skipped (never offered again)
   ytb.py pending <slug>                transcripts with no brief yet
   ytb.py render                        build docs/ (index + one page per channel)
@@ -131,23 +131,40 @@ def cmd_new(a) -> None:
     print(f"# {rows} unseen of the latest {a.limit} uploads", file=sys.stderr)
 
 
-def fetch_transcript(vid: str):
-    from youtube_transcript_api import YouTubeTranscriptApi
-    api = YouTubeTranscriptApi()
-    last = None
-    for attempt in range(3):
-        try:
-            tl = api.list(vid)
-            try:
-                t = tl.find_manually_created_transcript(["en", "en-US", "en-GB"])
-            except Exception:
-                t = tl.find_transcript(["en", "en-US", "en-GB", "en-orig"])
-            got = t.fetch()
-            return [(s.start, s.text) for s in got], ("auto" if t.is_generated else "manual")
-        except Exception as e:  # rate limits are transient; anything else falls through after retries
-            last = e
-            time.sleep(4 * (attempt + 1))
-    raise RuntimeError(f"no transcript for {vid}: {type(last).__name__}: {str(last).splitlines()[0] if str(last) else ''}")
+class Blocked(Exception):
+    """YouTube is rate limiting this IP: stop the run, retrying only deepens the block."""
+
+
+def captions(y, info):
+    """Captions from the metadata yt-dlp already has: one extra request (the caption file), no page reload.
+    Prefers creator-made English, then the original-language auto captions."""
+    import json
+    subs, auto = info.get("subtitles") or {}, info.get("automatic_captions") or {}
+    pick = None
+    for src, langs, kind in ((subs, ("en", "en-US", "en-GB"), "manual"), (auto, ("en-orig", "en"), "auto")):
+        for lang in langs:
+            fmt = next((f for f in src.get(lang) or [] if f.get("ext") == "json3"), None)
+            if fmt:
+                pick = (fmt["url"], kind)
+                break
+        if pick:
+            break
+    if not pick:
+        raise RuntimeError("no English captions")
+    try:
+        raw = y.urlopen(pick[0]).read()
+    except Exception as e:
+        if "429" in str(e) or "Too Many" in str(e):
+            raise Blocked(str(e).splitlines()[0])
+        raise
+    snips = []
+    for ev in json.loads(raw).get("events") or []:
+        text = "".join(s.get("utf8", "") for s in ev.get("segs") or []).strip()
+        if text:
+            snips.append((ev.get("tStartMs", 0) / 1000, text))
+    if not snips:
+        raise RuntimeError("empty captions")
+    return snips, pick[1]
 
 
 def paragraphs(snips, every: float = 45.0) -> str:
@@ -168,18 +185,32 @@ def paragraphs(snips, every: float = 45.0) -> str:
 
 
 def cmd_fetch(a) -> None:
+    """Fetch at most --max videos, --gap seconds apart. Stops at the first sign of rate limiting;
+    anything not fetched stays unseen and is offered again next refresh."""
     d = channel_dir(a.slug)
     seen = seen_ids(d)
-    for vid in a.ids:
-        if vid in seen and not a.force:
-            print(f"seen\t{vid}")
-            continue
+    todo = [v for v in a.ids if a.force or v not in seen]
+    for v in a.ids:
+        if v not in todo:
+            print(f"seen\t{v}")
+    done = 0
+    for i, vid in enumerate(todo):
+        if done >= a.max:
+            print(f"deferred\t{' '.join(todo[i:])}\t(--max {a.max}; next refresh)")
+            break
+        if done:
+            time.sleep(a.gap)
         try:
             with ydl({}) as y:
                 info = y.extract_info(f"https://www.youtube.com/watch?v={vid}", download=False)
-            snips, kind = fetch_transcript(vid)
+                snips, kind = captions(y, info)
         except Exception as e:
-            print(f"fail\t{vid}\t{e}")
+            msg = str(e).splitlines()[0] if str(e) else type(e).__name__
+            if isinstance(e, Blocked) or re.search(r"429|Too Many|Sign in to confirm|not a bot", msg):
+                print(f"blocked\t{vid}\t{msg}")
+                print(f"deferred\t{' '.join(todo[i + 1:]) or '-'}\t(rate limited: stop; retry in a few hours)")
+                break
+            print(f"fail\t{vid}\t{msg}")
             continue
         up = info.get("upload_date") or dt.date.today().strftime("%Y%m%d")
         date = f"{up[:4]}-{up[4:6]}-{up[6:]}"
@@ -200,7 +231,7 @@ def cmd_fetch(a) -> None:
         )
         mark_seen(d, vid, "fetched", title)
         print(f"ok\t{vid}\t{path}")
-        time.sleep(1.5)
+        done += 1
 
 
 def cmd_skip(a) -> None:
@@ -1140,6 +1171,8 @@ def main() -> None:
     p = sp.add_parser("add"); p.add_argument("url"); p.add_argument("--name"); p.add_argument("--about")
     p = sp.add_parser("new"); p.add_argument("slug"); p.add_argument("--limit", type=int, default=30)
     p = sp.add_parser("fetch"); p.add_argument("slug"); p.add_argument("ids", nargs="+"); p.add_argument("--force", action="store_true")
+    p.add_argument("--max", type=int, default=8, help="fetch at most N per run (default 8)")
+    p.add_argument("--gap", type=float, default=30, help="seconds between videos (default 30)")
     p = sp.add_parser("skip"); p.add_argument("slug"); p.add_argument("id"); p.add_argument("reason"); p.add_argument("--title")
     p = sp.add_parser("pending"); p.add_argument("slug")
     sp.add_parser("render")  # also regenerates every <channel>/index.md

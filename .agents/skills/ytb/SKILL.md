@@ -59,8 +59,9 @@ No channel: every `*/channel.md`, one at a time.
    - skip: under 5 min (shorts, trailers), over 3 h (full-day livestream dumps), announcements,
      reruns of a talk already fetched, anything off the channel's subject →
      `$S skip <slug> <id> "<reason>" --title "<title>"`;
-   - keep the rest → `$S fetch <slug> <id>...`. A `fail` line (no captions, rate limit) stays
-     unseen and retries next refresh; mention it in the report.
+   - keep the rest → `$S fetch <slug> <id>...` (at most 8 per run, 30 s apart: `--max`, `--gap`).
+     `fail` (no captions), `blocked` (rate limited: the run stops) and `deferred` ids stay unseen and
+     retry next refresh; mention them in the report.
 3. **Brief** every file `$S pending <slug>` lists, per brief-format.md. Many: parallel batches.
 4. **Brain (incremental):** read `index.md` (every idea's description in one file), then for each
    new brief compare its claims (with their Evidence) against those descriptions, per brain-format.md,
@@ -110,7 +111,8 @@ The repo (skill, briefs, brains and docs; never transcripts) is served by GitHub
 
 YouTube changes often. If `new`/`fetch` fail with extractor errors ("page needs to be reloaded",
 SABR, signature), upgrade the script's pinned deps: `uv run --upgrade --script $S <same args>`.
-Ignore the "no JavaScript runtime" warning. Transcripts come from `youtube-transcript-api`; repeated
-429s mean rate limiting, so fetch fewer per run and retry next refresh.
+Ignore the "no JavaScript runtime" warning. Captions come from yt-dlp's own metadata (one page load
+plus the caption file per video). `blocked` means YouTube is rate limiting this IP: the run stops
+at once, since retrying deepens the block. Wait a few hours and fetch fewer (`--max`, longer `--gap`).
 
 Never commit transcripts (`.gitignore` holds `*/transcripts/`), never force-push.
