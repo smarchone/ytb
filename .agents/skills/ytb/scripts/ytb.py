@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["yt-dlp"]
+# dependencies = ["yt-dlp[default]"]
 # ///
 """ytb: the deterministic half of channel briefs and brains (topics › ideas › claims).
 
@@ -434,6 +434,19 @@ ul.evl li::before{content:'';position:absolute;left:2px;top:14px;width:5px;heigh
 ul.evl li.ten{color:var(--dim)}ul.evl li.ten::before{background:var(--warn)}ul.evl li.ten b{color:var(--warn);font-weight:600;margin-right:2px}
 .asec.rc{margin:34px 0 0}
 ul.evl a.eb{color:var(--faint);margin-left:2px}ul.evl a.eb:hover,ul.evl a.eb.cur{color:var(--accent);text-decoration:none}
+.plead{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:center;margin:26px 0 18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg)}
+.plead:hover,.pc:hover{text-decoration:none;border-color:var(--accent)}.plead:hover h2,.pc:hover h3{color:var(--accent)}
+.pcol{display:grid;gap:4px;border-radius:9px;overflow:hidden;aspect-ratio:16/9}.pcol.n2,.pcol.n4{grid-template-columns:1fr 1fr}.pcol.n3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.pcol.n3 img:first-child{grid-row:span 2}.pcol.n4{grid-template-rows:1fr 1fr}
+.pcol img{width:100%;height:100%;object-fit:cover;display:block;background:var(--line)}
+.pkick{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:6px}
+.plead h2{font-size:23px;line-height:1.25;letter-spacing:-.015em;margin:0 0 10px;color:var(--head)}.plead p{margin:0 0 14px;color:var(--dim);font-size:14.5px;line-height:1.6}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pc{display:flex;flex-direction:column;padding:16px 16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
+.pc h3{font-size:17px;line-height:1.3;letter-spacing:-.01em;margin:0 0 8px;color:var(--head);font-weight:600}.pc p{margin:0 0 14px;color:var(--dim);font-size:14px;line-height:1.55;flex:1}
+.pmeta{display:flex;align-items:center;gap:10px;font:12px var(--mono);color:var(--faint)}
+.pfaces{display:flex;align-items:center}.pfaces img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--card);margin-left:-8px;background:var(--line)}.pfaces img:first-child{margin-left:0}
+.pcon{color:var(--warn);background:var(--warn-soft);padding:1px 7px;border-radius:5px}
+@media (max-width:700px){.plead{grid-template-columns:1fr}}
 ul.tlist{list-style:none;padding:0;margin:0}
 ul.tlist li{padding:18px 0;border-bottom:1px solid var(--line)}ul.tlist li>a.th{font-size:17px;font-weight:600;color:var(--head)}ul.tlist li>a.th:hover{color:var(--accent);text-decoration:none}
 ul.tlist .stats{font:12px var(--mono);color:var(--faint);margin:3px 0 0}ul.tlist .stats .tw{color:var(--warn)}
@@ -965,15 +978,39 @@ def render_videos(briefs: dict) -> str:
             f"<div class='rc rows'>{''.join(video_row(v, briefs) for v in vids)}</div></section>")
 
 
-def render_topic(t: dict) -> str:
-    rows = []
-    for i in t["items"]:
-        rows.append(f"<li><a class=th href='#{anchor(i['head'])}'>{inline(i['head'])}</a>"
-                    + (f"<p>{inline(i['def'])}</p>" if i["def"] else "") + "</li>")
+def hook(s: str) -> str:
+    """The lede's first sentence: the problem the post answers."""
+    m = re.search(r"(?<=[.!?])\s+(?=[A-Z])", s)
+    return s[:m.start()] if m else s
+
+
+def faces(vids: list[str], n: int = 4) -> str:
+    return "".join(f"<img loading=lazy alt='' src='https://i.ytimg.com/vi/{esc(v)}/mqdefault.jpg'>" for v in vids[:n])
+
+
+def render_topic(t: dict, briefs: dict) -> str:
+    """A blog index: the post most talks argue leads with a thumbnail collage; the rest are cards."""
+    def meta(i, vids):
+        against = any(c["kind"] == "ten" for c in i["claims"])
+        return (f"<div class=pmeta><span class=pfaces>{faces(vids)}</span><span>{plural(len(vids), 'talk')}</span>"
+                + ("<span class=pcon>contested</span>" if against else "") + "</div>")
+    posts = [(i, [v for v in talks_of(i) if briefs.get(v, {}).get("path")]) for i in t["items"]]
+    lead = max(posts, key=lambda p: len(p[1])) if posts else None
+    cards = []
+    for i, vids in posts:
+        if i is lead[0]:
+            continue
+        cards.append(f"<a class=pc href='#{anchor(i['head'])}'><h3>{inline(i['head'])}</h3>"
+                     f"<p>{inline(hook(i['def']))}</p>{meta(i, vids)}</a>")
+    hero = ""
+    if lead:
+        i, vids = lead
+        hero = (f"<a class=plead href='#{anchor(i['head'])}'><div class='pcol n{min(len(vids), 4)}'>{faces(vids)}</div>"
+                f"<div><div class=pkick>Most argued</div><h2>{inline(i['head'])}</h2><p>{inline(i['def'])}</p>{meta(i, vids)}</div></a>")
     return (f"<section class=view id='{tslug(t['name'])}'><div class=crumb><a href='#overview' data-v=overview>Latest</a> · topic</div>"
             f"<h1 class=vh>{esc(t['name'])}</h1>"
             + (f"<p class=why>{inline(t['stance'])}</p>" if t["stance"] else "")
-            + f"<ul class=tlist>{''.join(rows)}</ul></section>")
+            + hero + f"<div class=pgrid>{''.join(cards)}</div></section>")
 
 
 def render_article(t: dict, i: dict, briefs: dict, brain: dict) -> str:
@@ -1000,19 +1037,20 @@ def render_article(t: dict, i: dict, briefs: dict, brain: dict) -> str:
 def render_wiki(brain: dict, briefs: dict, slug: str) -> str:
     views = [render_overview(brain, briefs), render_videos(briefs)]
     for t in brain["themes"]:
-        views.append(render_topic(t))
+        views.append(render_topic(t, briefs))
         views += [render_article(t, i, briefs, brain) for i in t["items"]]
-    return (f"<div class=wiki><details class=toc><summary>Contents</summary>{render_tree(brain, len(all_vids(briefs)))}</details>"
+    home = tslug(brain["themes"][0]["name"]) if brain["themes"] else "overview"
+    return (f"<div class=wiki data-home='{home}'><details class=toc><summary>Contents</summary>{render_tree(brain, len(all_vids(briefs)))}</details>"
             f"<div class=pane>{''.join(views)}</div><div class=split role=separator aria-orientation=vertical aria-label='Resize brief' title='Drag to resize · double-click to reset'></div><aside class=side aria-label=Brief data-slug='{esc(slug)}'></aside></div>{WIKI_JS}")
 
 
 WIKI_JS = """<script>
 // Hash is '<view>' or '<view>~v-<video>': the middle column shows the view, the right one the brief.
 var toc=document.querySelector('details.toc'),wiki=document.querySelector('.wiki'),side=document.querySelector('.side'),
-wide=matchMedia('(min-width:861px)'),lastV='',lastB='';
+wide=matchMedia('(min-width:861px)'),lastV='',lastB='',home=wiki.dataset.home||'overview';
 function syncToc(){toc.open=wide.matches}
 function parse(){var h=decodeURIComponent(location.hash.slice(1)).split('~'),a=h[0],b=h[1]||'';
-if(a.indexOf('v-')===0){b=a;a=''}return[a||'overview',b]}
+if(a.indexOf('v-')===0){b=a;a=''}return[a||home,b]}
 // A brief view is made on first open from the brief's own page (<slug>/<id>.html), then kept.
 function brief(id){var b=document.getElementById(id);if(b)return b.classList.contains('bview')?b:null;
 if(!/^v-[\\w-]{11}$/.test(id))return null;
@@ -1029,7 +1067,7 @@ b.querySelector('.bload').replaceWith(d)}).catch(function(){
 b.querySelector('.bload').innerHTML="Couldn't load this brief. <a href='"+url+"' target=_blank rel=noopener>Open it in a new tab ↗</a>"});
 return b}
 function show(){var p=parse(),id=p[0],v=id&&document.getElementById(id);
-if(!v||!v.classList.contains('view')){v=document.getElementById('overview');id='overview'}
+if(!v||!v.classList.contains('view')){v=document.getElementById(home)||document.getElementById('overview');id=v.id}
 var b=p[1]?brief(p[1]):null,bid=b?b.id:'';
 document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x===v)});
 document.querySelectorAll('.bview').forEach(function(x){x.classList.toggle('on',x===b)});
