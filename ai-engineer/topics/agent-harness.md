@@ -3,7 +3,7 @@ type: topic
 channel: ai-engineer
 updated: 2026-12-10
 ---
-# The harness
+# Agent Harness
 
 The harness is everything around the model: the loop, its tools, prompts and handoffs. Speakers find it smaller than it looks and getting smaller, as each model generation makes some of it unnecessary.
 
@@ -68,3 +68,14 @@ Migrating a codebase from one pattern to another is temporary work, but its inst
 - Migrating a JavaScript monorepo to Effect, the before-to-after steps went into a temporary skill, separate from the permanent ones, paired with ban rules and deleted at the end; it finished with fewer tokens than permanent best-practice skills. ([[2026-12-07-one-rule-one-throwaway-skill-agent-migrations-with-ast-grep|Poehnelt]] 14:34)
 
 See also: If it must always happen, don't prompt it
+
+## Fix the harness before touching the weights
+
+When an agent underperforms, the tempting fix is to retrain the model. The idea is to first improve everything around it, such as prompts, call patterns and tools, measured against evals and real traces, because those changes are cheaper, faster and easy to undo.
+
+- Tuning a small decision model at UiPath, an automated search ran 14 hours against strong evals and found call patterns nobody would have guessed, raising ranking accuracy from 0.866 to 0.889, at LLM level. ([[2026-12-02-your-automation-is-overthinking-it-chibi-vikram-kevin-bernst|Vikram & Bernstein]] 8:29)
+- Looking across real deployments, weight updates prove hard to roll back when quality quietly collapses, so the advice is to fix the harness from production traces first. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 53:17)
+- At Baseten, agents optimize GPU kernels only after profiling the whole workload, and keep just the changes that pass correctness and end-to-end speed checks. ([[2026-12-06-inference-engineering-for-coding-agents-philip-kiely-baseten|Kiely]] 19:06)
+- Against: in a benchmark of brute-force automated research, 153 runs across 18 models reached ~80% of the human record without inventing a single new method. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 23:40)
+
+See also: Every new skill can break old behavior

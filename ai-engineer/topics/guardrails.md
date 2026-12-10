@@ -3,7 +3,7 @@ type: topic
 channel: ai-engineer
 updated: 2026-12-10
 ---
-# Autonomy and safety
+# Guardrails
 
 Agents act faster than anyone can approve each step. Speakers replace approval prompts with limits set up front, scale checks to what can't be undone, and make sure a mistake can only break a little.
 

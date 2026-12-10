@@ -3,7 +3,7 @@ type: topic
 channel: ai-engineer
 updated: 2026-12-10
 ---
-# People
+# Human in the Loop
 
 When agents do the building, people's job shifts to judgment: what to build, what good looks like, and when to step in. Speakers also warn that always-on agents eat attention, so people have to protect it.
 

@@ -3,9 +3,9 @@ type: topic
 channel: ai-engineer
 updated: 2026-12-10
 ---
-# Memory and learning
+# Agent Memory
 
-Agents that never learn repeat their mistakes, but raw logs go stale fast. Speakers have agents improve between runs: background jobs distill what happened into memory, and people improve the harness from traces and evals before anyone touches model weights.
+Agents that never learn repeat their mistakes, but raw logs go stale fast. Speakers have agents learn between runs: background jobs distill what happened into memory, raw notes are captured cheaply for later, and memory shared across a company changes only through review.
 
 ## Agents should learn while they sleep
 
@@ -35,14 +35,3 @@ An agent that lacks a person's history guesses at what they mean, and writing th
 - At Google DeepMind, a spoken end-of-day note to Antigravity, kept as markdown, let six months of work be summarized for a performance review in minutes. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 11:45)
 
 See also: Agents should learn while they sleep
-
-## Fix the harness before touching the weights
-
-When an agent underperforms, the tempting fix is to retrain the model. The idea is to first improve everything around it, such as prompts, call patterns and tools, measured against evals and real traces, because those changes are cheaper, faster and easy to undo.
-
-- Tuning a small decision model at UiPath, an automated search ran 14 hours against strong evals and found call patterns nobody would have guessed, raising ranking accuracy from 0.866 to 0.889, at LLM level. ([[2026-12-02-your-automation-is-overthinking-it-chibi-vikram-kevin-bernst|Vikram & Bernstein]] 8:29)
-- Looking across real deployments, weight updates prove hard to roll back when quality quietly collapses, so the advice is to fix the harness from production traces first. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 53:17)
-- At Baseten, agents optimize GPU kernels only after profiling the whole workload, and keep just the changes that pass correctness and end-to-end speed checks. ([[2026-12-06-inference-engineering-for-coding-agents-philip-kiely-baseten|Kiely]] 19:06)
-- Against: in a benchmark of brute-force automated research, 153 runs across 18 models reached ~80% of the human record without inventing a single new method. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 23:40)
-
-See also: Every new skill can break old behavior

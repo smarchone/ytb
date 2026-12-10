@@ -48,7 +48,7 @@ See also: An agent is just a loop
 
 | part | shape | rule |
 |---|---|---|
-| **topic** (`#`, one file) | an area you'd browse, 1–4 words, then a 2–3 sentence intro | it answers one question a reader would bring ("how do I know agent work is right?"); no count limits |
+| **topic** (`#`, one file) | a **standard concept name** in the channel's field, 1–3 words in title case, then a 2–3 sentence intro | The term a textbook chapter or wiki page would use, so it clicks without thought: "Verification", "Agent Harness", "Inference Cost". No wordplay, questions, claims, invented phrases or "X and Y" pairs ("The harness", "Cost and speed", "People" all fail). It answers **one question** a reader would bring ("how do I know agent work is right?"); no count limits |
 | **idea** (`##`) | a short post; its title is the **claim**, ≤ 8 words, striking enough to click | can a talk be **for or against** it? ("Memory" fails, "Offline dreaming memory" is a label; "Agents should learn while they sleep" passes) |
 | idea paragraph | the post's lede, 2–4 sentences: the problem, the claim, how it works | a newcomer understands the idea from this alone; no examples, numbers or speakers (those are the points) |
 | point (`- `) | how one talk contributes: **situation → what was done or argued → how it went**, in 1–2 plain sentences + reference | **one point per talk per idea**, merging everything that serves the same argument; a second point only for something unrelated. Lead with the situation (the company, product or setting), never the speaker's name (it's in the reference). The outcome stays implicit in the sentence: no "Result:" label, no "not measured" |

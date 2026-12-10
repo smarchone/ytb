@@ -3,7 +3,7 @@ type: topic
 channel: ai-engineer
 updated: 2026-12-10
 ---
-# Company context
+# Context Engineering
 
 Inside companies, agents fail less from weak models than from bad context: conflicting sources, messy archives, no owner. Speakers treat the company's own structured data as the asset and give agents the same modeled data people use.
 

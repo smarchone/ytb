@@ -3,7 +3,7 @@ type: topic
 channel: ai-engineer
 updated: 2026-12-10
 ---
-# Cost and speed
+# Inference Cost
 
 Agents spend most of their money and time waiting on models. Speakers measure cost per finished task, send each step to the cheapest model that can do it, and only then work on raw speed.
 

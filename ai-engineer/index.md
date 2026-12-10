@@ -8,8 +8,8 @@ generated: ytb.py render (from topics/*.md); edit the topic files, not this one
 
 AI now writes most of the code, so speakers strip scaffolding, make mistakes cheap, and keep people for the calls that matter.
 
-## The harness
-[[ytb/ai-engineer/topics/harness|The harness →]]
+## Agent Harness
+[[ytb/ai-engineer/topics/agent-harness|Agent Harness →]]
 
 The harness is everything around the model: the loop, its tools, prompts and handoffs. Speakers find it smaller than it looks and getting smaller, as each model generation makes some of it unnecessary.
 
@@ -30,6 +30,9 @@ Agents can explore an unfamiliar website or API step by step, but doing that eve
 
 ### Migrations deserve disposable skills
 Migrating a codebase from one pattern to another is temporary work, but its instructions tend to end up in an agent's permanent guidance and linger after the migration. The idea is to give the migration its own short-lived skill, pair it with checks that define the end state, and delete it once the migration is done. _(1 brief)_
+
+### Fix the harness before touching the weights
+When an agent underperforms, the tempting fix is to retrain the model. The idea is to first improve everything around it, such as prompts, call patterns and tools, measured against evals and real traces, because those changes are cheaper, faster and easy to undo. _(3 briefs)_
 
 ## Verification
 [[ytb/ai-engineer/topics/verification|Verification →]]
@@ -57,8 +60,8 @@ Reading a diff line by line stops working when agents write the code: the change
 ### Every new skill can break old behavior
 In an agent, a new tool or skill doesn't stay in its lane: an eager description or a pile of extra tools changes how the model handles unrelated requests. The idea is to guard every harness change with evals that run real sessions and assert what should happen, such as which skill loaded, which tool ran and whether approval was asked. _(2 briefs)_
 
-## Autonomy and safety
-[[ytb/ai-engineer/topics/autonomy-and-safety|Autonomy and safety →]]
+## Guardrails
+[[ytb/ai-engineer/topics/guardrails|Guardrails →]]
 
 Agents act faster than anyone can approve each step. Speakers replace approval prompts with limits set up front, scale checks to what can't be undone, and make sure a mistake can only break a little.
 
@@ -83,8 +86,8 @@ Agents run code they wrote themselves, read files persistently and can be told b
 ### Fork the world, not just the code
 Agents get the most done when they can try several fixes at once and check them against reality, but reality is production. The idea is to give each agent a cheap copy-on-write branch of everything it touches, so experiments are realistic and the winners can be merged back. _(1 brief)_
 
-## Cost and speed
-[[ytb/ai-engineer/topics/cost-and-speed|Cost and speed →]]
+## Inference Cost
+[[ytb/ai-engineer/topics/inference-cost|Inference Cost →]]
 
 Agents spend most of their money and time waiting on models. Speakers measure cost per finished task, send each step to the cheapest model that can do it, and only then work on raw speed.
 
@@ -100,25 +103,8 @@ Faster inference is usually treated as a convenience. The idea is that a large e
 ### Kernel wins rarely survive production
 Low-level GPU speedups look good in isolation but often don't make a production system faster. The idea is to optimize from the top: routing first, then caching and context handling, and kernels last, measured end to end. _(1 brief)_
 
-## Memory and learning
-[[ytb/ai-engineer/topics/memory-and-learning|Memory and learning →]]
-
-Agents that never learn repeat their mistakes, but raw logs go stale fast. Speakers have agents improve between runs: background jobs distill what happened into memory, and people improve the harness from traces and evals before anyone touches model weights.
-
-### Agents should learn while they sleep
-An agent that only remembers its current conversation repeats its mistakes. The idea is to learn between runs: background jobs review past runs, people's corrections and real outcomes, and distill them into memory the next run starts from. _(6 briefs)_
-
-### Shared memory deserves code review
-Memory that one person's agent learns affects only that person; memory shared across a company affects everyone. The idea is to treat the two differently: personal memory updates freely, shared memory changes only through review by its owners. _(1 brief)_
-
-### Capture it raw now, let the agent sort it later
-An agent that lacks a person's history guesses at what they mean, and writing that history up properly never happens. The idea is to capture context raw and cheaply, such as a spoken note at the end of each day, and store it where the agent can search it later, leaving the structuring to the agent when a question comes up. _(1 brief)_
-
-### Fix the harness before touching the weights
-When an agent underperforms, the tempting fix is to retrain the model. The idea is to first improve everything around it, such as prompts, call patterns and tools, measured against evals and real traces, because those changes are cheaper, faster and easy to undo. _(3 briefs)_
-
-## People
-[[ytb/ai-engineer/topics/people|People →]]
+## Human in the Loop
+[[ytb/ai-engineer/topics/human-in-the-loop|Human in the Loop →]]
 
 When agents do the building, people's job shifts to judgment: what to build, what good looks like, and when to step in. Speakers also warn that always-on agents eat attention, so people have to protect it.
 
@@ -137,8 +123,8 @@ Agents take minutes to finish, but a voice conversation can't pause for minutes.
 ### Point software factories at products you already have
 A software factory turns requests into shipped code with little human input, which works only when the target is already defined. The idea is to point factories at existing products, where usage, feedback and support tickets say what "the same, but faster, cheaper, safer" means, and keep new ideas in human-led discovery until it is clear what to build. _(1 brief)_
 
-## Company context
-[[ytb/ai-engineer/topics/company-context|Company context →]]
+## Context Engineering
+[[ytb/ai-engineer/topics/context-engineering|Context Engineering →]]
 
 Inside companies, agents fail less from weak models than from bad context: conflicting sources, messy archives, no owner. Speakers treat the company's own structured data as the asset and give agents the same modeled data people use.
 
@@ -153,3 +139,17 @@ Two internal sources can both be correct and still give different answers, becau
 
 ### Check every tool call against an ontology
 LLMs are probabilistic, so on their own they will sometimes state things that aren't true. The idea is to wrap them in logic: agree on a shared ontology of the domain's terms and relations, then check each tool call against it, the shape of its input before it runs and the truth of its output after. _(1 brief)_
+
+## Agent Memory
+[[ytb/ai-engineer/topics/agent-memory|Agent Memory →]]
+
+Agents that never learn repeat their mistakes, but raw logs go stale fast. Speakers have agents learn between runs: background jobs distill what happened into memory, raw notes are captured cheaply for later, and memory shared across a company changes only through review.
+
+### Agents should learn while they sleep
+An agent that only remembers its current conversation repeats its mistakes. The idea is to learn between runs: background jobs review past runs, people's corrections and real outcomes, and distill them into memory the next run starts from. _(6 briefs)_
+
+### Shared memory deserves code review
+Memory that one person's agent learns affects only that person; memory shared across a company affects everyone. The idea is to treat the two differently: personal memory updates freely, shared memory changes only through review by its owners. _(1 brief)_
+
+### Capture it raw now, let the agent sort it later
+An agent that lacks a person's history guesses at what they mean, and writing that history up properly never happens. The idea is to capture context raw and cheaply, such as a spoken note at the end of each day, and store it where the agent can search it later, leaving the structuring to the agent when a question comes up. _(1 brief)_

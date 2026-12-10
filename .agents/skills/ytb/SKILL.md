@@ -39,6 +39,10 @@ S=.agents/skills/ytb/scripts/ytb.py      # uv script; needs `uv`, nothing else
 - **Timestamps are the citation.** Every point and refresh line links to the moment:
   `[Speaker @12:40](https://youtu.be/<id>?t=760)`. Take times from the transcript's `[m:ss]` markers.
 - **Attention is the budget.** Brain and refresh lines read in seconds. Short sentences, no filler.
+- **Naming.** A topic is a standard concept within the channel's field, 1–3 words, the name a
+  textbook chapter would use ("Verification", "Agent Harness", "Inference Cost"): it must click
+  without thought, so no wordplay, questions, claims or "X and Y" pairs. An idea is the claim
+  (≤ 8 words). Topic → what it's about; idea → what it says. The file slug follows the name.
 - **Data only through the script** for seen.md, transcripts, index.md and docs/. Never hand-edit them.
 - Formats: [brief-format.md](brief-format.md), [brain-format.md](brain-format.md).
 
@@ -70,7 +74,7 @@ No channel: every `*/channel.md`, one at a time.
    - neither, and the talk leans on it → **new idea**, written as a short post: a claim title
      (≤ 8 words, one a talk could argue for or against, not a label), a 2–4 sentence lede (problem,
      claim, how it works), then 1–2 points; under the topic whose question it answers, or a new topic
-     file with an intro if none does;
+     file (a standard concept name, per **Naming**) with an intro if none does;
    - neither, and minor → it stays in the brief only.
    Sharpen the lede if the new talk changes what the idea is. Never rename or move ideas
    in incremental. Set the brief's `ideas:` to the ideas it has points under.
@@ -83,7 +87,7 @@ No channel: every `*/channel.md`, one at a time.
 
 1. Run an incremental refresh first, so every fetched video has a brief.
 2. Read every topic file and every brief's Claims and Evidence. Recluster the **points** into ideas
-   (short posts with claim titles) and the ideas into topics, with no count limits and no 1:1 with
+   (short posts with claim titles) and the ideas into topics (standard concept names, per **Naming**), with no count limits and no 1:1 with
    the old ideas: merge what argues one mechanism, split what argues two, retitle freely. Move points
    by reference, text unchanged. Rewrite each topic intro and each idea's lede.
    Reset every brief's `ideas:`.
