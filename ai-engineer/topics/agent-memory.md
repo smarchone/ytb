@@ -5,33 +5,33 @@ updated: 2026-12-10
 ---
 # Agent Memory
 
-Agents that never learn repeat their mistakes, but raw logs go stale fast. Speakers have agents learn between runs: background jobs distill what happened into memory, raw notes are captured cheaply for later, and memory shared across a company changes only through review.
+**How does an agent stop repeating its mistakes?** It learns between runs, into memory that is kept clean and reviewed where it's shared.
 
 ## Agents should learn while they sleep
 
-An agent that only remembers its current conversation repeats its mistakes. The idea is to learn between runs: background jobs review past runs, people's corrections and real outcomes, and distill them into memory the next run starts from.
+**Between runs, background jobs should distill what happened into memory the next run starts from.** An agent that only remembers its current conversation repeats its mistakes. The input is past runs, people's corrections and real outcomes.
 
-- LangChain's proactive agents run nightly jobs that distill past runs, people's edits and rejections, real outcomes, and even silence when a draft is ignored, into memory, with cleanup passes so it doesn't over-learn from one-off feedback. ([[2026-11-30-proactive-agent-engineering-sydney-runkle-langchain|Runkle]] 11:57)
-- At Monaco, real events like a booked meeting or a closed deal trigger candidate lessons, which are ranked and periodically promoted into shared sales memory. ([[2026-12-01-building-world-class-gtm-into-an-agent-mihail-eric-monaco|Eric]] 12:19)
-- In the solo codebase, agents report what was painful after every deploy; scheduled agents then group the reports and fix the workflow overnight. ([[2026-12-02-closing-the-agentic-loop-kent-c-dodds|Dodds]] 55:35)
-- At Databricks, an offline agent consolidates notes into shared memory while each agent proposes new memories on its own branch, and only what generalizes is merged back. ([[2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrastruct|Mathur]] 8:46)
-- At Anthropic, a dreaming pass over transcripts and notes fixed a misplaced landmark in a Pokémon agent's memory that had trapped it at the same spot, and more dreaming tokens built a wiki that, with search, beat search alone on a company's documents. ([[2026-11-25-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-m|Martin]] 13:44)
-- In a software factory, agents write every ruling into append-only records and never delete any, so the notes grow into a garbage dump another model has to prune. ([[2026-11-24-software-factories-escape-from-trash-mountain-steve-yegge-ga|Yegge]] 10:28)
+- **LangChain's proactive agents:** nightly jobs distill past runs, people's edits and rejections, real outcomes, and even a draft being ignored. Cleanup passes stop it over-learning from one-off feedback. ([[2026-11-30-proactive-agent-engineering-sydney-runkle-langchain|Runkle]] 11:57)
+- **Monaco's sales agents:** real events like a booked meeting or a closed deal trigger candidate lessons. The best are ranked and periodically promoted into shared sales memory. ([[2026-12-01-building-world-class-gtm-into-an-agent-mihail-eric-monaco|Eric]] 12:19)
+- **Solo codebase:** agents report what was painful after every deploy. Scheduled agents group the reports and fix the workflow overnight. ([[2026-12-02-closing-the-agentic-loop-kent-c-dodds|Dodds]] 55:35)
+- **Databricks:** each agent proposes new memories on its own branch, and an offline agent merges back only what generalizes. ([[2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrastruct|Mathur]] 8:46)
+- **Anthropic's Pokémon agent:** a dreaming pass over transcripts fixed a misplaced landmark in memory that had trapped it at one spot. More dreaming tokens built a wiki that, with search, beat search alone on a company's documents. ([[2026-11-25-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-m|Martin]] 13:44)
+- **A software factory's records:** agents write every ruling into append-only records and never delete any. The notes grow into a garbage dump another model has to prune. ([[2026-11-24-software-factories-escape-from-trash-mountain-steve-yegge-ga|Yegge]] 10:28)
 
 See also: Shared memory deserves code review
 
 ## Shared memory deserves code review
 
-Memory that one person's agent learns affects only that person; memory shared across a company affects everyone. The idea is to treat the two differently: personal memory updates freely, shared memory changes only through review by its owners.
+**Personal memory can update freely; memory shared across a company should change only through review.** One person's memory affects only them. Shared memory affects everyone, so its owners approve each change.
 
-- On LangChain's internal sales agent, used by hundreds of employees, personal memory updates freely, while org memory and shared skills change only through PR review by the owning team, and org memory wins on conflict. ([[2026-11-30-proactive-agent-engineering-sydney-runkle-langchain|Runkle]] 20:12)
+- **LangChain's internal sales agent:** hundreds of employees use it. Personal memory updates freely; org memory and shared skills change only through PR review by the owning team, and org memory wins on conflict. ([[2026-11-30-proactive-agent-engineering-sydney-runkle-langchain|Runkle]] 20:12)
 
 See also: Agents should learn while they sleep
 
 ## Capture it raw now, let the agent sort it later
 
-An agent that lacks a person's history guesses at what they mean, and writing that history up properly never happens. The idea is to capture context raw and cheaply, such as a spoken note at the end of each day, and store it where the agent can search it later, leaving the structuring to the agent when a question comes up.
+**Capture context raw and cheaply, and let the agent structure it when a question comes.** Without a person's history an agent guesses at what they mean, and a proper write-up never happens. A spoken note at the end of each day, stored where the agent can search it, is enough.
 
-- At Google DeepMind, a spoken end-of-day note to Antigravity, kept as markdown, let six months of work be summarized for a performance review in minutes. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 11:45)
+- **Google DeepMind daily notes:** a spoken end-of-day note to Antigravity, kept as markdown. Six months of work were summarized for a performance review in minutes. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 11:45)
 
 See also: Agents should learn while they sleep

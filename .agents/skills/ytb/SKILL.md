@@ -38,7 +38,10 @@ S=.agents/skills/ytb/scripts/ytb.py      # uv script; needs `uv`, nothing else
 - **Everything is the speaker's.** No `(theirs)` marks; the user's own takes don't live here.
 - **Timestamps are the citation.** Every point and refresh line links to the moment:
   `[Speaker @12:40](https://youtu.be/<id>?t=760)`. Take times from the transcript's `[m:ss]` markers.
-- **Attention is the budget.** Brain and refresh lines read in seconds. Short sentences, no filler.
+- **Write for an ADHD reader.** They read the title, the bold and the first five words of each line,
+  then leave. Every line pays off at its start: a bold tag, then the claim, then only the detail that
+  proves it. One finding per sentence; define jargon on the spot or cut it. If skimming the bold alone
+  doesn't give the idea, rewrite. A bold tag that only repeats the title is noise: cut it.
 - **Naming.** A topic is a standard concept within the channel's field, 1–3 words, the name a
   textbook chapter would use ("Verification", "Agent Harness", "Inference Cost"): it must click
   without thought, so no wordplay, questions, claims or "X and Y" pairs. An idea is the claim

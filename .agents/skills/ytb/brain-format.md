@@ -27,31 +27,30 @@ type: topic
 channel: ai-engineer
 updated: 2026-12-10
 ---
-# The harness
+# Agent Harness
 
-The harness is everything around the model: the loop, its tools, prompts and handoffs. Speakers find
-it smaller than it looks and getting smaller, as each model generation makes some of it unnecessary.
+**What does an agent need around the model?** Less than frameworks suggest, and less with every
+model generation.
 
 ## Delete the scaffolding your model outgrew
 
-Harnesses grew special tools, long prompts and step-by-step instructions to cover for what early
-models couldn't do. Each new generation turns some of that into dead weight that costs tokens and
-gets in the model's way. The habit is to strip the harness back regularly to what the current model
-still needs, and hand it intent instead of steps.
+**Each model generation turns part of the harness into dead weight.** Special tools, long prompts
+and step-by-step instructions covered for weaker models; now they cost tokens and get in the way.
+Strip the harness back regularly and hand the model intent instead of steps.
 
-- Rebuilding a coding agent's harness, a routine every six months at Google DeepMind, 10–20 dedicated tools were replaced with one bash tool; on ~350 tasks it scored the same at about half the cost per task, because stronger models chain several commands per call. ([[…schmid|Schmid]] 7:15)
-- In a 1.5M-line codebase run solo with agents, AGENTS.md is capped at 21 lines by a CI check, and architecture lives in 100+ decision records the agent looks up when needed. ([[…dodds|Dodds]] 29:51)
-- Against: in industrial quoting and video-editing deployments, the systems that work still use fixed small steps, explicit domain rules and specialized tools, because models miss rules nobody wrote down. ([[…mahdid|Mahdid]] 31:31)
+- **Google DeepMind coding agent:** 10–20 dedicated tools became one bash tool. On ~350 tasks it scored the same at about half the cost. ([[…schmid|Schmid]] 7:15)
+- **1.5M-line solo codebase:** a CI check caps AGENTS.md at 21 lines. Architecture lives in 100+ decision records the agent looks up when needed. ([[…dodds|Dodds]] 29:51)
+- Against: **industrial quoting and video editing:** the systems that work still use fixed small steps and explicit domain rules, because models miss rules nobody wrote down. ([[…mahdid|Mahdid]] 31:31)
 
 See also: An agent is just a loop
 ```
 
 | part | shape | rule |
 |---|---|---|
-| **topic** (`#`, one file) | a **standard concept name** in the channel's field, 1–3 words in title case, then a 2–3 sentence intro | The term a textbook chapter or wiki page would use, so it clicks without thought: "Verification", "Agent Harness", "Inference Cost". No wordplay, questions, claims, invented phrases or "X and Y" pairs ("The harness", "Cost and speed", "People" all fail). It answers **one question** a reader would bring ("how do I know agent work is right?"); no count limits |
+| **topic** (`#`, one file) | a **standard concept name** in the channel's field, 1–3 words in title case, then an intro: the reader's question in **bold**, then a one-sentence answer | The term a textbook chapter or wiki page would use, so it clicks without thought: "Verification", "Agent Harness", "Inference Cost". No wordplay, questions, claims, invented phrases or "X and Y" pairs ("The harness", "Cost and speed", "People" all fail). It answers **one question** a reader would bring ("how do I know agent work is right?"); no count limits |
 | **idea** (`##`) | a short post; its title is the **claim**, ≤ 8 words, striking enough to click | can a talk be **for or against** it? ("Memory" fails, "Offline dreaming memory" is a label; "Agents should learn while they sleep" passes) |
-| idea paragraph | the post's lede, 2–4 sentences: the problem, the claim, how it works | a newcomer understands the idea from this alone; no examples, numbers or speakers (those are the points) |
-| point (`- `) | how one talk contributes: **situation → what was done or argued → how it went**, in 1–2 plain sentences + reference | **one point per talk per idea**, merging everything that serves the same argument; a second point only for something unrelated. Lead with the situation (the company, product or setting), never the speaker's name (it's in the reference). The outcome stays implicit in the sentence: no "Result:" label, no "not measured" |
+| idea paragraph | the post's lede: the claim as one **bold** sentence, then 1–2 sentences on how it works | a newcomer understands the idea from this alone; no examples, numbers or speakers (those are the points) |
+| point (`- `) | how one talk contributes: **situation → what was done or argued → how it went**, as `**<setting>:** finding.` in 1–2 short sentences + reference | **one point per talk per idea**, merging everything that serves the same argument; a second point only for something unrelated. The bold tag is the situation (the company, product or setting), never the speaker's name; one finding per sentence, numbers kept (it's in the reference). The outcome stays implicit in the sentence: no "Result:" label, no "not measured" |
 | `- Against:` | a point that pushes back on the idea, same shape | always its own point |
 | `See also:` | other idea names, ` · `-separated | optional |
 
@@ -59,7 +58,7 @@ See also: An agent is just a loop
 - **An idea can start from one talk**, with one or two points. It grows when another talk adds a view.
 - **Same idea = same mechanism**, not the same subject. "Risk-scored lanes" and "isolated critic" are both review, different ideas.
 - **Idea names are stable** between full refreshes. A full refresh reclusters from the points: ideas split, merge and get new titles freely (no 1:1 with the old ones), and every brief's `ideas:` is reset.
-- Plain words, no undefined jargon. Write for someone who hasn't seen the talk.
+- Plain words, no undefined jargon. Write for someone who hasn't seen the talk, and who skims: see **Write for an ADHD reader** in SKILL.md.
 - Not stored: status, counts, dates. The site derives them from the points.
 
 ## <channel>/index.md (generated)
