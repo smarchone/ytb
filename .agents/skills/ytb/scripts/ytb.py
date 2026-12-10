@@ -371,10 +371,13 @@ main.wiki-page{max-width:1160px;padding-top:28px}
 .rt{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.07em;margin:22px 0 4px}
 .ri{margin:8px 0 14px}.rh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.rh a.ei{font-size:17px;font-weight:600;color:var(--head)}.rh a.ei:hover{color:var(--accent);text-decoration:none}
 .rh .tag{margin:0}.ri p.rd{margin:6px 0 0;color:var(--dim);font-size:15px;line-height:1.6}.ri ul.claims2{margin:4px 0 0}
-ul.claims2{list-style:none;margin:26px 0 0;padding:0}
-ul.claims2 li{position:relative;padding:6px 0 6px 16px;font-size:15.5px;line-height:1.6;color:var(--fg)}
-ul.claims2 li::before{content:'';position:absolute;left:2px;top:16px;width:5px;height:5px;border-radius:50%;background:var(--faint)}
-ul.claims2 li.ten{color:var(--dim)}ul.claims2 li.ten::before{background:var(--warn)}ul.claims2 li.ten>b{color:var(--warn);font-weight:600}
+ul.claims2{list-style:none;margin:0;padding:0;max-width:68ch}
+ul.claims2 li{position:relative;padding:0 0 0 16px;margin:0 0 14px;font-size:15.5px;line-height:1.65;color:var(--fg)}
+ul.claims2 li::before{content:'';position:absolute;left:1px;top:11px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+ul.claims2.ten li{color:var(--dim)}ul.claims2.ten li::before{background:var(--warn)}.asec.con h2{color:var(--warn)}
+ul.claims2 li .by{opacity:.35;transition:opacity .15s}ul.claims2 li:hover .by{opacity:1}
+.asec.vids a.row{grid-template-columns:64px 1fr;gap:12px;padding:6px 0;border:0}.asec.vids .f{font-size:14px;font-weight:500}.asec.vids .m{font-size:12.5px}
+.see{margin-top:22px}
 ul.claims2 .by{white-space:nowrap;font-size:13px;color:var(--faint);margin-left:4px}
 span.by a.eb{color:var(--faint);margin-left:2px}span.by a.eb:hover,span.by a.eb.cur{color:var(--accent);text-decoration:none}
 
@@ -428,19 +431,18 @@ ul.evl li::before{content:'';position:absolute;left:2px;top:14px;width:5px;heigh
 ul.evl li.ten{color:var(--dim)}ul.evl li.ten::before{background:var(--warn)}ul.evl li.ten b{color:var(--warn);font-weight:600;margin-right:2px}
 .asec.rc{margin:34px 0 0}
 ul.evl a.eb{color:var(--faint);margin-left:2px}ul.evl a.eb:hover,ul.evl a.eb.cur{color:var(--accent);text-decoration:none}
-.plead{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:center;margin:26px 0 18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg)}
-.plead:hover,.pc:hover{text-decoration:none;border-color:var(--accent)}.plead:hover h2,.pc:hover h3{color:var(--accent)}
-.pcol{display:grid;gap:4px;border-radius:9px;overflow:hidden;aspect-ratio:16/9}.pcol.n2,.pcol.n4{grid-template-columns:1fr 1fr}.pcol.n3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.pcol.n3 img:first-child{grid-row:span 2}.pcol.n4{grid-template-rows:1fr 1fr}
-.pcol img{width:100%;height:100%;object-fit:cover;display:block;background:var(--line)}
-.pkick{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:6px}
-.plead h2{font-size:23px;line-height:1.25;letter-spacing:-.015em;margin:0 0 10px;color:var(--head)}.plead p{margin:0 0 14px;color:var(--dim);font-size:14.5px;line-height:1.6}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.pc{display:flex;flex-direction:column;padding:16px 16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
-.pc h3{font-size:17px;line-height:1.3;letter-spacing:-.01em;margin:0 0 8px;color:var(--head);font-weight:600}.pc p{margin:0 0 14px;color:var(--dim);font-size:14px;line-height:1.55;flex:1}
-.pmeta{display:flex;align-items:center;gap:10px;font:12px var(--mono);color:var(--faint)}
-.pfaces{display:flex;align-items:center}.pfaces img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--card);margin-left:-8px;background:var(--line)}.pfaces img:first-child{margin-left:0}
-.pcon{color:var(--warn);background:var(--warn-soft);padding:1px 7px;border-radius:5px}
-@media (max-width:700px){.plead{grid-template-columns:1fr}}
+.tkick{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0 0 6px}
+.posts{margin:26px 0 0 22px;max-width:640px;display:grid;grid-template-columns:1fr;gap:6px}
+a.post{position:relative;display:grid;grid-template-columns:2.7rem minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px 14px;color:var(--fg)}
+a.post:hover{text-decoration:none}
+.pno{font:700 32px/.85 var(--sans);text-align:right;padding-top:2px;letter-spacing:-.04em;color:var(--line);pointer-events:none;transform-origin:right center;transition:transform .22s cubic-bezier(.2,.8,.3,1.4),color .18s}
+a.post:hover .pno{color:var(--accent);opacity:.55;transform:scale(1.3)}
+@media (prefers-reduced-motion:reduce){.pno{transition:color .18s}a.post:hover .pno{transform:none}}
+a.post h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;position:relative;font-size:17.5px;line-height:1.3;letter-spacing:-.015em;margin:0 0 7px;color:var(--head);font-weight:650}a.post:hover h3{color:var(--accent)}
+a.post p{position:relative;margin:0 0 12px;color:var(--dim);font-size:14.5px;line-height:1.6}
+.pbody{min-width:0}.pmeta{flex:none;display:inline-flex;align-items:center;gap:6px;font:400 11.5px var(--mono);letter-spacing:0;color:var(--faint);white-space:nowrap}
+.dots{display:inline-flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.75}
+@media (max-width:760px){.posts{grid-template-columns:1fr}.posts{margin-left:0}a.post{grid-template-columns:2.4rem minmax(0,1fr);gap:10px}.pno{font-size:24px}}
 ul.tlist{list-style:none;padding:0;margin:0}
 ul.tlist li{padding:18px 0;border-bottom:1px solid var(--line)}ul.tlist li>a.th{font-size:17px;font-weight:600;color:var(--head)}ul.tlist li>a.th:hover{color:var(--accent);text-decoration:none}
 ul.tlist .stats{font:12px var(--mono);color:var(--faint);margin:3px 0 0}ul.tlist .stats .tw{color:var(--warn)}
@@ -838,42 +840,31 @@ def hook(s: str) -> str:
     return s[:m.start()] if m else s
 
 
-def faces(vids: list[str], n: int = 4) -> str:
-    return "".join(f"<img loading=lazy alt='' src='https://i.ytimg.com/vi/{esc(v)}/mqdefault.jpg'>" for v in vids[:n])
-
-
 def render_topic(t: dict, briefs: dict) -> str:
-    """A blog index: the post most talks argue leads with a thumbnail collage; the rest are cards."""
-    def meta(i, vids):
-        against = any(c["kind"] == "ten" for c in i["claims"])
-        return (f"<div class=pmeta><span class=pfaces>{faces(vids)}</span><span>{plural(len(vids), 'talk')}</span>"
-                + ("<span class=pcon>contested</span>" if against else "") + "</div>")
-    posts = [(i, [v for v in talks_of(i) if briefs.get(v, {}).get("path")]) for i in t["items"]]
-    lead = max(posts, key=lambda p: len(p[1])) if posts else None
-    cards = []
-    for i, vids in posts:
-        if i is lead[0]:
-            continue
-        cards.append(f"<a class=pc href='#{anchor(i['head'])}'><h3>{inline(i['head'])}</h3>"
-                     f"<p>{inline(hook(i['def']))}</p>{meta(i, vids)}</a>")
-    hero = ""
-    if lead:
-        i, vids = lead
-        hero = (f"<a class=plead href='#{anchor(i['head'])}'><div class='pcol n{min(len(vids), 4)}'>{faces(vids)}</div>"
-                f"<div><div class=pkick>Most argued</div><h2>{inline(i['head'])}</h2><p>{inline(i['def'])}</p>{meta(i, vids)}</div></a>")
-    return (f"<section class=view id='{tslug(t['name'])}'>"
+    """A blog index: numbered posts, each a claim title, its hook, talk dots and a contested pill."""
+    rows, alltalks = [], set()
+    for k, i in enumerate(t["items"], 1):
+        vids = [v for v in talks_of(i) if briefs.get(v, {}).get("path")]
+        alltalks.update(vids)
+        n = len(vids)
+        dots = "<span class=dots title='" + plural(n, "talk") + "'>" + "<i></i>" * min(n, 9) + "</span>"
+        rows.append(f"<a class=post href='#{anchor(i['head'])}'><span class=pno>{k:02d}</span><div class=pbody><h3><span>{inline(i['head'])}</span><span class=pmeta>{dots}{plural(n, 'talk')}</span></h3>"
+                    f"<p>{inline(hook(i['def']))}</p></div></a>")
+    kick = f"{plural(len(t['items']), 'post')} · {plural(len(alltalks), 'talk')}"
+    return (f"<section class=view id='{tslug(t['name'])}'><div class=tkick>{kick}</div>"
             f"<h1 class=vh>{esc(t['name'])}</h1>"
             + (f"<p class=why>{inline(t['stance'])}</p>" if t["stance"] else "")
-            + hero + f"<div class=pgrid>{''.join(cards)}</div></section>")
+            + f"<div class=posts>{''.join(rows)}</div></section>")
 
 
 def render_article(t: dict, i: dict, briefs: dict, brain: dict) -> str:
     n = len(talks_of(i))
     rows = [video_row(v, briefs) for v in sorted((v for v in talks_of(i) if briefs.get(v, {}).get("path")),
                                                    key=lambda v: (briefs[v]["published"], v), reverse=True)]
-    lis = "".join(f"<li class='{'ten' if c['kind'] == 'ten' else ''}'>"
-                  + ("<b>Against:</b> " if c["kind"] == "ten" else "")
-                  + inline(c["text"]) + " " + who_chip(c, briefs) + "</li>" for c in i["claims"])
+    def lis(kind):
+        return "".join(f"<li>{inline(c['text'][:1].upper() + c['text'][1:])} {who_chip(c, briefs)}</li>"
+                       for c in i["claims"] if c["kind"] == kind)
+    pro, con = lis("for"), lis("ten")
     see = []
     for x in i["see"]:
         j = find_idea(brain, x.split("›")[-1].strip())
@@ -882,8 +873,9 @@ def render_article(t: dict, i: dict, briefs: dict, brain: dict) -> str:
             f"<div class=crumb><a href='#{tslug(t['name'])}'>{esc(t['name'])}</a> · {plural(n, 'talk')}</div>"
             f"<h1 class=vh>{inline(i['head'])}</h1>"
             + (f"<p class=why>{inline(i['def'])}</p>" if i["def"] else "")
-            + (f"<ul class=claims2>{lis}</ul>" if lis else "")
-            + (f"<section class='asec rc'><h2>Videos · {len(rows)}</h2><div class=rows>{''.join(rows)}</div></section>" if rows else "")
+            + (f"<section class=asec><h2>Points</h2><ul class=claims2>{pro}</ul></section>" if pro else "")
+            + (f"<section class='asec con'><h2>Pushback</h2><ul class='claims2 ten'>{con}</ul></section>" if con else "")
+            + (f"<section class='asec rc vids'><h2>Videos · {len(rows)}</h2><div class=rows>{''.join(rows)}</div></section>" if rows else "")
             + (f"<p class=see>See also: {' · '.join(see)}</p>" if see else "")
             + "</article>")
 
