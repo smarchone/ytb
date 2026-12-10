@@ -1,8 +1,8 @@
 # Brain format (per channel)
 
 The brain is what the channel has said so far: **topic › idea › points**. It is written to be read
-as plain markdown (Obsidian or any editor) and renders to the site. The delta, what each refresh
-added, lives in `runs/`, one file per refresh, in the same terms.
+as plain markdown (Obsidian or any editor) and renders to the site, where
+each topic reads as a blog of short posts.
 
 ```
 video ──1:n── point ──n:1── idea ──n:1── topic        video ↔ idea is many-to-many, through points
@@ -69,38 +69,4 @@ then every topic with its intro and every idea with its full description and bri
 whole brain in one file, for reading in one go and for placing new claims. **Never edit it**; edit
 the topic files. Topics are ordered by how many points they hold.
 
-## <channel>/runs/<date>.md (the delta, generated)
-
-`ytb.py delta <slug>` writes it by diffing the topic files against the last commit: the brain's
-additions, in the brain's own shape. Never write it by hand; it can only say what the topic files
-show. The site shows runs newest first as Latest.
-
-```md
-## 2026-12-09 · 3 new briefs
-
-briefs: [[<brief>|Schmid]] · [[<brief>|Poehnelt]] · [[<brief>|Mathur]]
-
-summary:
-- <2-4 bullets by the agent: what this run changed in the brain>
-
-### Agent harness design
-
-#### Throwaway migration skill · new idea
-<the idea's description, copied from its topic file>
-
-- <the new point, exactly as in the topic file> ([[<brief>|Poehnelt]] 14:34)
-
-#### Less scaffolding for stronger models · +1 brief, now 5
-- <the new point> ([[<brief>|Schmid]] 7:15)
-```
-
-- **briefs:** the briefs added since the last commit, plus any brief cited for the first time.
-- **summary:** the one hand-written part. The script leaves a `TODO` bullet; the agent replaces it
-  with 2–4 plain bullets, one per change in understanding (a new idea, a first measured result,
-  pushback), drawn only from the points below. `render` warns while it says TODO. The site's Latest
-  view shows only the briefs and the summary; the points stay in the file.
-- **Per idea**, a label: `new idea` (with its description), `pushback` (a new `Against:` point), or
-  `+N briefs, now M`. Inside a topic: new ideas first, then pushback, then joins.
-- A point counts as new when its reference (brief + moment) wasn't under that idea before, so
-  rewording an existing point doesn't show up as news.
-- The channel stance lives in `channel.md` as `stance:`; update it only when it no longer holds.
+The channel stance lives in `channel.md` as `stance:`; update it only when it no longer holds.
