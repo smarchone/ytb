@@ -25,7 +25,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 ### Agents should write code, not tool calls
 **Let the agent write a short program against typed tools instead of calling them one at a time.** Code is easier to inspect, constrain and improve than a stream of single calls. _(2 briefs)_
 
-### Good tools grow out of friction
+### Script the friction the agent keeps hitting
 **When the agent hits the same friction twice, have it script the fix.** Exploring a site or API step by step every time is slow and unpredictable. Start with the simplest script, and grow it into a shared tool only when it keeps paying off. _(1 brief)_
 
 ### Migrations deserve disposable skills
@@ -83,7 +83,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 ### The sandbox never sees the keys
 **Keep every secret out of the agent's sandbox; a proxy outside adds credentials to approved calls.** Agents run their own code, read files and can be prompted to print their environment, so any credential inside will eventually leak. The harness holds the secrets; the sandbox only runs commands. _(2 briefs)_
 
-### Fork the world, not just the code
+### Give each agent a branch of everything
 **Give each agent a cheap copy-on-write branch of everything it touches, not just the code.** Agents do best trying several fixes against reality, but reality is production. Branches make experiments realistic, and the winners merge back. _(1 brief)_
 
 ## Inference Cost

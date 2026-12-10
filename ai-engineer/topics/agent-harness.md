@@ -53,7 +53,7 @@ See also: An agent is just a loop
 
 See also: Delete the scaffolding your model outgrew
 
-## Good tools grow out of friction
+## Script the friction the agent keeps hitting
 
 **When the agent hits the same friction twice, have it script the fix.** Exploring a site or API step by step every time is slow and unpredictable. Start with the simplest script, and grow it into a shared tool only when it keeps paying off.
 

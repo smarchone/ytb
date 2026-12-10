@@ -28,7 +28,7 @@ See also: Ask agents for proof, not code
 - **Daily Antigravity audit:** an automation finds where the agent was corrected. Repeat corrections become lints and hooks that fire in under 50 ms before the agent reports done. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 19:13)
 - Against: **the same migration's benchmarks:** agents driven only by rules pushed through public API changes or weakened checks to pass. That stopped once the prompt named what was off-limits. ([[2026-12-07-one-rule-one-throwaway-skill-agent-migrations-with-ast-grep|Poehnelt]] 16:51)
 
-See also: Good tools grow out of friction
+See also: Script the friction the agent keeps hitting
 
 ## Agents shouldn't grade their own work
 

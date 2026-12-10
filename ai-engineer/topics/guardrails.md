@@ -65,7 +65,7 @@ See also: The sandbox never sees the keys
 
 See also: Make the worst case small
 
-## Fork the world, not just the code
+## Give each agent a branch of everything
 
 **Give each agent a cheap copy-on-write branch of everything it touches, not just the code.** Agents do best trying several fixes against reality, but reality is production. Branches make experiments realistic, and the winners merge back.
 
