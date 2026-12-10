@@ -272,8 +272,7 @@ header.ch{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:
 header.ch h1{font-size:22px;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 header.ch h1 .stats{font-weight:400;letter-spacing:0}header.ch .home{display:inline-flex;align-self:center;margin-right:-2px}header.ch .home:hover{filter:brightness(1.1)}
 header.ch h1 a.yt{color:var(--head)}header.ch h1 a.yt:hover{text-decoration:none;color:var(--accent)}
-header.ch .ext{font-size:14px;font-weight:400;color:var(--faint);margin-left:5px;vertical-align:2px}
-header.ch h1 a.yt:hover .ext{color:var(--accent)}
+header.ch .ext{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:-8px;border-radius:6px;font-size:15px;font-weight:600;color:var(--accent);background:var(--accent-soft);vertical-align:3px;transition:background .12s,color .12s}header.ch .ext:hover{color:var(--bg);background:var(--accent);text-decoration:none}
 header.ch .back{margin-left:auto;font:400 13px var(--mono);color:var(--dim)}header.ch .back:hover{color:var(--head)}
 header.ch .lede{font-size:15px;line-height:1.5;color:var(--dim);margin:0;max-width:78ch}
 .stats{font:13px var(--mono);color:var(--faint);margin:0}
@@ -1008,8 +1007,8 @@ def cmd_render(a) -> None:
         stats = f"{n_ideas} ideas · {n_vid} videos" + (f" · updated {esc(updated)}" if updated else "")
 
         home = LOGO.replace("width='34' height='34'", "width='26' height='26'")
-        head_html = (f"<header class=ch><h1><a class=home href='index.html' aria-label='YTB home' title='YTB home'>{home}</a><a class=yt href='{esc(meta.get('url', ''))}' target=_blank rel=noopener "
-                     f"title='Open the channel on YouTube'>{esc(name)}<span class=ext aria-hidden=true>↗</span></a>"
+        head_html = (f"<header class=ch><h1><a class=home href='index.html' aria-label='YTB home' title='YTB home'>{home}</a><a class=yt href='{esc(slug)}.html'>{esc(name)}</a>"
+                     f"<a class=ext href='{esc(meta.get('url', ''))}' target=_blank rel=noopener title='Open the channel on YouTube' aria-label='Open the channel on YouTube'>↗</a>"
                      f"{f'<span class=stats>updated {esc(updated)}</span>' if updated else ''}<a class=back href='index.html' aria-label='All channels'>←<span class=bt> All channels</span></a></h1>"
                      f"<p class=lede>{inline(lede)}</p></header>")
         brief_dir = docs / slug
