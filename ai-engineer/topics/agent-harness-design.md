@@ -17,6 +17,9 @@ Agent harnesses grew special tools, long prompts and step-by-step instructions t
 - Fivetran keeps data stacks for agents simple and defined in code on standard parts, so they improve as models do and agents can maintain them. ([[2026-12-05-the-new-job-of-the-data-team-is-providing-context-to-ai-geor|Fraser]] 26:35)
 - Against: in industrial quoting and video-editing deployments, the systems that work still use fixed small steps, explicit domain rules and specialized tools, because models miss rules nobody wrote down; quoting went from months to under a day that way. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 31:31)
 - Running five to ten Antigravity agents at once at Google DeepMind, prompts moved from file-by-file edit steps to context plus a definition of good (checks to run, evidence to show), and recurring retros drop limits written for older models. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 14:59)
+- Running a software factory for a game, each model generation's build grows slightly too big for it and turns into "trash mountain" the next must burn down, so the factory is rebuilt about every two months; scaffolding meant to make models smarter loses to the bitter lesson. ([[2026-11-24-software-factories-escape-from-trash-mountain-steve-yegge-ga|Yegge]] 2:06)
+- Formalizing Fermat's Last Theorem at Anthropic, a thousand agents got only Git and a database; the lead agent built its own coordination tables unprompted within minutes, and stronger models kept smaller, more useful memory when told only that a directory exists. ([[2026-11-25-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-m|Martin]] 2:53)
+- At Diffusion, software factories that needed a hand-built contraption and huge token spend on the Claude 4 models get simpler with each release: shorter skills, more general harnesses. ([[2026-11-26-stop-building-software-factories-justin-mccarthy-diffusion|McCarthy]] 8:44)
 
 See also: A harness is a small loop
 
@@ -81,5 +84,6 @@ See also: Turn repeated feedback into checks
 In an agent, a new tool or skill doesn't stay in its lane: an eager description or a pile of extra tools changes how the model handles unrelated requests. The idea is to guard every harness change with evals that run real sessions and assert what should happen, such as which skill loaded, which tool ran and whether approval was asked.
 
 - With many people adding tools and skills to Vercel's company agent, a new skill or 50 more tools could quietly break existing flows, so every change passes unit tests, per-flow evals and a simulated Slack on each PR preview. ([[2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-owen-kephar|Kephart]] 19:56)
+- In a Workday prototype where typed queries open action cards, every new card must pass a collision eval before merge so it can't steal another card's intents, and requests no card owns fall through to chat; seven cards plus chat scored 96%. ([[2026-11-28-autocomplete-for-actions-system-one-from-the-ui-to-the-db-sc|Roberts]] 8:06)
 
 See also: Improve the harness, not the weights

@@ -28,6 +28,7 @@ Agents will make mistakes; the question is how much one can break. The idea is t
 - In Anthropic's trust design, credentials and networks are kept separate so every agent can be stopped at once without losing state, keys revoked, and a tighter limit pushed to all running agents. ([[2026-12-06-machine-trust-cj-avilla-anthropic|Avilla]] 23:16)
 - During Netflix's rollout, limiting which connectors each role could use kept early conflicts down, as a fence to relax later rather than a fix. ([[2026-11-30-scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh|Shrivastava]] 9:11)
 - Running 30–50 agents on one machine caused port clashes, memory crashes and noisy measurements at Factory, so each worker gets its own cloud sandbox. ([[2026-12-04-stop-prompting-start-delegating-ross-cefalu-dex-horthy-facto|Cefalu & Horthy]] 52:30)
+- At Amp, changes ship constantly in tiny steps: logging first, then a small push the agent watches for an hour, or a shadow system that compares results case by case. ([[2026-11-25-how-21-people-built-a-100m-agent-company-quinn-slack-amp|Slack]] 7:28)
 
 See also: Secrets stay outside the sandbox
 

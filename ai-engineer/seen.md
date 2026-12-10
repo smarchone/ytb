@@ -25,3 +25,15 @@ Every video triaged for this channel. Written by ytb.py; one line each.
 - 8y9S9nh60zQ · fetched · 2026-12-10 · AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind
 - GURwzKssTnk · fetched · 2026-12-10 · AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind
 - 8ySD9XA19_Y · fetched · 2026-12-10 · Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel
+- 438fSpJ-FjE · fetched · 2026-12-10 · Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley
+- 5hhlNHRVxB4 · fetched · 2026-12-10 · Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday
+- DQwcuXgAIA0 · fetched · 2026-12-10 · Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo
+- K5_ST-kMrvY · fetched · 2026-12-10 · Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean
+- cYcYfM9Mvwo · fetched · 2026-12-10 · Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare
+- bFcob2p6u3A · fetched · 2026-12-10 · Execution Is Free. How Ambitious Are You? — Jason Liu, OpenAI
+- 1S4hx3wgvBE · fetched · 2026-12-10 · Stop Building Software Factories — Justin McCarthy, Diffusion
+- wrfbI5eyLAI · fetched · 2026-12-10 · 1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic
+- Xyb1Bn_L2U4 · fetched · 2026-12-10 · How 21 People Built a $100M+ Agent Company — Quinn Slack, Amp
+- TvsF67C2F54 · fetched · 2026-12-10 · How to Ship Millions of Lines of Agent-Written Code — Jarred Sumner, Anthropic
+- SRhXgeNluIk · fetched · 2026-12-10 · Software Factories: Escape from Trash Mountain — Steve Yegge, Gas Town
+- -NFMsM2y0Vk · fetched · 2026-12-10 · 12 Rules for a Software Factory That Doesn't Ship Slop — Dex Horthy, Factory

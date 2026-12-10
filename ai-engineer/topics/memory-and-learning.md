@@ -15,6 +15,8 @@ An agent that only remembers its current conversation repeats its mistakes. The 
 - At Monaco, real events like a booked meeting or a closed deal trigger candidate lessons, which are ranked and periodically promoted into shared sales memory. ([[2026-12-01-building-world-class-gtm-into-an-agent-mihail-eric-monaco|Eric]] 12:19)
 - In the solo codebase, agents report what was painful after every deploy; scheduled agents then group the reports and fix the workflow overnight. ([[2026-12-02-closing-the-agentic-loop-kent-c-dodds|Dodds]] 55:35)
 - At Databricks, an offline agent consolidates notes into shared memory while each agent proposes new memories on its own branch, and only what generalizes is merged back. ([[2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrastruct|Mathur]] 8:46)
+- At Anthropic, a dreaming pass over transcripts and notes fixed a misplaced landmark in a Pokémon agent's memory that had trapped it at the same spot, and more dreaming tokens built a wiki that, with search, beat search alone on a company's documents. ([[2026-11-25-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-m|Martin]] 13:44)
+- In a software factory, agents write every ruling into append-only records and never delete any, so the notes grow into a garbage dump another model has to prune. ([[2026-11-24-software-factories-escape-from-trash-mountain-steve-yegge-ga|Yegge]] 10:28)
 
 ## Governed org memory
 

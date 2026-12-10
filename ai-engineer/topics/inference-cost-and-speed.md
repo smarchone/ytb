@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 # Inference cost and speed
 
@@ -15,6 +15,9 @@ Most steps in an agent's work are simple, and sending them all to the largest mo
 - For email routing, UiPath used a frontier model offline to refine the categories, then ran production on the small model alone. ([[2026-12-02-your-automation-is-overthinking-it-chibi-vikram-kevin-bernst|Vikram & Bernstein]] 13:08)
 - Processing private-equity archives, Soal Labs runs cheap deterministic tools before any LLM: exact hashing alone removes 25–35% of files and near-duplicate detection another 25–40%. ([[2026-12-03-from-filesystems-to-databases-joe-zein-soal-labs|Zein]] 11:36)
 - At Baseten, routing comes before any other optimization: a router that reads a cheap model's internal activations to predict task difficulty cut cost 72% with under a point of quality lost. ([[2026-12-06-inference-engineering-for-coding-agents-philip-kiely-baseten|Kiely]] 10:48)
+- At Glean, most AI steps (intent classification, expert routing, ranking, citation checks) pick from known options, so they moved to a decision model: ~8x lower latency on routing, follow-up suggestions on time in 99.2% of cases vs ~90% with no invalid outputs, and security recall from 31.5% to 90.2%; free-form output still goes to an LLM. ([[2026-11-27-stop-paying-llm-prices-for-yes-or-no-answers-chinmay-goyal-g|Goyal]] 14:46)
+- Cloudflare trained its own small System 1 models for tool pruning, value extraction and log reading; in a demo the agent reached the same answer with one LLM call instead of six, 94% fewer LLM tokens and about half the time. ([[2026-11-27-why-cloudflare-became-a-neolab-michelle-chen-cloudflare|Chen]] 14:44)
+- At ZoomInfo, a cheap judge decides alone when it is confident and hands the uncertain middle to an LLM judge; it was confident on about 7 of 10 steps and caught 74 of 82 bad accepts there. ([[2026-11-28-your-llm-judge-is-hallucinating-too-brian-kennedy-zoominfo|Kennedy]] 7:59)
 
 See also: Measure cost per finished task
 
@@ -33,6 +36,8 @@ Faster inference is usually treated as a convenience. The idea is that a large e
 - With coding-agent turns at one to two minutes (people switch tasks after about 10 seconds), Gimlet Labs pursues much faster inference; in a demo, a fast inline agent blocked an exploit that a slower one caught only after the app was taken over. ([[2026-12-03-what-will-you-build-when-ai-is-10x-faster-natalie-serrino-gi|Serrino]] 14:00)
 - Because faster tokens cost more energy per token, Gimlet splits a model across different chip types to get both speed and volume from the same power. ([[2026-12-03-what-will-you-build-when-ai-is-10x-faster-natalie-serrino-gi|Serrino]] 8:04)
 - In one measured agent turn, inference took 80% of the time and tool calls 18%; making inference 10x faster leaves tool calls at 67% of the wait. ([[2026-12-03-what-will-you-build-when-ai-is-10x-faster-natalie-serrino-gi|Serrino]] 10:52)
+- In a Workday prototype, a decision model fast and cheap enough to run on every keystroke (~20 ms, about $20 per million judgments) predicts the action rather than the sentence and opens the right card, like time off or a payslip, as the user types. ([[2026-11-28-autocomplete-for-actions-system-one-from-the-ui-to-the-db-sc|Roberts]] 7:10)
+- Cloudflare's early bet on small models at the edge failed as models grew to trillions of parameters, but millisecond System 1 models make network latency matter again. ([[2026-11-27-why-cloudflare-became-a-neolab-michelle-chen-cloudflare|Chen]] 9:26)
 
 ## Optimize the system before kernels
 

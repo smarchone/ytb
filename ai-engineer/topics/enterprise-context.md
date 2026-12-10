@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 # Enterprise context
 
@@ -33,3 +33,11 @@ Two internal sources can both be correct and still give different answers, becau
 
 - At Netflix, tools disagreed because terms meant different things (what counts as "watched"), scopes overlapped and nobody owned the answer; owners now catch overlaps before shipping, both answers are shown with their source, and the asker's role decides at runtime. ([[2026-11-30-scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh|Shrivastava]] 12:45)
 - Netflix also reversed its routing to ask live systems before the analytics warehouse, since not all operational data reaches the warehouse. ([[2026-11-30-scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh|Shrivastava]] 23:30)
+
+## Ontology checks at tool steps
+
+LLMs are probabilistic, so on their own they will sometimes state things that aren't true. The idea is to wrap them in logic: agree on a shared ontology of the domain's terms and relations, then check each tool call against it, the shape of its input before it runs and the truth of its output after.
+
+- Teaching neurosymbolic agents at UC Berkeley, the loop is drawn as a data flow with hooks before and after each tool; there Pydantic checks form, SHACL shape, SPARQL queries on the knowledge graph truth, and SWRL rules policy, with terms borrowed from schema.org and FOAF rather than invented. ([[2026-11-29-ontologies-as-guardrails-for-agents-frank-coyle-uc-berkeley|Coyle]] 9:32)
+
+See also: Resolve source conflicts by authority
