@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 # Agent Memory
 
@@ -17,6 +17,7 @@ updated: 2026-12-10
 - **Databricks:** each agent proposes new memories on its own branch, and an offline agent merges back only what generalizes. ([[2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrastruct|Mathur]] 8:46)
 - **Anthropic's Pokémon agent:** a dreaming pass over transcripts fixed a misplaced landmark in memory that had trapped it at one spot. More dreaming tokens built a wiki that, with search, beat search alone on a company's documents. ([[2026-11-25-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-m|Martin]] 13:44)
 - **A software factory's records:** agents write every ruling into append-only records and never delete any. The notes grow into a garbage dump another model has to prune. ([[2026-11-24-software-factories-escape-from-trash-mountain-steve-yegge-ga|Yegge]] 10:28)
+- **Sonar's knowledge loop:** docs, specs, business decisions and lessons from past reviews and outages are collected, curated and fed to every agent. Coding agents get it right sooner, so PRs need fewer review rounds. ([[2026-12-10-building-a-safe-software-factory-andrew-finch-sonar|Finch]] 11:53)
 
 See also: Shared memory deserves code review
 

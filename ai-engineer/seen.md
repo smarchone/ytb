@@ -37,3 +37,7 @@ Every video triaged for this channel. Written by ytb.py; one line each.
 - TvsF67C2F54 · fetched · 2026-12-10 · How to Ship Millions of Lines of Agent-Written Code — Jarred Sumner, Anthropic
 - SRhXgeNluIk · fetched · 2026-12-10 · Software Factories: Escape from Trash Mountain — Steve Yegge, Gas Town
 - -NFMsM2y0Vk · fetched · 2026-12-10 · 12 Rules for a Software Factory That Doesn't Ship Slop — Dex Horthy, Factory
+- -ZQHi-OiED0 · fetched · 2026-12-12 · Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer
+- dhlpFrzDyoU · fetched · 2026-12-12 · Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro
+- 4P4T9fvAsmA · fetched · 2026-12-12 · What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa
+- c3Zw3I_aowU · fetched · 2026-12-12 · Building a Safe Software Factory — Andrew Finch, Sonar

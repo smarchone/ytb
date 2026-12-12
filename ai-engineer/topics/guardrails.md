@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 # Guardrails
 
@@ -24,6 +24,7 @@ See also: The harness, not the model, decides what runs
 - **Qodo merge risk:** each PR is scored on reach, behavioral complexity and potential damage, and unknown risk counts as high. Low risk merges automatically, medium goes to a reviewer, high also gets its spec and plan reviewed. ([[2026-12-04-should-this-merge-itamar-friedman-qodo|Friedman]] 6:36)
 - **1.5M-line solo codebase:** reversible changes merge on their own once CI passes. Anything touching auth, secrets, billing or destructive migrations waits for a person. ([[2026-12-02-closing-the-agentic-loop-kent-c-dodds|Dodds]] 40:42)
 - **Netflix rollout:** checks scale with the stakes, from reads, to writes that can be rolled back, to actions that can't be undone, like an org-wide email. ([[2026-11-30-scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh|Shrivastava]] 16:40)
+- **Sonar's merge gate:** each PR gets a low, medium or high risk score from its blast radius. Teams with strong gates auto-approve, even auto-merge, the low-risk ones and keep people for the risky ones. ([[2026-12-10-building-a-safe-software-factory-andrew-finch-sonar|Finch]] 8:28)
 
 See also: Make the worst case small
 

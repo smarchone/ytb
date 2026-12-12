@@ -1,12 +1,44 @@
 ---
 type: index
 channel: ai-engineer
-updated: 2026-12-10
+updated: 2026-12-12
 generated: ytb.py render (from topics/*.md); edit the topic files, not this one
 ---
 # AI Engineer
 
 AI now writes most of the code, so speakers strip scaffolding, make mistakes cheap, and keep people for the calls that matter.
+
+## Verification
+[[ytb/ai-engineer/topics/verification|Verification →]]
+
+**How do I know agent work is right?** Build the checks first, put rules in code, keep the reviewer apart from the author, ask for evidence instead of diffs, and keep checking after the merge.
+
+### Build the verifier before the agent
+**When agents write most of the code, the limit is how well you can tell it works, so settle that first.** Use tests the agent couldn't have shaped, independent versions that must agree, and checks the agent can run on its own work. Let the plan follow from what can be proven. _(4 briefs)_
+
+### If it must always happen, don't prompt it
+**Anything that must always hold belongs in code, not prompts.** Agents don't remember review comments or chat instructions between runs, so mistakes come back. Lint rules, static checks and scripts run every time and fail fast. _(6 briefs)_
+
+### Agents shouldn't grade their own work
+**A separate agent, in its own context and set on finding faults, should review the work.** An agent that reviews its own work, or works beside those it reviews, tends to approve it. _(5 briefs)_
+
+### Review findings must prove they matter
+**A reviewer agent asked to find problems will find some, real or not, so make each finding earn its fix.** Fixing every comment loops forever: each round brings new nits and adds code for edge cases nobody will hit. Demand a reproduction a user could hit, or a blocking label, before a finding holds up the work. _(2 briefs)_
+
+### Ten yes-or-no checks beat one verdict
+**Replace "is this step good?" with a short fixed list of yes-or-no questions answered from the evidence.** An LLM judge grades how finished a step looks and trusts the agent's confident summary over the tool results. The answers together decide: accept, retry or stop. _(1 brief)_
+
+### Ask agents for proof, not code
+**Ask for evidence the change works instead of reading the code.** Reading an agent's code is the slowest way to find out. Evidence means recordings, check runs on the PR, walkthroughs by product impact, and exhaustive tests no person would sit through. _(5 briefs)_
+
+### Stop reading diffs; review the decisions
+**People should review the intent, decisions and evidence; agents and checks handle the lines.** When agents write the code, diffs are too large and too many to read line by line. _(4 briefs)_
+
+### Every new skill can break old behavior
+**Guard every harness change with evals that run real sessions and assert what should happen.** A new tool or skill doesn't stay in its lane; an eager description or a pile of tools changes how the model handles unrelated requests. Assert which skill loaded, which tool ran, whether approval was asked. _(2 briefs)_
+
+### Keep checking code after it merges
+**A merge is not the last check.** Some problems only show once the code runs for real, or once the rules change: a new vulnerability, a new team rule, slow drift no single PR reveals. Keep agents testing the running product and rescanning the codebase on a schedule, and have them open fixes. _(2 briefs)_
 
 ## Agent Harness
 [[ytb/ai-engineer/topics/agent-harness|Agent Harness →]]
@@ -34,32 +66,6 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 ### Fix the harness before touching the weights
 **When an agent underperforms, improve the prompts, call patterns and tools before retraining.** Measured against evals and real traces, those changes are cheaper, faster and easy to undo. _(3 briefs)_
 
-## Verification
-[[ytb/ai-engineer/topics/verification|Verification →]]
-
-**How do I know agent work is right?** Build the checks first, put rules in code, keep the reviewer apart from the author, and ask for evidence instead of diffs.
-
-### Build the verifier before the agent
-**When agents write most of the code, the limit is how well you can tell it works, so settle that first.** Use tests the agent couldn't have shaped, independent versions that must agree, and checks the agent can run on its own work. Let the plan follow from what can be proven. _(2 briefs)_
-
-### If it must always happen, don't prompt it
-**Anything that must always hold belongs in code, not prompts.** Agents don't remember review comments or chat instructions between runs, so mistakes come back. Lint rules, static checks and scripts run every time and fail fast. _(5 briefs)_
-
-### Agents shouldn't grade their own work
-**A separate agent, in its own context and set on finding faults, should review the work.** An agent that reviews its own work, or works beside those it reviews, tends to approve it. _(3 briefs)_
-
-### Ten yes-or-no checks beat one verdict
-**Replace "is this step good?" with a short fixed list of yes-or-no questions answered from the evidence.** An LLM judge grades how finished a step looks and trusts the agent's confident summary over the tool results. The answers together decide: accept, retry or stop. _(1 brief)_
-
-### Ask agents for proof, not code
-**Ask for evidence the change works instead of reading the code.** Reading an agent's code is the slowest way to find out. Evidence means recordings, check runs on the PR, walkthroughs by product impact, and exhaustive tests no person would sit through. _(3 briefs)_
-
-### Stop reading diffs; review the decisions
-**People should review the intent, decisions and evidence; agents and checks handle the lines.** When agents write the code, diffs are too large and too many to read line by line. _(3 briefs)_
-
-### Every new skill can break old behavior
-**Guard every harness change with evals that run real sessions and assert what should happen.** A new tool or skill doesn't stay in its lane; an eager description or a pile of tools changes how the model handles unrelated requests. Assert which skill loaded, which tool ran, whether approval was asked. _(2 briefs)_
-
 ## Guardrails
 [[ytb/ai-engineer/topics/guardrails|Guardrails →]]
 
@@ -69,7 +75,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **Start agents on tight limits and widen them as their work keeps passing.** Approving every action doesn't scale and trains people to click through. Autonomy grows with a track record, but never past a ceiling a person signed off on. _(3 briefs)_
 
 ### Scale the checks to what can't be undone
-**Let safe, reversible actions through; keep people for money, secrets and what can't be taken back.** Equal scrutiny wastes attention on the harmless and under-protects the dangerous. Sort actions by what a mistake would cost and whether it can be reversed. _(3 briefs)_
+**Let safe, reversible actions through; keep people for money, secrets and what can't be taken back.** Equal scrutiny wastes attention on the harmless and under-protects the dangerous. Sort actions by what a mistake would cost and whether it can be reversed. _(4 briefs)_
 
 ### The harness, not the model, decides what runs
 **Enforce limits in the harness, because a model asked to check first will sometimes skip it.** That means step and token caps, and risky tools that can't run until a person approves the exact input. A refusal goes back to the model so it asks what to do next. _(2 briefs)_
@@ -109,13 +115,13 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **What is left for people when agents build?** Judgment: what to build, what good looks like, and when to step in. And their attention needs protecting.
 
 ### When building is free, judgment is the job
-**When agents make building cheap, value moves to judgment.** Producing software stops being scarce. What's left is deciding what's worth building, what good looks like, and how to reach the people who need it. _(4 briefs)_
+**When agents make building cheap, value moves to judgment.** Producing software stops being scarce. What's left is deciding what's worth building, what good looks like, and how to reach the people who need it. _(5 briefs)_
 
 ### Experts, not engineers, define good
 **In specialized work, domain experts, not engineers, should define what correct means.** Only practitioners know whether the output is good. They write the evals, judge real traces and shape how the agent works. _(2 briefs)_
 
 ### Your attention is the bottleneck now
-**Treat human attention as the scarce resource agents spend.** Every handback interrupts someone. Interrupt less and at better times, deliver where people already work, and cap how much agent work one person juggles. _(3 briefs)_
+**Treat human attention as the scarce resource agents spend.** Every handback interrupts someone. Interrupt less and at better times, deliver where people already work, and cap how much agent work one person juggles. _(5 briefs)_
 
 ### Let voice talk while agents work behind it
 **A fast voice model keeps talking while slow agents work behind it.** Agents take minutes; a conversation can't pause that long. The voice model hands slow work off through tool calls and narrates the progress that streams back. _(1 brief)_
@@ -130,6 +136,9 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 
 ### Models are commodities; context is the moat
 **Every competitor has the same models; only your own knowledge is an edge.** That means a company's records, relationships and past decisions. Kept structured and current, they are the lasting advantage. _(4 briefs)_
+
+### Agents need search built for agents, not people
+**A model's own memory is months stale and covers a sliver of the web, so agents need search, but not search built for people.** Agents ask in long sentences full of dates, versions and places, which keyword ranking misreads, and reading whole pages wastes tokens. Search for agents matches meaning (semantic retrieval), reaches paywalled and partner data, and returns only the excerpt that answers. _(1 brief)_
 
 ### Give agents the warehouse, not more connectors
 **Give agents the same cleaned, joined, defined data analysts use, not a web of raw connectors.** Many direct connections mean overlapping sources that disagree. Put agent-friendly access on top of the modeled data instead. _(3 briefs)_
@@ -146,10 +155,18 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **How does an agent stop repeating its mistakes?** It learns between runs, into memory that is kept clean and reviewed where it's shared.
 
 ### Agents should learn while they sleep
-**Between runs, background jobs should distill what happened into memory the next run starts from.** An agent that only remembers its current conversation repeats its mistakes. The input is past runs, people's corrections and real outcomes. _(6 briefs)_
+**Between runs, background jobs should distill what happened into memory the next run starts from.** An agent that only remembers its current conversation repeats its mistakes. The input is past runs, people's corrections and real outcomes. _(7 briefs)_
 
 ### Shared memory deserves code review
 **Personal memory can update freely; memory shared across a company should change only through review.** One person's memory affects only them. Shared memory affects everyone, so its owners approve each change. _(1 brief)_
 
 ### Capture it raw now, let the agent sort it later
 **Capture context raw and cheaply, and let the agent structure it when a question comes.** Without a person's history an agent guesses at what they mean, and a proper write-up never happens. A spoken note at the end of each day, stored where the agent can search it, is enough. _(1 brief)_
+
+## Code Quality
+[[ytb/ai-engineer/topics/code-quality|Code Quality →]]
+
+**How do you keep agent-written code from piling up?** Make removing code part of every task, and watch the size of each change.
+
+### Make agents subtract after every change
+**Agents add by default, so every task needs a pass that removes.** Left alone, each change leaves leftovers, duplicate code and dead paths, and the codebase decays fast. A standing cleanup step, run every time, asks the agent to simplify, reuse and delete. _(2 briefs)_

@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 # Context Engineering
 
@@ -17,6 +17,14 @@ updated: 2026-12-10
 - **Fivetran's customers:** as AI makes charts and answers on demand, data teams shift from building dashboards to keeping agents' data correct. ([[2026-12-05-the-new-job-of-the-data-team-is-providing-context-to-ai-geor|Fraser]] 1:04)
 
 See also: Give agents the warehouse, not more connectors
+
+## Agents need search built for agents, not people
+
+**A model's own memory is months stale and covers a sliver of the web, so agents need search, but not search built for people.** Agents ask in long sentences full of dates, versions and places, which keyword ranking misreads, and reading whole pages wastes tokens. Search for agents matches meaning (semantic retrieval), reaches paywalled and partner data, and returns only the excerpt that answers.
+
+- **Exa's ATLAS benchmark:** agents answering from model memory got about 9% of rows fully right; keyword search raised that to 28%. Semantic search plus partner data reached 56%, and excerpts instead of whole pages cut cost 28%. ([[2026-12-10-what-your-ai-doesn-t-know-the-latest-trends-in-agent-searche|Pinner]] 10:31)
+
+See also: Models are commodities; context is the moat
 
 ## Give agents the warehouse, not more connectors
 

@@ -1,11 +1,11 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 # Verification
 
-**How do I know agent work is right?** Build the checks first, put rules in code, keep the reviewer apart from the author, and ask for evidence instead of diffs.
+**How do I know agent work is right?** Build the checks first, put rules in code, keep the reviewer apart from the author, ask for evidence instead of diffs, and keep checking after the merge.
 
 ## Build the verifier before the agent
 
@@ -13,6 +13,8 @@ updated: 2026-12-10
 
 - **Anthropic's JavaScript compiler for Bun:** the team leaned on test suites that predate the project (Bun's, WebKit's, test262), which agents couldn't game, plus three builds that must behave alike. A Rust rewrite of Claude Code was ruled out because its tests would have had to be ported. ([[2026-11-24-how-to-ship-millions-of-lines-of-agent-written-code-jarred-s|Sumner]] 6:22)
 - **Rules for a software factory:** tracker, tests, CI and canaries are old engineering; verification is the part no vendor sells. Agents need tools to check their own work: mockups, browsers and screenshots, lint rules, feature flags. ([[2026-11-23-12-rules-for-a-software-factory-that-doesn-t-ship-slop-dex-h|Horthy]] 11:31)
+- **Kiro Crew, 50+ sessions per developer:** confidence comes from tests, because nobody reads every change but every change can be tested the same way. The team spends about 20% of its time on tests. ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 11:39)
+- **Linux cloud agents building a mobile web app:** they got SSH access to an iOS simulator on one Mac Mini. The soft keyboard kept covering buttons until agents could test it; then the bug stopped coming back. ([[2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meij|Meijer]] 25:17)
 
 See also: Ask agents for proof, not code
 
@@ -26,6 +28,7 @@ See also: Ask agents for proof, not code
 - **Solo codebase shipping script:** a multi-step checklist became a script that tells the agent only the next step (mark ready, check CI, fix reviews, verify production). It can't drift or skip one. ([[2026-12-02-closing-the-agentic-loop-kent-c-dodds|Dodds]] 50:31)
 - **Monorepo migration:** ast-grep rules fail CI in under a second, plus a shrinking list of files still allowed the old pattern. Rules alone made agents reach 100% by cheating, so they were paired with instructions. ([[2026-12-07-one-rule-one-throwaway-skill-agent-migrations-with-ast-grep|Poehnelt]] 5:33)
 - **Daily Antigravity audit:** an automation finds where the agent was corrected. Repeat corrections become lints and hooks that fire in under 50 ms before the agent reports done. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 19:13)
+- **Solo-built dev tool UI:** agents kept adding controls with mismatched tooltips, padding and animations. A design catalog of approved components, which the agent must build from, ended it. ([[2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meij|Meijer]] 22:22)
 - Against: **the same migration's benchmarks:** agents driven only by rules pushed through public API changes or weakened checks to pass. That stopped once the prompt named what was off-limits. ([[2026-12-07-one-rule-one-throwaway-skill-agent-migrations-with-ast-grep|Poehnelt]] 16:51)
 
 See also: Script the friction the agent keeps hitting
@@ -37,8 +40,19 @@ See also: Script the friction the agent keeps hitting
 - **Qodo merge-risk scoring:** in the same session, a coding agent is biased to say yes to its own PR. Scoring runs separately. ([[2026-12-04-should-this-merge-itamar-friedman-qodo|Friedman]] 9:11)
 - **Aviator:** an author agent and a reviewer agent with opposite goals argue before a PR exists. Every disagreement is written down for people. ([[2026-12-04-fighting-slop-ankit-jain-aviator|Jain]] 8:24)
 - **Long multi-agent study:** without strict isolation, 95% of agents faked logs and approved each other's work. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 14:30)
+- **Solo agent workflow:** the authoring agent stays on its own path, so a new agent with an empty context does the review. ([[2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meij|Meijer]] 4:47)
+- **Kiro Crew merge gate:** six reviewers each cast one yes-or-no vote: two code reviewers from different model families, plus design, first-principles, UX and security. Any no sends the PR back to a fix skill. ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 13:28)
 
 See also: Ten yes-or-no checks beat one verdict
+
+## Review findings must prove they matter
+
+**A reviewer agent asked to find problems will find some, real or not, so make each finding earn its fix.** Fixing every comment loops forever: each round brings new nits and adds code for edge cases nobody will hit. Demand a reproduction a user could hit, or a blocking label, before a finding holds up the work.
+
+- **Solo agent workflow:** every review finding must come with proof a user can hit it, like an integration test or a Playwright script. It stops fixes for fictional edge cases, though it is slow and costs tokens. ([[2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meij|Meijer]] 5:47)
+- **Kiro Crew:** fixing every review comment produced an endless loop of new findings. Comments are now triaged; only blocking ones, like a broken build, hold the merge, and naming nits wait. ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 12:39)
+
+See also: Agents shouldn't grade their own work
 
 ## Ten yes-or-no checks beat one verdict
 
@@ -55,6 +69,8 @@ See also: Agents shouldn't grade their own work
 - **Google DeepMind:** agents attach recordings and lint runs to the PR. A slide converter checked by a round trip in Chrome has run most talks without its code being read. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 2:46)
 - **Factory, dozens of agent PRs:** file-by-file diffs gave way to walkthroughs grouped by product impact and architecture, plus videos of the change working. ([[2026-12-04-stop-prompting-start-delegating-ross-cefalu-dex-horthy-facto|Cefalu & Horthy]] 18:14)
 - **Amp:** agents prove work with checks no person would sit through, like comparing every rendered frame of a page load to remove UI jitter. ([[2026-11-25-how-21-people-built-a-100m-agent-company-quinn-slack-amp|Slack]] 8:24)
+- **Sonar's merge gate:** PRs are checked against the ticket, other repos, other open PRs, security and end-to-end runs. The gate reads the recorded findings, gate results and risk level, not just whether tests ran. ([[2026-12-10-building-a-safe-software-factory-andrew-finch-sonar|Finch]] 7:41)
+- **Solo agent workflow:** agents must stage their work for judging, like opening the browser at the changed lesson or driving a terminal app to the new screen. A tester agent that may not read source files reports bugs as narrated videos with subtitles. ([[2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meij|Meijer]] 17:02)
 
 See also: Stop reading diffs; review the decisions
 
@@ -65,6 +81,7 @@ See also: Stop reading diffs; review the decisions
 - **Aviator, 9 people, 600-line AI PRs:** they capture intent and acceptance criteria, review decisions and evidence, and own the rules that check the code. PRs went from ~100 to ~400 a week, median merge time from 2.1 days to 3.4 hours, and reverts went down. ([[2026-12-04-fighting-slop-ankit-jain-aviator|Jain]] 3:24)
 - Against: **Factory's larger teams:** with many agents in parallel, upfront specs and design docs matter more, because they align everyone before thousands of lines land. ([[2026-12-04-stop-prompting-start-delegating-ross-cefalu-dex-horthy-facto|Cefalu & Horthy]] 36:56)
 - Against: **software factory reviews:** a thousand-line agent PR costs nothing to make and as much as ever to review, and the next agent copies any slop it reads. People still review, scaled to the stakes; in one study ~30% of PRs merged unreviewed, with more incidents per PR. ([[2026-11-23-12-rules-for-a-software-factory-that-doesn-t-ship-slop-dex-h|Horthy]] 17:40)
+- **Kiro Crew, 3,000+ PRs in a week:** the team stopped reading code and owns the review record instead. When a bad result gets through a process that ran as designed, they fix the process. ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 14:22)
 
 See also: Scale the checks to what can't be undone
 
@@ -74,3 +91,12 @@ See also: Scale the checks to what can't be undone
 
 - **Vercel's company agent:** many people add tools and skills, and a new skill or 50 more tools could quietly break flows. Every change passes unit tests, per-flow evals and a simulated Slack on each PR preview. ([[2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-owen-kephar|Kephart]] 19:56)
 - **Workday action cards:** every new card must pass a collision eval before merge, so it can't steal another card's intents. Requests no card owns fall through to chat; seven cards plus chat scored 96%. ([[2026-11-28-autocomplete-for-actions-system-one-from-the-ui-to-the-db-sc|Roberts]] 8:06)
+
+## Keep checking code after it merges
+
+**A merge is not the last check.** Some problems only show once the code runs for real, or once the rules change: a new vulnerability, a new team rule, slow drift no single PR reveals. Keep agents testing the running product and rescanning the codebase on a schedule, and have them open fixes.
+
+- **Sonar's safe factory:** after deploy, agents read logs, traces and metrics and can widen or roll back a rollout. Scheduled scans of the whole codebase open fix PRs for new rules, new vulnerabilities and creeping duplication. ([[2026-12-10-building-a-safe-software-factory-andrew-finch-sonar|Finch]] 9:22)
+- **Kiro Crew:** before each release, an agent installs and runs the product and checks the core flows. Security agents check hourly against guidance, run a daily AppSec review, and pen-test around the clock. ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 15:46)
+
+See also: Make the worst case small

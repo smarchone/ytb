@@ -115,4 +115,10 @@ Ignore the "no JavaScript runtime" warning. Captions come from yt-dlp's own meta
 plus the caption file per video). `blocked` means YouTube is rate limiting this IP: the run stops
 at once, since retrying deepens the block. Wait a few hours and fetch fewer (`--max`, longer `--gap`).
 
+To look less like a bot, the script impersonates Chrome's TLS fingerprint (curl-cffi) and loads the
+bgutil PO-token plugin. The plugin only gets tokens if its provider is set up once, outside the repo:
+`git clone --branch 2.0.2 https://github.com/Brainicism/bgutil-ytdlp-pot-provider ~/bgutil-ytdlp-pot-provider`
+then `cd ~/bgutil-ytdlp-pot-provider/server && deno install --allow-scripts=npm:canvas --frozen`.
+Keep the tag equal to the plugin version. Without the provider, fetch works as before, minus tokens.
+
 Never commit transcripts (`.gitignore` holds `*/transcripts/`), never force-push.

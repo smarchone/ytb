@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["yt-dlp[default]"]
+# dependencies = ["yt-dlp[default,curl-cffi]", "bgutil-ytdlp-pot-provider"]
 # ///
 """ytb: the deterministic half of channel briefs and brains (topics › ideas › claims).
 
@@ -78,7 +78,11 @@ def mark_seen(d: Path, vid: str, status: str, title: str) -> None:
 
 def ydl(opts: dict):
     from yt_dlp import YoutubeDL
-    base = {"quiet": True, "no_warnings": True, "skip_download": True, "noprogress": True}
+    from yt_dlp.networking.impersonate import ImpersonateTarget
+    # Look like Chrome at the TLS level (curl-cffi). PO tokens come from the bgutil plugin when its
+    # provider runs on 127.0.0.1:4416 (see SKILL.md); without it yt-dlp just goes on without them.
+    base = {"quiet": True, "no_warnings": True, "skip_download": True, "noprogress": True,
+            "impersonate": ImpersonateTarget.from_str("chrome")}
     return YoutubeDL({**base, **opts})
 
 
