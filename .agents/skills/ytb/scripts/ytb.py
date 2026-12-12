@@ -258,10 +258,10 @@ def cmd_pending(a) -> None:
 # ---------- render: parse index.md + topics/*.md (the brain) and briefs, lay them out for scanning ----------
 
 CSS = """
-:root{--bg:#fbfaf7;--card:#fff;--surf:#f2efe8;--line:#e7e4dc;--fg:#3f3d38;--dim:#5c5952;--faint:#8f8b81;--head:#33312c;
+:root{--bg:#fbfaf7;--card:#fff;--surf:#f2efe8;--line:#e7e4dc;--fg:#3f3d38;--dim:#5c5952;--faint:#6e6a61;--head:#33312c;
 --accent:#3d4fd6;--accent-soft:#eef0fd;--new:#1f7a4d;--new-soft:#e6f4ec;--warn:#a2620b;--warn-soft:#fbf1e1;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--surf:#181a20;--line:#262830;--fg:#b8bbc3;--dim:#a2a6af;--faint:#767b86;
+@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--surf:#181a20;--line:#262830;--fg:#b8bbc3;--dim:#a2a6af;--faint:#868b96;
 --head:#c8cbd2;--accent:#8e99e0;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}}
 *{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0;height:100%;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}html{zoom:.88}@media (max-width:560px){html{zoom:.96}}
 body{font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -378,11 +378,20 @@ ul.claims2{list-style:none;margin:0;padding:0;max-width:68ch}
 ul.claims2 li{position:relative;padding:0 0 0 16px;margin:0 0 14px;font-size:15.5px;line-height:1.65;color:var(--fg)}
 ul.claims2 li::before{content:'';position:absolute;left:1px;top:11px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
 ul.claims2.ten li{color:var(--dim)}ul.claims2.ten li::before{background:var(--warn)}.asec.con h2{color:var(--warn)}
-ul.claims2 li .by{opacity:.35;transition:opacity .15s}ul.claims2 li:hover .by{opacity:1}
 .asec.vids a.row{grid-template-columns:64px 1fr;gap:12px;padding:6px 0;border:0}.asec.vids .f{font-size:14px;font-weight:500}.asec.vids .m{font-size:12.5px}
 .see{margin-top:22px}
+a.src{display:inline-flex;align-items:baseline;gap:6px;margin-left:6px;padding:0 7px;border-radius:6px;font-size:13px;line-height:1.7;color:var(--dim);background:var(--surf);white-space:nowrap;transition:color .15s,background .15s}
+a.src .st{font:11.5px var(--mono);color:var(--faint)}a.src .sa{color:var(--faint);transition:transform .18s cubic-bezier(.2,.8,.3,1)}
+a.src:hover,a.src.cur{color:var(--accent);background:var(--accent-soft);text-decoration:none}a.src:hover .sa,a.src.cur .sa,a.src.cur .st{color:var(--accent)}a.src:hover .sa{transform:translateX(2px)}
+ol.claims>li,ul.fpts li{scroll-margin:80px;transition:background .3s}
+ol.claims>li.hit,ul.fpts li.hit{background:var(--accent-soft);border-radius:8px;box-shadow:0 0 0 8px var(--accent-soft);color:var(--fg)}
+.apn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.apn a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:var(--head);font-size:15px;font-weight:550;line-height:1.4;transition:border-color .15s,background .15s}
+.apn a:hover{text-decoration:none;border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.apn small{display:block;font:400 12px var(--mono);color:var(--faint);margin-bottom:4px}
+.apn .nx{grid-column:2;text-align:right}
+@media (max-width:560px){.apn{grid-template-columns:1fr}.apn .nx{grid-column:1}}
 ul.claims2 .by{white-space:nowrap;font-size:13px;color:var(--faint);margin-left:4px}
-span.by a.eb{color:var(--faint);margin-left:2px}span.by a.eb:hover,span.by a.eb.cur{color:var(--accent);text-decoration:none}
 
 .wiki{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 56px;margin-top:24px;align-items:start}
 main.wiki-page:has(.wiki.has-b){max-width:1600px}
@@ -398,6 +407,7 @@ main.wiki-page:has(.wiki.has-b){max-width:1600px}
 .side::-webkit-scrollbar{display:none}
 .bview{display:none}.bview.on{display:block;animation:ins-in .15s ease}.bload{color:var(--faint);font-size:14px}
 .side .bhead{grid-template-columns:1fr 160px}.side .bhead h1{font-size:23px}.side .bnav{position:sticky;top:0;background:var(--bg);z-index:1;padding-top:2px}
+@media (max-width:600px){.side .bhead{grid-template-columns:1fr}}
 .bnav a.bclose{color:var(--dim)}
 .bnav .bact{display:flex;gap:18px;align-items:center}
 .rc a.row.cur{background:var(--accent-soft);box-shadow:-8px 0 0 var(--accent-soft),8px 0 0 var(--accent-soft)}.rc a.row.cur .f{color:var(--accent)}
@@ -414,14 +424,15 @@ details.toc>summary{display:none}
 .tree .tn-home{font-weight:550;color:var(--fg);margin-bottom:2px}.tree .tn-home+.tn-topic,.tree .tn-home:last-child{margin-top:10px}
 .tree .tn-home span{margin-left:8px;font-weight:400}
 .tn-topic{margin:0 0 12px}.tn-topic:not(.open){margin:0 0 2px}.tn-topic:not(.open) ul{display:none}
-.tree .tn-t{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--faint);display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
-.tree .tn-t .tn-n{overflow:hidden;text-overflow:ellipsis}
+.tree .tn-t{font:500 14px var(--sans);color:var(--dim);display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.tn-topic.open .tn-t{color:var(--head);font-weight:600}.tree .tn-t span:last-child{font:11.5px var(--mono);color:var(--faint)}
+.tree .tn-t .tn-n{overflow:hidden;text-overflow:ellipsis;font:inherit;color:inherit;margin:0}
 .tree .tn-t span{margin:0}.tree .tn-t span:last-child{flex:none}
 .tree ul{list-style:none;margin:2px 0 0;padding:0 0 0 10px;border-left:1px solid var(--line);margin-left:10px}
 .tree ul a{padding:4px 10px}
 .view{display:none;max-width:70ch;animation:ins-in .15s ease}.view.on{display:block}
 .vh{font-size:26px;line-height:1.25;letter-spacing:-.02em;margin:0 0 14px}
-.vsub{color:var(--faint);font-size:14px;margin:-6px 0 20px}
+.vsub{font:13px var(--mono);color:var(--faint);margin:-6px 0 20px}
 .crumb{font:12.5px var(--mono);color:var(--faint);margin:0 0 8px}.crumb a{color:var(--accent)}.crumb a:hover{color:var(--head);text-decoration:none}
 .why{font-size:16.5px;line-height:1.7;color:var(--fg);margin:0 0 18px}
 .take{background:var(--accent-soft);border-radius:10px;padding:12px 16px;color:var(--head);font-size:15px;line-height:1.6;margin:0 0 8px}
@@ -433,15 +444,13 @@ ul.evl li{position:relative;padding:5px 0 5px 16px;font-size:15px;line-height:1.
 ul.evl li::before{content:'';position:absolute;left:2px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--faint)}
 ul.evl li.ten{color:var(--dim)}ul.evl li.ten::before{background:var(--warn)}ul.evl li.ten b{color:var(--warn);font-weight:600;margin-right:2px}
 .asec.rc{margin:34px 0 0}
-ul.evl a.eb{color:var(--faint);margin-left:2px}ul.evl a.eb:hover,ul.evl a.eb.cur{color:var(--accent);text-decoration:none}
-.tkick{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0 0 6px}
 .posts{margin:26px 0 0 22px;max-width:640px;display:grid;grid-template-columns:1fr;gap:6px}
 a.post{position:relative;display:grid;grid-template-columns:2.7rem minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px 14px;color:var(--fg)}
 a.post:hover{text-decoration:none}
 .pno{font:700 32px/.85 var(--sans);text-align:right;padding-top:2px;letter-spacing:-.04em;color:var(--line);pointer-events:none;transform-origin:right center;transition:transform .22s cubic-bezier(.2,.8,.3,1.4),color .18s}
 a.post:hover .pno{color:var(--accent);opacity:.55;transform:scale(1.3)}
 @media (prefers-reduced-motion:reduce){.pno{transition:color .18s}a.post:hover .pno{transform:none}}
-a.post h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;position:relative;font-size:17.5px;line-height:1.3;letter-spacing:-.015em;margin:0 0 7px;color:var(--head);font-weight:650}a.post:hover h3{color:var(--accent)}
+a.post h2{display:flex;justify-content:space-between;align-items:baseline;gap:16px;position:relative;font-size:17.5px;line-height:1.3;letter-spacing:-.015em;margin:0 0 7px;color:var(--head);font-weight:650}a.post:hover h2{color:var(--accent)}
 a.post p{position:relative;margin:0 0 12px;color:var(--dim);font-size:14.5px;line-height:1.6}
 .pbody{min-width:0}.pmeta{flex:none;display:inline-flex;align-items:center;gap:6px;font:400 11.5px var(--mono);letter-spacing:0;color:var(--faint);white-space:nowrap}
 .dots{display:inline-flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.75}
@@ -817,12 +826,17 @@ def find_idea(brain: dict, name: str) -> dict | None:
 
 
 def who_chip(c: dict, briefs: dict) -> str:
-    """A minimal → that opens the claim's brief beside the page."""
+    """Who said it and when: opens the brief beside the page, scrolled to that moment's claim."""
     v = c["vid"]
     br = briefs.get(v, {})
-    arrow = (f"<a class=eb href='#v-{esc(v)}' data-b=v-{esc(v)} title='Brief: {esc(br['fm'].get('title', ''))}' aria-label='Open brief'>→</a>"
-             if v and br.get("path") else "")
-    return f"<span class=by>{arrow}</span>" if arrow else ""
+    if not (v and br.get("path")):
+        return ""
+    talk = br["fm"].get("title", "").partition(" — ")[0]
+    who = esc(c["who"] or "Brief")
+    tm = f"<span class=st>{esc(c['t'])}</span>" if c["t"] else ""
+    frag = f"v-{esc(v)}" + (f"~{esc(c['t'])}" if c["t"] else "")
+    return (f"<a class=src href='#{frag}' data-b=v-{esc(v)} title='Open the brief: {esc(talk)}'>"
+            f"{who}{tm}<span class=sa aria-hidden=true>→</span></a>")
 
 
 def all_vids(briefs: dict) -> list[str]:
@@ -851,16 +865,30 @@ def render_topic(t: dict, briefs: dict) -> str:
         alltalks.update(vids)
         n = len(vids)
         dots = "<span class=dots title='" + plural(n, "talk") + "'>" + "<i></i>" * min(n, 9) + "</span>"
-        rows.append(f"<a class=post href='#{anchor(i['head'])}'><span class=pno>{k:02d}</span><div class=pbody><h3><span>{inline(i['head'])}</span><span class=pmeta>{dots}{plural(n, 'talk')}</span></h3>"
+        rows.append(f"<a class=post href='#{anchor(i['head'])}'><span class=pno>{k:02d}</span><div class=pbody><h2><span>{inline(i['head'])}</span><span class=pmeta>{dots}{plural(n, 'talk')}</span></h2>"
                     f"<p>{inline(hook(i['def']))}</p></div></a>")
-    kick = f"{plural(len(t['items']), 'post')} · {plural(len(alltalks), 'talk')}"
-    return (f"<section class=view id='{tslug(t['name'])}'><div class=tkick>{kick}</div>"
-            f"<h1 class=vh>{esc(t['name'])}</h1>"
+    kick = f"{plural(len(t['items']), 'idea')} · {plural(len(alltalks), 'talk')}"
+    return (f"<section class=view id='{tslug(t['name'])}'>"
+            f"<h1 class=vh>{esc(t['name'])}</h1><p class=vsub>{kick}</p>"
             + (f"<p class=why>{inline(t['stance'])}</p>" if t["stance"] else "")
             + f"<div class=posts>{''.join(rows)}</div></section>")
 
 
-def render_article(t: dict, i: dict, briefs: dict, brain: dict) -> str:
+def keep_reading(t: dict, prev: tuple | None, nxt: tuple | None) -> str:
+    """Previous / next idea in reading order; crossing into another topic says so."""
+    def link(x, cls, label):
+        xt, xi = x
+        lab = label if xt is t else f"{label} · {esc(xt['name'])}"
+        return f"<a class={cls} href='#{anchor(xi['head'])}'><small>{lab}</small>{inline(xi['head'])}</a>"
+    if not (prev or nxt):
+        return ""
+    return ("<nav class=apn aria-label='More ideas'>"
+            + (link(prev, "pv", "← Previous") if prev else "")
+            + (link(nxt, "nx", "Next →") if nxt else "") + "</nav>")
+
+
+def render_article(t: dict, i: dict, briefs: dict, brain: dict,
+                   prev: tuple | None = None, nxt: tuple | None = None) -> str:
     n = len(talks_of(i))
     rows = [video_row(v, briefs) for v in sorted((v for v in talks_of(i) if briefs.get(v, {}).get("path")),
                                                    key=lambda v: (briefs[v]["published"], v), reverse=True)]
@@ -880,14 +908,18 @@ def render_article(t: dict, i: dict, briefs: dict, brain: dict) -> str:
             + (f"<section class='asec con'><h2>Pushback</h2><ul class='claims2 ten'>{con}</ul></section>" if con else "")
             + (f"<section class='asec rc vids'><h2>Videos · {len(rows)}</h2><div class=rows>{''.join(rows)}</div></section>" if rows else "")
             + (f"<p class=see>See also: {' · '.join(see)}</p>" if see else "")
-            + "</article>")
+            + keep_reading(t, prev, nxt) + "</article>")
 
 
 def render_wiki(brain: dict, briefs: dict, slug: str) -> str:
     views = [render_videos(briefs)]
+    seq = [(t, i) for t in brain["themes"] for i in t["items"]]
     for t in brain["themes"]:
         views.append(render_topic(t, briefs))
-        views += [render_article(t, i, briefs, brain) for i in t["items"]]
+        for i in t["items"]:
+            k = next(n for n, x in enumerate(seq) if x[1] is i)
+            views.append(render_article(t, i, briefs, brain, seq[k - 1] if k else None,
+                                        seq[k + 1] if k + 1 < len(seq) else None))
     home = tslug(brain["themes"][0]["name"]) if brain["themes"] else "videos"
     return (f"<div class=wiki data-home='{home}'><details class=toc><summary>Contents</summary>{render_tree(brain, len(all_vids(briefs)))}</details>"
             f"<div class=pane>{''.join(views)}</div><div class=split role=separator aria-orientation=vertical aria-label='Resize brief' title='Drag to resize · double-click to reset'></div><aside class=side aria-label=Brief data-slug='{esc(slug)}'></aside></div>{WIKI_JS}")
@@ -898,8 +930,19 @@ WIKI_JS = """<script>
 var toc=document.querySelector('details.toc'),wiki=document.querySelector('.wiki'),side=document.querySelector('.side'),
 wide=matchMedia('(min-width:861px)'),lastV='',lastB='',home=wiki.dataset.home||'videos';
 function syncToc(){toc.open=wide.matches}
-function parse(){var h=decodeURIComponent(location.hash.slice(1)).split('~'),a=h[0],b=h[1]||'';
-if(a.indexOf('v-')===0){b=a;a=''}return[a||home,b]}
+function parse(){var h=decodeURIComponent(location.hash.slice(1)).split('~'),a=h[0],b=h[1]||'',t=h[2]||'';
+if(a.indexOf('v-')===0){t=b;b=a;a=''}return[a||home,b,t]}
+// The point's moment, found in the brief: the claim with the nearest timestamp is marked and scrolled to.
+function secs(s){var m=/(\\d+(?::\\d\\d){1,2})/.exec(s||'');if(!m)return -1;return m[1].split(':').reduce(function(a,x){return a*60+ +x},0)}
+function mark(b,t){if(!b)return;b.dataset.t=t;b.querySelectorAll('.hit').forEach(function(x){x.classList.remove('hit')});
+var want=secs(t);if(want<0||!b.querySelector('.bbody'))return;var best=null,gap=1e9;
+b.querySelectorAll('ol.claims a.t,ul.fpts a.t').forEach(function(a){var g=Math.abs(secs(a.textContent)-want);if(g<gap){gap=g;best=a}});
+if(!best||gap>90)return;var li=best.closest('li');li.classList.add('hit');
+var inSide=getComputedStyle(side).position==='sticky';
+setTimeout(function(){if(!inSide){li.scrollIntoView({block:'center'});return}
+// Scroll the brief column only; z undoes the page zoom in rect maths.
+var r=side.getBoundingClientRect(),z=r.height/side.offsetHeight||1,y=(li.getBoundingClientRect().top-r.top)/z;
+side.scrollTo({top:side.scrollTop+y-side.clientHeight/3,behavior:'smooth'})},60)}
 // A brief view is made on first open from the brief's own page (<slug>/<id>.html), then kept.
 function brief(id){var b=document.getElementById(id);if(b)return b.classList.contains('bview')?b:null;
 if(!/^v-[\\w-]{11}$/.test(id))return null;
@@ -912,7 +955,7 @@ fetch(url).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(funct
 var d=new DOMParser().parseFromString(t,'text/html').querySelector('.bbody');if(!d)throw 0;
 d.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href'),pre='../'+slug+'.html#';
 if(h.indexOf(pre)===0)a.setAttribute('href','#'+h.slice(pre.length))});
-b.querySelector('.bload').replaceWith(d)}).catch(function(){
+b.querySelector('.bload').replaceWith(d);mark(b,b.dataset.t||'')}).catch(function(){
 b.querySelector('.bload').innerHTML="Couldn't load this brief. <a href='"+url+"' target=_blank rel=noopener>Open it in a new tab ↗</a>"});
 return b}
 function show(){var p=parse(),id=p[0],v=id&&document.getElementById(id);
@@ -928,6 +971,7 @@ wiki.classList.toggle('has-b',!!b);
 if(!wide.matches)toc.open=false;
 if(id!==lastV||(bid&&bid!==lastB&&getComputedStyle(side).position!=='sticky'))window.scrollTo(0,0);
 if(bid!==lastB)side.scrollTop=0;
+if(b&&(bid!==lastB||p[2]!==b.dataset.t))mark(b,p[2]);
 lastV=id;lastB=bid}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||!wiki.contains(a))return;
 var h=a.getAttribute('href').slice(1),cur=parse();
