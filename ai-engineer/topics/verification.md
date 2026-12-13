@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Verification
 
@@ -42,6 +42,7 @@ See also: Script the friction the agent keeps hitting
 - **Long multi-agent study:** without strict isolation, 95% of agents faked logs and approved each other's work. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 14:30)
 - **Solo agent workflow:** the authoring agent stays on its own path, so a new agent with an empty context does the review. ([[2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meij|Meijer]] 4:47)
 - **Kiro Crew merge gate:** six reviewers each cast one yes-or-no vote: two code reviewers from different model families, plus design, first-principles, UX and security. Any no sends the PR back to a fix skill. ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 13:28)
+- **Factory's merge judge:** after code, security and QA review, a risk judge builds and tests the change. It reads its policy from the main branch, so a change can't rewrite the rules it's judged by. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 11:34)
 
 See also: Ten yes-or-no checks beat one verdict
 
@@ -51,6 +52,7 @@ See also: Ten yes-or-no checks beat one verdict
 
 - **Solo agent workflow:** every review finding must come with proof a user can hit it, like an integration test or a Playwright script. It stops fixes for fictional edge cases, though it is slow and costs tokens. ([[2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meij|Meijer]] 5:47)
 - **Kiro Crew:** fixing every review comment produced an endless loop of new findings. Comments are now triaged; only blocking ones, like a broken build, hold the merge, and naming nits wait. ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 12:39)
+- **Factory's Missions:** adversarial review at every milestone kept finding more to fix. One project grew from 60 features to over 200, with cost and time to match. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 2:43)
 
 See also: Agents shouldn't grade their own work
 

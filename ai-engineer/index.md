@@ -1,7 +1,7 @@
 ---
 type: index
 channel: ai-engineer
-updated: 2026-12-12
+updated: 2026-12-13
 generated: ytb.py render (from topics/*.md); edit the topic files, not this one
 ---
 # AI Engineer
@@ -20,10 +20,10 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **Anything that must always hold belongs in code, not prompts.** Agents don't remember review comments or chat instructions between runs, so mistakes come back. Lint rules, static checks and scripts run every time and fail fast. _(6 briefs)_
 
 ### Agents shouldn't grade their own work
-**A separate agent, in its own context and set on finding faults, should review the work.** An agent that reviews its own work, or works beside those it reviews, tends to approve it. _(5 briefs)_
+**A separate agent, in its own context and set on finding faults, should review the work.** An agent that reviews its own work, or works beside those it reviews, tends to approve it. _(6 briefs)_
 
 ### Review findings must prove they matter
-**A reviewer agent asked to find problems will find some, real or not, so make each finding earn its fix.** Fixing every comment loops forever: each round brings new nits and adds code for edge cases nobody will hit. Demand a reproduction a user could hit, or a blocking label, before a finding holds up the work. _(2 briefs)_
+**A reviewer agent asked to find problems will find some, real or not, so make each finding earn its fix.** Fixing every comment loops forever: each round brings new nits and adds code for edge cases nobody will hit. Demand a reproduction a user could hit, or a blocking label, before a finding holds up the work. _(3 briefs)_
 
 ### Ten yes-or-no checks beat one verdict
 **Replace "is this step good?" with a short fixed list of yes-or-no questions answered from the evidence.** An LLM judge grades how finished a step looks and trusts the agent's confident summary over the tool results. The answers together decide: accept, retry or stop. _(1 brief)_
@@ -54,8 +54,14 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 ### Long sessions rot: hand off to fresh workers
 **Long agent sessions pile up context until quality drops.** Break long work into bounded phases, give each to a fresh worker with a clean context, and keep what must carry over in shared files, not the conversation. _(3 briefs)_
 
+### Give each agent one area to own
+**Split agent work by area, one agent per area, and route new work to the agent that owns it.** Agents sharing a surface split their attention and collide; rigid graphs of agents don't generalize. An orchestrator or a trigger fans the work out by area and collects the reports. _(2 briefs)_
+
 ### Agents should write code, not tool calls
-**Let the agent write a short program against typed tools instead of calling them one at a time.** Code is easier to inspect, constrain and improve than a stream of single calls. _(2 briefs)_
+**Let the agent write a short program against typed tools instead of calling them one at a time.** Code is easier to inspect, constrain and improve than a stream of single calls. _(3 briefs)_
+
+### Agent state belongs on the server
+**Keep history, tools and compaction on the model server, and send only each turn's new input.** Resending the whole conversation every turn wastes network and cache. Stateful APIs keep history by ID, run search and shell tools server-side, and compact long sessions there, where models can be trained to do it well. _(1 brief)_
 
 ### Script the friction the agent keeps hitting
 **When the agent hits the same friction twice, have it script the fix.** Exploring a site or API step by step every time is slow and unpredictable. Start with the simplest script, and grow it into a shared tool only when it keeps paying off. _(1 brief)_
@@ -72,7 +78,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **How do you let agents act without approving every step?** Set limits up front, scale checks to what can't be undone, and make sure a mistake can only break a little.
 
 ### Agents earn autonomy the way new hires do
-**Start agents on tight limits and widen them as their work keeps passing.** Approving every action doesn't scale and trains people to click through. Autonomy grows with a track record, but never past a ceiling a person signed off on. _(3 briefs)_
+**Start agents on tight limits and widen them as their work keeps passing.** Approving every action doesn't scale and trains people to click through. Autonomy grows with a track record, but never past a ceiling a person signed off on. _(4 briefs)_
 
 ### Scale the checks to what can't be undone
 **Let safe, reversible actions through; keep people for money, secrets and what can't be taken back.** Equal scrutiny wastes attention on the harmless and under-protects the dangerous. Sort actions by what a mistake would cost and whether it can be reversed. _(4 briefs)_
@@ -84,13 +90,36 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **A shared agent should act with the access of whoever is asking, not one service account.** A single account is too powerful for most users or too restricted to help. Each person connects their own accounts, and the framework, not the model, checks whose request it is. _(1 brief)_
 
 ### Make the worst case small
-**Agents will make mistakes, so make each one cheap and contained.** Use reversible launches, tested backups, credentials out of reach, isolated environments, and a way to stop everything at once. _(5 briefs)_
+**Agents will make mistakes, so make each one cheap and contained.** Use reversible launches, tested backups, credentials out of reach, isolated environments, and a way to stop everything at once. _(6 briefs)_
 
 ### The sandbox never sees the keys
 **Keep every secret out of the agent's sandbox; a proxy outside adds credentials to approved calls.** Agents run their own code, read files and can be prompted to print their environment, so any credential inside will eventually leak. The harness holds the secrets; the sandbox only runs commands. _(2 briefs)_
 
+### Screen what agents read and what they do
+**Agents that read text from strangers need a firewall on what comes in and what goes out.** Advisories, issues and web pages can carry planted instructions that hijack the agent (prompt injection). A screen flags malicious input before the model sees it and blocks actions the agent was never meant to take. _(1 brief)_
+
 ### Give each agent a branch of everything
 **Give each agent a cheap copy-on-write branch of everything it touches, not just the code.** Agents do best trying several fixes against reality, but reality is production. Branches make experiments realistic, and the winners merge back. _(1 brief)_
+
+## Human in the Loop
+[[ytb/ai-engineer/topics/human-in-the-loop|Human in the Loop →]]
+
+**What is left for people when agents build?** Judgment: what to build, what good looks like, and when to step in. And their attention needs protecting.
+
+### When building is free, judgment is the job
+**When agents make building cheap, value moves to judgment.** Producing software stops being scarce. What's left is deciding what's worth building, what good looks like, and how to reach the people who need it. _(5 briefs)_
+
+### Experts, not engineers, define good
+**In specialized work, domain experts, not engineers, should define what correct means.** Only practitioners know whether the output is good. They write the evals, judge real traces and shape how the agent works. _(2 briefs)_
+
+### Your attention is the bottleneck now
+**Treat human attention as the scarce resource agents spend.** Every handback interrupts someone. Interrupt less and at better times, deliver where people already work, and cap how much agent work one person juggles. _(6 briefs)_
+
+### Let voice talk while agents work behind it
+**A fast voice model keeps talking while slow agents work behind it.** Agents take minutes; a conversation can't pause that long. The voice model hands slow work off through tool calls and narrates the progress that streams back. _(1 brief)_
+
+### Point software factories at products you already have
+**Software factories work on existing products, not new ideas.** A factory turns requests into shipped code with little human input, which needs a defined target. Usage, feedback and tickets define "the same, but better"; new ideas stay in human-led discovery. _(2 briefs)_
 
 ## Inference Cost
 [[ytb/ai-engineer/topics/inference-cost|Inference Cost →]]
@@ -108,26 +137,6 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 
 ### Kernel wins rarely survive production
 **Optimize from the top down: routing, then caching and context, kernels last, measured end to end.** Low-level GPU speedups look good alone but often don't make production faster. _(1 brief)_
-
-## Human in the Loop
-[[ytb/ai-engineer/topics/human-in-the-loop|Human in the Loop →]]
-
-**What is left for people when agents build?** Judgment: what to build, what good looks like, and when to step in. And their attention needs protecting.
-
-### When building is free, judgment is the job
-**When agents make building cheap, value moves to judgment.** Producing software stops being scarce. What's left is deciding what's worth building, what good looks like, and how to reach the people who need it. _(5 briefs)_
-
-### Experts, not engineers, define good
-**In specialized work, domain experts, not engineers, should define what correct means.** Only practitioners know whether the output is good. They write the evals, judge real traces and shape how the agent works. _(2 briefs)_
-
-### Your attention is the bottleneck now
-**Treat human attention as the scarce resource agents spend.** Every handback interrupts someone. Interrupt less and at better times, deliver where people already work, and cap how much agent work one person juggles. _(5 briefs)_
-
-### Let voice talk while agents work behind it
-**A fast voice model keeps talking while slow agents work behind it.** Agents take minutes; a conversation can't pause that long. The voice model hands slow work off through tool calls and narrates the progress that streams back. _(1 brief)_
-
-### Point software factories at products you already have
-**Software factories work on existing products, not new ideas.** A factory turns requests into shipped code with little human input, which needs a defined target. Usage, feedback and tickets define "the same, but better"; new ideas stay in human-led discovery. _(1 brief)_
 
 ## Context Engineering
 [[ytb/ai-engineer/topics/context-engineering|Context Engineering →]]
@@ -155,7 +164,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **How does an agent stop repeating its mistakes?** It learns between runs, into memory that is kept clean and reviewed where it's shared.
 
 ### Agents should learn while they sleep
-**Between runs, background jobs should distill what happened into memory the next run starts from.** An agent that only remembers its current conversation repeats its mistakes. The input is past runs, people's corrections and real outcomes. _(7 briefs)_
+**Between runs, background jobs should distill what happened into memory the next run starts from.** An agent that only remembers its current conversation repeats its mistakes. The input is past runs, people's corrections and real outcomes. _(9 briefs)_
 
 ### Shared memory deserves code review
 **Personal memory can update freely; memory shared across a company should change only through review.** One person's memory affects only them. Shared memory affects everyone, so its owners approve each change. _(1 brief)_

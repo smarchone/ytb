@@ -41,3 +41,6 @@ Every video triaged for this channel. Written by ytb.py; one line each.
 - dhlpFrzDyoU · fetched · 2026-12-12 · Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro
 - 4P4T9fvAsmA · fetched · 2026-12-12 · What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa
 - c3Zw3I_aowU · fetched · 2026-12-12 · Building a Safe Software Factory — Andrew Finch, Sonar
+- 8qaJcrhTraA · fetched · 2026-12-13 · Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten
+- UexsaUJzmjg · fetched · 2026-12-13 · What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio
+- PEkRWqhBbl4 · fetched · 2026-12-13 · Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory

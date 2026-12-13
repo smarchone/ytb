@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Guardrails
 
@@ -14,6 +14,7 @@ updated: 2026-12-12
 - **Anthropic's agent trust design:** permissions grow when legitimate requests repeat and shrink when unused, never past a signed ceiling. Automatic monitoring replaces "allow" prompts. ([[2026-12-06-machine-trust-cj-avilla-anthropic|Avilla]] 16:16)
 - **LangChain's goal-seeking agents:** limits are explicit ("optimize X given Y"). Human approvals are removed gradually as an agent earns trust. ([[2026-11-30-proactive-agent-engineering-sydney-runkle-langchain|Runkle]] 16:34)
 - **Solo codebase:** an agent earns autonomy like a person, through good PRs, automatic checks and a limited blast radius. It moves up a level once its work is approved every time. ([[2026-12-02-closing-the-agentic-loop-kent-c-dodds|Dodds]] 8:40)
+- **Factory's workstreams:** each starts at L1, pausing for a person at spec, PR and merge. Owners remove checkpoints as PRs merge cleanly, and auto-merge comes once agent PRs need fewer reverts and follow-up fixes than human ones. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 9:03)
 
 See also: The harness, not the model, decides what runs
 
@@ -54,6 +55,7 @@ See also: The harness, not the model, decides what runs
 - **Netflix rollout:** limiting which connectors each role could use kept early conflicts down. It's a fence to relax later, not a fix. ([[2026-11-30-scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh|Shrivastava]] 9:11)
 - **Factory, 30–50 agents on one machine:** port clashes, memory crashes and noisy measurements. Each worker now gets its own cloud sandbox. ([[2026-12-04-stop-prompting-start-delegating-ross-cefalu-dex-horthy-facto|Cefalu & Horthy]] 52:30)
 - **Amp:** changes ship constantly in tiny steps. Logging first, then a small push the agent watches for an hour, or a shadow system comparing results case by case. ([[2026-11-25-how-21-people-built-a-100m-agent-company-quinn-slack-amp|Slack]] 7:28)
+- **Composio's company swarms:** company apps have none of code's tests, history or revert. Agents get wide read access across apps but no write access to production. ([[2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya|Vaidya]] 10:51)
 
 See also: The sandbox never sees the keys
 
@@ -65,6 +67,14 @@ See also: The sandbox never sees the keys
 - **Gemini Managed Agents:** the sandbox gets only dummy tokens. An egress proxy swaps in the real value for allow-listed domains, so a prompt injection gets nothing and tokens rotate without touching the agent. ([[2026-12-09-afk-engineering-part-2-gemini-managed-agents-philipp-schmid|Schmid]] 29:47)
 
 See also: Make the worst case small
+
+## Screen what agents read and what they do
+
+**Agents that read text from strangers need a firewall on what comes in and what goes out.** Advisories, issues and web pages can carry planted instructions that hijack the agent (prompt injection). A screen flags malicious input before the model sees it and blocks actions the agent was never meant to take.
+
+- **Composio's security swarm:** it reads CVE feeds and GitHub advisories all day, where one planted line can tell it to install a malicious tool. A firewall built from injection patterns across 1.5B tool calls screens its inputs and blocks misaligned actions. ([[2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya|Vaidya]] 11:51)
+
+See also: The sandbox never sees the keys
 
 ## Give each agent a branch of everything
 

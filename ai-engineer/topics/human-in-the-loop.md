@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Human in the Loop
 
@@ -36,6 +36,7 @@ See also: Experts, not engineers, define good
 - **A game's software factory:** 50–100 features a day outran the players, who asked for a slower pace and a roadmap because they couldn't play-test it all. More agents needed more humans. ([[2026-11-24-software-factories-escape-from-trash-mountain-steve-yegge-ga|Yegge]] 19:09)
 - **Kiro Crew:** each step that took a person out of a job raised sessions per developer: parallel sessions (2–3), memory and schedules on always-on remote machines (10–20), an assembly-line pipeline (20–40), and an orchestrator agent that watches and unsticks the rest (50+). ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 7:28)
 - **Solo agent workflow:** a planning skill states decisions biggest-first with details folded, so a reply like "3B" accepts what came before and leaves the rest unread. A one-word land prompt commits and cleans up, and a noticed bug becomes a new agent workspace without breaking focus. ([[2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meij|Meijer]] 12:13)
+- **Composio's security swarm:** it pages a stack's owner only for suspicious activity. Anything merely worth a look waits in a queue published each morning, so nobody is woken for it. ([[2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya|Vaidya]] 7:08)
 
 ## Let voice talk while agents work behind it
 
@@ -50,5 +51,6 @@ See also: Your attention is the bottleneck now
 **Software factories work on existing products, not new ideas.** A factory turns requests into shipped code with little human input, which needs a defined target. Usage, feedback and tickets define "the same, but better"; new ideas stay in human-led discovery.
 
 - **Diffusion:** new ideas stay out, because industrializing an unknown builds the wrong thing. Existing products go in, with usage, tickets and promised guarantees as the feedback loop; one takes about a week to stand up. ([[2026-11-26-stop-building-software-factories-justin-mccarthy-diffusion|McCarthy]] 3:22)
+- **Factory's signals:** bug reports in Slack, failing CI, error spikes and orphan tickets each feed a workstream that triages them against its goal and writes a spec. Naming your signals comes first; 52% of Factory's PRs now arrive this way. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 14:22)
 
 See also: When building is free, judgment is the job

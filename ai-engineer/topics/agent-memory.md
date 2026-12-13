@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Agent Memory
 
@@ -18,6 +18,8 @@ updated: 2026-12-12
 - **Anthropic's Pokémon agent:** a dreaming pass over transcripts fixed a misplaced landmark in memory that had trapped it at one spot. More dreaming tokens built a wiki that, with search, beat search alone on a company's documents. ([[2026-11-25-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-m|Martin]] 13:44)
 - **A software factory's records:** agents write every ruling into append-only records and never delete any. The notes grow into a garbage dump another model has to prune. ([[2026-11-24-software-factories-escape-from-trash-mountain-steve-yegge-ga|Yegge]] 10:28)
 - **Sonar's knowledge loop:** docs, specs, business decisions and lessons from past reviews and outages are collected, curated and fed to every agent. Coding agents get it right sooner, so PRs need fewer review rounds. ([[2026-12-10-building-a-safe-software-factory-andrew-finch-sonar|Finch]] 11:53)
+- **Factory's workstreams:** agents keep memory and versioned skills in a shared folder and mine teammates' PRs and review comments into them. Weekly jobs turn acted-on comments into review guidelines; daily jobs trace reverts and new errors to the PRs that caused them. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 9:49)
+- **Composio's swarms:** a person tagged before an agent acts replies with corrections. These are logged and turned into skills, like the company's writing style. ([[2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya|Vaidya]] 17:12)
 
 See also: Shared memory deserves code review
 

@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 # Agent Harness
 
@@ -44,14 +44,32 @@ See also: An agent is just a loop
 - **Long-running systems surveyed:** state lives outside the prompt and the model fetches slices, so each call stays small. Raw models degrade past ~800k tokens. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 8:06)
 - Against: **the same survey:** swarms of fresh workers speed up parallel work, but on step-by-step work they only burn tokens. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 16:52)
 
+## Give each agent one area to own
+
+**Split agent work by area, one agent per area, and route new work to the agent that owns it.** Agents sharing a surface split their attention and collide; rigid graphs of agents don't generalize. An orchestrator or a trigger fans the work out by area and collects the reports.
+
+- **Factory's workstreams:** a rule-bound graph of agents proved too rigid and too costly. The orchestrator now gets two instructions: delegate first, and give each agent an area to own, so new tasks go to the existing owner. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 6:33)
+- **Composio's security and SRE swarms:** a cron or a deploy fans out one agent per surface, like Datadog or CloudTrail logs. Pattern agents follow one attack across surfaces to catch what single-surface agents miss. ([[2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya|Vaidya]] 3:43)
+
+See also: Long sessions rot: hand off to fresh workers
+
 ## Agents should write code, not tool calls
 
 **Let the agent write a short program against typed tools instead of calling them one at a time.** Code is easier to inspect, constrain and improve than a stream of single calls.
 
 - **After the move to one bash tool:** code mode is expected to return. Typed calls written as code can be watched and secured; raw bash can't. ([[2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid|Schmid]] 13:58)
 - **Long-running systems surveyed:** agents that act through code edit their own notes, skills and sub-agent roles from run logs. They improve without new model weights. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 11:05)
+- **Factory's Droid:** moving 150 Linear tickets one call at a time took ~30 model calls and 1M tokens. As one model-written program it took ~60k, and the model saw only whether each move worked. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 4:43)
 
 See also: Delete the scaffolding your model outgrew
+
+## Agent state belongs on the server
+
+**Keep history, tools and compaction on the model server, and send only each turn's new input.** Resending the whole conversation every turn wastes network and cache. Stateful APIs keep history by ID, run search and shell tools server-side, and compact long sessions there, where models can be trained to do it well.
+
+- **Codex on open models:** vLLM Agentic API rebuilds OpenAI's and Anthropic's stateful APIs over open models, with state in SQLite or Postgres. Codex fixed a bug through it on a home GPU, and its file search matched OpenAI's on three retrieval benchmarks. ([[2026-12-13-keep-the-harness-own-your-inference-francisco-javier-arceo-b|Arceo]] 15:36)
+
+See also: Long sessions rot: hand off to fresh workers
 
 ## Script the friction the agent keeps hitting
 
