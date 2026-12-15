@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 # Guardrails
 
@@ -26,6 +26,8 @@ See also: The harness, not the model, decides what runs
 - **1.5M-line solo codebase:** reversible changes merge on their own once CI passes. Anything touching auth, secrets, billing or destructive migrations waits for a person. ([[2026-12-02-closing-the-agentic-loop-kent-c-dodds|Dodds]] 40:42)
 - **Netflix rollout:** checks scale with the stakes, from reads, to writes that can be rolled back, to actions that can't be undone, like an org-wide email. ([[2026-11-30-scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh|Shrivastava]] 16:40)
 - **Sonar's merge gate:** each PR gets a low, medium or high risk score from its blast radius. Teams with strong gates auto-approve, even auto-merge, the low-risk ones and keep people for the risky ones. ([[2026-12-10-building-a-safe-software-factory-andrew-finch-sonar|Finch]] 8:28)
+- **Shared company factories:** the folder a change touches is a cheap risk signal. Docs can go straight to production, riskier changes get a canary release (a slow, partial rollout), and authentication still needs a person. ([[2026-12-14-multiplayer-software-factories-patrick-debois-tessl|Debois]] 18:31)
+- **ArtCraft's open-source apps:** people review database changes and API design. Desktop apps and games are left almost entirely to agents. ([[2026-11-16-how-i-cloned-adobe-with-ai-brandon-thomas-artcraft|Thomas]] 17:30)
 
 See also: Make the worst case small
 
@@ -35,6 +37,7 @@ See also: Make the worst case small
 
 - **Live-built harness:** steps and tokens are capped per task. Destructive tools are intercepted to ask the user, and a refusal makes the model ask what to do. ([[2026-12-03-build-a-coding-agent-harness-from-an-empty-loop-tejas-kumar|Kumar]] 27:46)
 - **Vercel's eve:** chosen tools carry an approval policy the framework enforces. The model can call the tool, but nothing runs until a person approves the input shown in Slack. ([[2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-owen-kephar|Kephart]] 38:34)
+- **Databricks' Omnigent:** one policy layer sits above Claude Code and Codex, so a rule is written once. In a demo, a repair agent told to search the whole repo was blocked and carried on with the rest of the fix. ([[2026-12-13-agentic-code-review-with-omnigent-elise-gonzales-bradford-ch|Gonzales & Chang]] 52:20)
 
 See also: An agent should never outrank whoever asks
 
@@ -43,6 +46,7 @@ See also: An agent should never outrank whoever asks
 **A shared agent should act with the access of whoever is asking, not one service account.** A single account is too powerful for most users or too restricted to help. Each person connects their own accounts, and the framework, not the model, checks whose request it is.
 
 - **Vercel's company agent:** each person in a Slack thread connects their own Notion or GitHub. A colleague joining someone else's thread gets their own sign-in prompt, not the first person's access. ([[2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-owen-kephar|Kephart]] 11:46)
+- Against: **Cognition engineer's Slack agent:** colleagues use it in a public channel, yet it acts with its owner's access, private messages included. The engineer calls that governable, because it can never see more than its owner can. ([[2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognit|Meyer & D'Antonio]] 20:53)
 
 See also: The harness, not the model, decides what runs
 
@@ -56,6 +60,7 @@ See also: The harness, not the model, decides what runs
 - **Factory, 30–50 agents on one machine:** port clashes, memory crashes and noisy measurements. Each worker now gets its own cloud sandbox. ([[2026-12-04-stop-prompting-start-delegating-ross-cefalu-dex-horthy-facto|Cefalu & Horthy]] 52:30)
 - **Amp:** changes ship constantly in tiny steps. Logging first, then a small push the agent watches for an hour, or a shadow system comparing results case by case. ([[2026-11-25-how-21-people-built-a-100m-agent-company-quinn-slack-amp|Slack]] 7:28)
 - **Composio's company swarms:** company apps have none of code's tests, history or revert. Agents get wide read access across apps but no write access to production. ([[2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya|Vaidya]] 10:51)
+- **Databricks' Omnigent repo:** a policy steers an agent but doesn't contain it. Code changes run on a machine created for the job and torn down after; without that sandbox, a person triggers each repair. ([[2026-12-13-agentic-code-review-with-omnigent-elise-gonzales-bradford-ch|Gonzales & Chang]] 50:37)
 
 See also: The sandbox never sees the keys
 
@@ -73,6 +78,8 @@ See also: Make the worst case small
 **Agents that read text from strangers need a firewall on what comes in and what goes out.** Advisories, issues and web pages can carry planted instructions that hijack the agent (prompt injection). A screen flags malicious input before the model sees it and blocks actions the agent was never meant to take.
 
 - **Composio's security swarm:** it reads CVE feeds and GitHub advisories all day, where one planted line can tell it to install a malicious tool. A firewall built from injection patterns across 1.5B tool calls screens its inputs and blocks misaligned actions. ([[2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya|Vaidya]] 11:51)
+- Against: **a yearly prediction:** a headline prompt-injection disaster was forecast for 2026 and didn't come. Models themselves now fall for planted instructions far less. ([[2026-11-17-2026-in-llms-simon-willison|Willison]] 18:15)
+- **TypeSafe's case for live security:** spotting a bad action is easier than pulling one off. The check has to be fast, cheap and reliable enough to run on every action, which large models aren't. ([[2026-11-15-where-is-all-the-automation-diogo-almeida-typesafe-ai|Almeida]] 18:19)
 
 See also: The sandbox never sees the keys
 
@@ -82,5 +89,7 @@ See also: The sandbox never sees the keys
 
 - **Databricks pipelines:** tables, compute, permissions, files and sandboxes are all branchable, since constant merges make pre-merge tests stale. Agents try up to 10 fixes in parallel instead of handing people theories. ([[2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrastruct|Mathur]] 5:16)
 - **Databricks security investigations:** agents fork an incident with its conversation, memory, files and even the target service. They chase competing theories without waiting for approval. ([[2026-12-08-the-rise-of-the-agent-workforce-rethinking-agent-infrastruct|Mathur]] 15:19)
+- **Shared company factories:** a separate code folder isn't enough when test data, context and APIs change mid-run. New tools fork memory, disk, APIs and versions so each agent works in a frozen world. ([[2026-12-14-multiplayer-software-factories-patrick-debois-tessl|Debois]] 7:23)
+- **Lovable's sandboxes:** both an agent's history and its whole computer can be forked. Copies share memory until one changes it, so agents can explore many fixes at once at little cost. ([[2026-11-19-what-it-takes-to-set-intelligence-free-fabian-hedin-cto-lova|Hedin]] 16:40)
 
 See also: Make the worst case small

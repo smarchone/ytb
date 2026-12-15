@@ -44,3 +44,19 @@ Every video triaged for this channel. Written by ytb.py; one line each.
 - 8qaJcrhTraA · fetched · 2026-12-13 · Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten
 - UexsaUJzmjg · fetched · 2026-12-13 · What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio
 - PEkRWqhBbl4 · fetched · 2026-12-13 · Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory
+- jff02Et8VvA · fetched · 2026-12-15 · Multiplayer Software Factories — Patrick Debois, Tessl
+- G5HSZdJKzCQ · fetched · 2026-12-15 · Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition
+- TqWEJhxcWzk · fetched · 2026-12-15 · Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks
+- JNexz3Tbiu8 · fetched · 2026-12-15 · Build the Workshop Before the Software Factory — Armin Ronacher, Earendil
+- GKSQYbELDzw · fetched · 2026-12-15 · What Runs Where? Local AI in Production — Ahmad Osman, Osmantic
+- MDI81OaZAD4 · fetched · 2026-12-15 · How to build an agent that builds the culture — Zach Bruggeman, Ramp
+- 0LeT996Hz3E · fetched · 2026-12-15 · Engineer Your Coding Agents Like Any Other System — Zach Lloyd, Warp
+- xRJMiaUoD_8 · fetched · 2026-12-15 · The Sweet Side of the Bitter Lesson — Thariq Shihipar, Independent
+- pZWPq_ZAmM4 · fetched · 2026-12-15 · What it takes to set intelligence free — Fabian Hedin, CTO, Lovable
+- fTHByDwTxGM · fetched · 2026-12-15 · Post-Training Gemini 4 for Real Engineering Work — Melvin Johnson, Google DeepMind
+- U92J5mCDLMc · fetched · 2026-12-15 · 40x More Merged PRs With 2.7x the Engineers — Walden Yan, CPO, Cognition
+- 9RKrSF9d2SE · fetched · 2026-12-15 · 2026 in LLMs — Simon Willison
+- IPh9YsWvDQk · fetched · 2026-12-15 · New Ways of Working with Codex — Dominik Kundel & Charlie Guo, OpenAI
+- UCL4K36SHp0 · fetched · 2026-12-15 · How I cloned Adobe with AI — Brandon Thomas, ArtCraft
+- Cyt3LU8TyNc · fetched · 2026-12-15 · "Where is all the automation?" — Diogo Almeida, TypeSafe AI
+- O_zcc6Xl12g · fetched · 2026-12-15 · All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI

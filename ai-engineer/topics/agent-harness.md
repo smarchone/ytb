@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 # Agent Harness
 
@@ -31,6 +31,10 @@ See also: Delete the scaffolding your model outgrew
 - **Fermat's Last Theorem at Anthropic:** a thousand agents got only Git and a database. The lead agent built its own coordination tables within minutes, and stronger models kept smaller, more useful memory when told only that a directory exists. ([[2026-11-25-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-m|Martin]] 2:53)
 - **Diffusion's factories:** on Claude 4 they needed a hand-built contraption and huge token spend. Each release since makes them simpler: shorter skills, more general harnesses. ([[2026-11-26-stop-building-software-factories-justin-mccarthy-diffusion|McCarthy]] 8:44)
 - Against: **industrial quoting and video editing:** the systems that work still use fixed small steps, explicit domain rules and specialized tools, because models miss rules nobody wrote down. Quoting went from months to under a day that way. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 31:31)
+- **Pi coding agent:** its core tools haven't changed in a year, yet its longest runs went from about 2.5 to 14 minutes with fewer corrections. A plugin that pushed the agent toward a goal is no longer needed. ([[2026-11-22-build-the-workshop-before-the-software-factory-armin-ronache|Ronacher]] 1:42)
+- **Two bets that aged badly:** "Bash is all you need" and "React is all you need" came from how early models were trained. Models now handle many tools and languages about equally well, so pick the one that suits you. ([[2026-11-19-the-sweet-side-of-the-bitter-lesson-thariq-shihipar-independ|Shihipar]] 1:14)
+- Against: **Lovable's multi-agent framework:** in 2023 it made the product worse, and one main model worked better. Stronger models made a similar, more complex design work, so some structure arrives too early rather than too late. ([[2026-11-19-what-it-takes-to-set-intelligence-free-fabian-hedin-cto-lova|Hedin]] 2:48)
+- **OpenAI's Codex team:** with each new model, drop your old prompts and habits first. Bring back only those you still run into problems without. ([[2026-11-17-new-ways-of-working-with-codex-dominik-kundel-charlie-guo-op|Kundel & Guo]] 54:24)
 
 See also: An agent is just a loop
 
@@ -50,6 +54,7 @@ See also: An agent is just a loop
 
 - **Factory's workstreams:** a rule-bound graph of agents proved too rigid and too costly. The orchestrator now gets two instructions: delegate first, and give each agent an area to own, so new tasks go to the existing owner. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 6:33)
 - **Composio's security and SRE swarms:** a cron or a deploy fans out one agent per surface, like Datadog or CloudTrail logs. Pattern agents follow one attack across surfaces to catch what single-surface agents miss. ([[2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya|Vaidya]] 3:43)
+- **Shared company factories:** teams split work at planning time by directory, file or even function. Each agent claims a ticket and lists the files it will touch, so others steer clear. ([[2026-12-14-multiplayer-software-factories-patrick-debois-tessl|Debois]] 5:36)
 
 See also: Long sessions rot: hand off to fresh workers
 
@@ -60,6 +65,7 @@ See also: Long sessions rot: hand off to fresh workers
 - **After the move to one bash tool:** code mode is expected to return. Typed calls written as code can be watched and secured; raw bash can't. ([[2026-12-07-i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid|Schmid]] 13:58)
 - **Long-running systems surveyed:** agents that act through code edit their own notes, skills and sub-agent roles from run logs. They improve without new model weights. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 11:05)
 - **Factory's Droid:** moving 150 Linear tickets one call at a time took ~30 model calls and 1M tokens. As one model-written program it took ~60k, and the model saw only whether each move worked. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 4:43)
+- **Pi coding agent:** Bash alone is no longer enough for running sub-agents and bulk jobs. One model-written program can sort thousands of support requests, asking a cheap decision model at each branch. ([[2026-11-22-build-the-workshop-before-the-software-factory-armin-ronache|Ronacher]] 17:19)
 
 See also: Delete the scaffolding your model outgrew
 
@@ -70,6 +76,15 @@ See also: Delete the scaffolding your model outgrew
 - **Codex on open models:** vLLM Agentic API rebuilds OpenAI's and Anthropic's stateful APIs over open models, with state in SQLite or Postgres. Codex fixed a bug through it on a home GPU, and its file search matched OpenAI's on three retrieval benchmarks. ([[2026-12-13-keep-the-harness-own-your-inference-francisco-javier-arceo-b|Arceo]] 15:36)
 
 See also: Long sessions rot: hand off to fresh workers
+
+## Long-running agents must survive restarts
+
+**Save every step an agent takes outside the process running it, so it can stop, move and resume.** Agents now work for hours, and deploys, crashes and waits will interrupt them. With the history in a permanent log and the computer saved as a checkpoint, any fresh process can pick up where the last one stopped.
+
+- **Lovable's agents, running 10+ hours:** each step goes into an append-only log, and the process running the agent holds almost nothing. The team deploys about 700 times a day without interrupting the work. ([[2026-11-19-what-it-takes-to-set-intelligence-free-fabian-hedin-cto-lova|Hedin]] 13:04)
+- **Pi coding agent:** nobody can babysit thousands of overnight runs, so agents need to restart themselves. Suspending the agent and its sandbox also allows cheaper, slower token pricing. ([[2026-11-22-build-the-workshop-before-the-software-factory-armin-ronache|Ronacher]] 15:17)
+
+See also: Agent state belongs on the server · Give each agent a branch of everything
 
 ## Script the friction the agent keeps hitting
 
@@ -97,3 +112,21 @@ See also: If it must always happen, don't prompt it
 - Against: **brute-force research benchmark:** 153 runs across 18 models reached ~80% of the human record without inventing a single new method. ([[2026-12-05-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-d|Mahdid]] 23:40)
 
 See also: Every new skill can break old behavior
+
+## Let agents improve the factory that runs them
+
+**Record every agent run, then have agents study the records and propose fixes to the setup itself.** Agent setups drift and waste time in ways nobody notices by hand. When prompts, tools and workflow live in code, an agent can change them through a pull request, like any other code.
+
+- **Warp's factory platform:** automatic evals score finished sessions, for example for redundant tests. Agents look for patterns in the weak runs and open a PR against the factory's own code. ([[2026-11-20-engineer-your-coding-agents-like-any-other-system-zach-lloyd|Lloyd]] 14:44)
+- **Cognition's factory:** an agent studies tracked runs and posts ideas every day, like a setup change that cuts a minute from CI or a lint rule that catches more bugs before review. ([[2026-11-18-40x-more-merged-prs-with-2-7x-the-engineers-walden-yan-cpo-c|Yan]] 6:21)
+
+See also: Agents should learn while they sleep · A software factory needs its own engineers
+
+## One company agent beats personal setups
+
+**Give the whole company one shared agent, used in the open, instead of a setup per person.** Personal setups cost everyone time, and good habits stay with a few people. With one shared agent, each improvement reaches everybody, and people learn by watching each other's sessions.
+
+- **Ramp's Inspect:** one agent serves everyone, and sessions are public inside the company by default. It ships about 75% of Ramp's code, with no mandate and no formal training sessions. ([[2026-11-20-how-to-build-an-agent-that-builds-the-culture-zach-bruggeman|Bruggeman]] 3:37)
+- **Platform teams, as Warp sees them:** when developers pick their own models and skills, cost, security and governance are hard to control. Prompting by hand also caps output at human speed. ([[2026-11-20-engineer-your-coding-agents-like-any-other-system-zach-lloyd|Lloyd]] 1:52)
+
+See also: Let everyone ship through the engineers' factory

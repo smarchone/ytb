@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-12
+updated: 2026-12-15
 ---
 # Context Engineering
 
@@ -15,6 +15,7 @@ updated: 2026-12-12
 - **Private-equity firms:** a clean frontier model with no firm data flagged the same deal risk a senior partner thought was their own insight. The edge left is the firm's records and past judgments. ([[2026-12-03-from-filesystems-to-databases-joe-zein-soal-labs|Zein]] 3:49)
 - **Monaco's sales agents:** they rely on live, constantly enriched data, ~30M companies and ~500M people plus sales calls and emails, not a static database. ([[2026-12-01-building-world-class-gtm-into-an-agent-mihail-eric-monaco|Eric]] 8:59)
 - **Fivetran's customers:** as AI makes charts and answers on demand, data teams shift from building dashboards to keeping agents' data correct. ([[2026-12-05-the-new-job-of-the-data-team-is-providing-context-to-ai-geor|Fraser]] 1:04)
+- **Cognition's model training:** the math is published, so the edge is proprietary data and knowing what good looks like. Its small SWE-2 Flash model starts from another lab's base model and adds that knowledge through extra training. ([[2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognit|Meyer & D'Antonio]] 36:23)
 
 See also: Give agents the warehouse, not more connectors
 
@@ -23,6 +24,7 @@ See also: Give agents the warehouse, not more connectors
 **A model's own memory is months stale and covers a sliver of the web, so agents need search, but not search built for people.** Agents ask in long sentences full of dates, versions and places, which keyword ranking misreads, and reading whole pages wastes tokens. Search for agents matches meaning (semantic retrieval), reaches paywalled and partner data, and returns only the excerpt that answers.
 
 - **Exa's ATLAS benchmark:** agents answering from model memory got about 9% of rows fully right; keyword search raised that to 28%. Semantic search plus partner data reached 56%, and excerpts instead of whole pages cut cost 28%. ([[2026-12-10-what-your-ai-doesn-t-know-the-latest-trends-in-agent-searche|Pinner]] 10:31)
+- **A local model on a new GPU:** asked to change the fan colors, it failed, because the tools came out after its training. With a search engine connected, the same request worked. ([[2026-11-21-what-runs-where-local-ai-in-production-ahmad-osman-osmantic|Osman]] 32:56)
 
 See also: Models are commodities; context is the moat
 
@@ -34,6 +36,7 @@ See also: Models are commodities; context is the moat
 - **Soal Labs, 20 years of PE folders:** agents get permission-scoped tools that run typed SQL and return small, exact results. Every write goes through review. ([[2026-12-03-from-filesystems-to-databases-joe-zein-soal-labs|Zein]] 23:26)
 - **Fivetran, Ramp, Stripe, DoorDash:** data agents use the same modeled warehouse analysts use, where systems are joined and terms defined. ([[2026-12-05-the-new-job-of-the-data-team-is-providing-context-to-ai-geor|Fraser]] 4:06)
 - **5-hour demo build:** the agent's map of the data lived in the warehouse, a small table of plain-language descriptions next to text and vector indexes. No bought context catalog or vector database. ([[2026-12-05-the-new-job-of-the-data-team-is-providing-context-to-ai-geor|Fraser]] 11:22)
+- Against: **OpenAI's Codex team:** for one person's daily work, direct links to Slack, Drive and code pay off. The agent works out which file or colleague a vague request means. ([[2026-11-17-new-ways-of-working-with-codex-dominik-kundel-charlie-guo-op|Kundel & Guo]] 7:17)
 
 See also: When sources disagree, ask who owns the fact
 
