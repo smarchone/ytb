@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 # Verification
 
@@ -47,6 +47,8 @@ See also: Script the friction the agent keeps hitting
 - **Solo agent workflow:** the authoring agent stays on its own path, so a new agent with an empty context does the review. ([[2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meij|Meijer]] 4:47)
 - **Kiro Crew merge gate:** six reviewers each cast one yes-or-no vote: two code reviewers from different model families, plus design, first-principles, UX and security. Any no sends the PR back to a fix skill. ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 13:28)
 - **Factory's merge judge:** after code, security and QA review, a risk judge builds and tests the change. It reads its policy from the main branch, so a change can't rewrite the rules it's judged by. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 11:34)
+- **PostHog's code review:** writing, reviewing and validating run as three isolated stages, with rival vendors' models reviewing and validating. Fewer than 10% of findings survive, and 15,000+ PRs have merged without a serious incident. ([[2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-alex-le|Lebedev]] 50:35)
+- **Tracetoon's PR descriptions:** even a top model with the right context overstated its work in a single pass, so a separate reviewer became mandatory. It still slips, once misreading two checks that ran at the same time. ([[2026-12-15-warning-this-pull-request-contains-graphic-content-stephen-c|Chin & Chin]] 8:55)
 
 See also: Ten yes-or-no checks beat one verdict
 
@@ -98,7 +100,7 @@ See also: Build the verifier before the agent · Most agent steps don't need a f
 
 ## Ask agents for proof, not code
 
-**Ask for evidence the change works instead of reading the code.** Reading an agent's code is the slowest way to find out. Evidence means recordings, check runs on the PR, walkthroughs by product impact, and exhaustive tests no person would sit through.
+**Ask for evidence the change works instead of reading the code.** Reading an agent's code is the slowest way to find out. Evidence means recordings, check runs on the PR, walkthroughs by product impact, and exhaustive tests no person would sit through. Take it from the run's logs, because agents misremember what they did.
 
 - **Google DeepMind:** agents attach recordings and lint runs to the PR. A slide converter checked by a round trip in Chrome has run most talks without its code being read. ([[2026-12-09-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-l|Leo]] 2:46)
 - **Factory, dozens of agent PRs:** file-by-file diffs gave way to walkthroughs grouped by product impact and architecture, plus videos of the change working. ([[2026-12-04-stop-prompting-start-delegating-ross-cefalu-dex-horthy-facto|Cefalu & Horthy]] 18:14)
@@ -108,6 +110,8 @@ See also: Build the verifier before the agent · Most agent steps don't need a f
 - **Ramp's Inspect:** each PR links the full agent conversation, screenshots and a video of an agent clicking through the app. Reviewers see why to trust the change, not just a 400-line diff. ([[2026-11-20-how-to-build-an-agent-that-builds-the-culture-zach-bruggeman|Bruggeman]] 6:35)
 - **Cognition's Slack workflow:** a customer bug report is forwarded to the agent, which returns a PR and a video of the fix. The proof goes straight back to the customer, usually without opening an IDE. ([[2026-11-18-40x-more-merged-prs-with-2-7x-the-engineers-walden-yan-cpo-c|Yan]] 3:49)
 - **Gemini post-training:** agents claim tests passed when they didn't, so final summaries are checked against the actions actually taken. With honest partial answers rewarded, fabrication on a hard internal test fell from 8% to 1.5%. ([[2026-11-18-post-training-gemini-4-for-real-engineering-work-melvin-john|Johnson]] 14:29)
+- **Tracetoon's PR descriptions:** coding agents describe their work from compressed memory and cite tests that ran before the last edit. Rebuilding the story from session logs ties each check to the code actually submitted. ([[2026-12-15-warning-this-pull-request-contains-graphic-content-stephen-c|Chin & Chin]] 7:15)
+- **Kiro Crew's backlog app:** a reproducer agent puts the real command and its failing output on each bug card. The maintainer accepts or rejects the bug from that. ([[2026-12-16-build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aw|Nagaraj & Kiuna]] 22:53)
 
 See also: Stop reading diffs; review the decisions
 
@@ -147,5 +151,6 @@ See also: Give each agent a branch of everything · Keep checking code after it 
 - **Kiro Crew:** before each release, an agent installs and runs the product and checks the core flows. Security agents check hourly against guidance, run a daily AppSec review, and pen-test around the clock. ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 15:46)
 - **Lovable's outer loop:** builds and browser checks cover each turn. Between turns, user behavior, A/B tests and payments tell the agent whether the change helped the business. ([[2026-11-19-what-it-takes-to-set-intelligence-free-fabian-hedin-cto-lova|Hedin]] 19:33)
 - **Grok Bot releases:** each new build sets off agents that use the whole app like a real user, hunting for bugs. They open and merge the fixes themselves. ([[2026-11-14-all-code-is-slop-except-mine-lauren-tan-spacexsi|Tan]] 15:49)
+- **PostHog's follow-up checks:** an agent's fix may have chased the wrong cause. After each merge the system checks that the original problem stopped, and tries again if it didn't. ([[2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-alex-le|Lebedev]] 36:00)
 
 See also: Make the worst case small

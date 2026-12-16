@@ -60,3 +60,6 @@ Every video triaged for this channel. Written by ytb.py; one line each.
 - UCL4K36SHp0 · fetched · 2026-12-15 · How I cloned Adobe with AI — Brandon Thomas, ArtCraft
 - Cyt3LU8TyNc · fetched · 2026-12-15 · "Where is all the automation?" — Diogo Almeida, TypeSafe AI
 - O_zcc6Xl12g · fetched · 2026-12-15 · All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI
+- 5jxA7FRxFso · fetched · 2026-12-16 · Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS
+- bQp756z71R0 · fetched · 2026-12-16 · Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog
+- 8DEN90VhnRo · fetched · 2026-12-16 · Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin

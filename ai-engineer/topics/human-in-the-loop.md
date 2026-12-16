@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 # Human in the Loop
 
@@ -21,6 +21,7 @@ updated: 2026-12-15
 - **Cognition's engineering pods:** any ticket that can be described goes to an agent, so passing tickets along adds little. Teams of two or three now own customer reports, product decisions and testing too. ([[2026-11-18-40x-more-merged-prs-with-2-7x-the-engineers-walden-yan-cpo-c|Yan]] 2:44)
 - **After leaving Anthropic, one builder's view:** software is having an industrial revolution and a renaissance at once. Making it is no longer the limit, so each extra bit of quality and creativity is worth more. ([[2026-11-19-the-sweet-side-of-the-bitter-lesson-thariq-shihipar-independ|Shihipar]] 4:51)
 - Against: **a vibe-coded strategy game:** it looked right but was dull. Told only to make it more fun, Claude worked for 12 hours, simulated a thousand battles and succeeded, so taste may not stay a human edge. ([[2026-11-17-2026-in-llms-simon-willison|Willison]] 15:55)
+- **PostHog's self-driving product:** at least half of its customers take only the reports and leave the PRs. Once a real problem is found and confirmed, any agent can fix it. ([[2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-alex-le|Lebedev]] 18:57)
 
 See also: Experts, not engineers, define good
 
@@ -56,6 +57,7 @@ See also: Stop reading diffs; review the decisions
 - **Pi's maker, a year of agent sessions:** 141 projects started, but only 10–15 worked on regularly. Agent hours soared while daily prompts stayed flat. ([[2026-11-22-build-the-workshop-before-the-software-factory-armin-ronache|Ronacher]] 6:08)
 - **A developer's year with agents:** the work feels harder, not easier. Agents took the restful tasks, like tidying tests, so only demanding work is left. ([[2026-11-17-2026-in-llms-simon-willison|Willison]] 17:02)
 - **OpenAI's Codex team:** an agent watched a Slack channel for late changes, answered a colleague and published docs at midnight on a Sunday. Nobody had to stay up for it. ([[2026-11-17-new-ways-of-working-with-codex-dominik-kundel-charlie-guo-op|Kundel & Guo]] 8:19)
+- **PostHog's agent inbox:** customers sent hundreds of reports stopped reading them. Duplicates are now grouped for 15 minutes and a small model ranks the rest; its top 20% holds 58% of the reports PostHog's team opens. ([[2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-alex-le|Lebedev]] 28:42)
 
 ## Let voice talk while agents work behind it
 
@@ -74,6 +76,8 @@ See also: Your attention is the bottleneck now
 - **Factory's signals:** bug reports in Slack, failing CI, error spikes and orphan tickets each feed a workstream that triages them against its goal and writes a spec. Naming your signals comes first; 52% of Factory's PRs now arrive this way. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 14:22)
 - **Omnigent's open-source repo:** each reported issue starts an agent that tries to reproduce it. A second agent turns the reproduction into a fix and a PR, and maintainers approve. ([[2026-12-13-agentic-code-review-with-omnigent-elise-gonzales-bradford-ch|Gonzales & Chang]] 58:56)
 - **ArtCraft's Photoshop clone:** a famous app is a ready-made target the model already knows. Agents built a working approximation in about 24 hours; matching every feature is slower, at just over 60% so far. ([[2026-11-16-how-i-cloned-adobe-with-ai-brandon-thomas-artcraft|Thomas]] 9:54)
+- **PostHog on its own product:** errors, session recordings and support messages feed one pipeline. It found an empty form field blocking 150–200 sign-ups a day and fixed it before anyone filed a ticket. ([[2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-alex-le|Lebedev]] 14:25)
+- **Kiro Crew's own repo:** about 195 issues arrive a day, more than the team can read. Agents sort bugs from feature requests, work on the clear ones and flag the rest for a person. ([[2026-12-16-build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aw|Nagaraj & Kiuna]] 5:24)
 
 See also: When building is free, judgment is the job
 
@@ -102,5 +106,13 @@ See also: When building is free, judgment is the job
 
 - **Tessl's shared factory:** five tickets were filed about the factory itself, and nobody knew who owned them. A factory engineer role is emerging; next on Tessl's list are cost budgets per feature and scheduled upkeep of context and skills. ([[2026-12-14-multiplayer-software-factories-patrick-debois-tessl|Debois]] 23:01)
 - **Warp's factory platform:** improving the system is becoming a core engineering skill. Evals, benchmarks and A/B tests are the new debuggers and profilers. ([[2026-11-20-engineer-your-coding-agents-like-any-other-system-zach-lloyd|Lloyd]] 6:37)
+
+See also: Your attention is the bottleneck now
+
+## Chat is the wrong screen for most work
+
+**Give each kind of agent work a screen that fits it, instead of running everything through chat.** In a chat you have to keep asking what is done, and older items get lost as the conversation grows. A list suits tasks, a queue suits tickets, and a board suits work that moves through stages.
+
+- **Kiro Crew's backlog app:** about 100 sample issues became cards on a board, with lanes for triage, "needs you" and "ready to merge". A person decides on the cards while agents work in parallel, without opening GitHub. ([[2026-12-16-build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aw|Nagaraj & Kiuna]] 3:20)
 
 See also: Your attention is the bottleneck now

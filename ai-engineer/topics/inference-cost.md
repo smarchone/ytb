@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 # Inference Cost
 
@@ -21,6 +21,7 @@ updated: 2026-12-15
 - **Local AI in production:** traces from a frontier model can seed the tests and training data for a small one. Airbnb reportedly matched frontier quality with a 2-billion-parameter model at 1% of the cost. ([[2026-11-21-what-runs-where-local-ai-in-production-ahmad-osman-osmantic|Osman]] 37:06)
 - **OpenAI's Codex team:** the top reasoning setting often adds cost and overthinking. Run a mid-level model and let it call stronger helpers for hard parts and cheaper ones for tedious work. ([[2026-11-17-new-ways-of-working-with-codex-dominik-kundel-charlie-guo-op|Kundel & Guo]] 51:04)
 - **TypeSafe's Jev:** software should call a small decision model the way it calls any function. That puts judgment inside the program instead of in a chatbot beside it. ([[2026-11-15-where-is-all-the-automation-diogo-almeida-typesafe-ai|Almeida]] 10:33)
+- **Tracetoon's PR writer:** plain code builds a short evidence brief from the logs, a mid-size model writes, and two small models review. On 20 PRs, cost fell roughly 31–41% and quality rose slightly. ([[2026-12-15-warning-this-pull-request-contains-graphic-content-stephen-c|Chin & Chin]] 15:46)
 
 See also: Cheap tokens can still make an expensive agent
 
@@ -39,6 +40,7 @@ See also: Cheap tokens can still make an expensive agent
 - **Open versus closed models:** one benchmark puts closed models over 30% ahead, another puts open ones slightly in front. Your own traces and corrections are a better test. ([[2026-11-21-what-runs-where-local-ai-in-production-ahmad-osman-osmantic|Osman]] 7:27)
 - **Warp's factory platform:** real past tasks are replayed against other models, harnesses or skill sets, then plotted by cost and quality. The same test shows whether removing a skill helps. ([[2026-11-20-engineer-your-coding-agents-like-any-other-system-zach-lloyd|Lloyd]] 15:51)
 - **The pelican-on-a-bicycle test:** it was a quick personal way to compare models until it became famous. Then a lab showed off every animal on every vehicle, and it stopped telling models apart. ([[2026-11-17-2026-in-llms-simon-willison|Willison]] 4:02)
+- **PostHog's scouts:** each agent gets its own checklist of what a good run looks like, then models compete on it. For sales outreach, extra-high effort barely beat medium, and a smaller model fell short. ([[2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-alex-le|Lebedev]] 26:02)
 
 See also: Cheap tokens can still make an expensive agent
 

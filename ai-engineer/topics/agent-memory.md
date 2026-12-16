@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 # Agent Memory
 
@@ -22,6 +22,7 @@ updated: 2026-12-15
 - **Composio's swarms:** a person tagged before an agent acts replies with corrections. These are logged and turned into skills, like the company's writing style. ([[2026-12-12-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya|Vaidya]] 17:12)
 - **Cognition engineer's Slack agent:** every session from the channel shares one file store going back months. An end-of-day pass links related threads and consolidates notes, so memory stays small and searchable. ([[2026-12-14-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognit|Meyer & D'Antonio]] 10:24)
 - Against: **local AI in production:** memory kept in markdown files bloats and contradicts itself over time. Real learning means updating a model for each user, which big cloud providers won't do. ([[2026-11-21-what-runs-where-local-ai-in-production-ahmad-osman-osmantic|Osman]] 48:38)
+- **PostHog's scouts:** about 90 scheduled agents each watch one thing, like CI or customers about to leave. They were mediocre until they got long-term memory, kept in plain markdown files, and now improve over their first days. ([[2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-alex-le|Lebedev]] 17:46)
 
 See also: Shared memory deserves code review
 
