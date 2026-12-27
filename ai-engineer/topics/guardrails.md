@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 # Guardrails
 
@@ -16,6 +16,7 @@ updated: 2026-12-16
 - **Solo codebase:** an agent earns autonomy like a person, through good PRs, automatic checks and a limited blast radius. It moves up a level once its work is approved every time. ([[2026-12-02-closing-the-agentic-loop-kent-c-dodds|Dodds]] 8:40)
 - **Factory's workstreams:** each starts at L1, pausing for a person at spec, PR and merge. Owners remove checkpoints as PRs merge cleanly, and auto-merge comes once agent PRs need fewer reverts and follow-up fixes than human ones. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 9:03)
 - **PostHog's merge rule:** an agent approves simple PRs when the author has a good record in that code. One PR then went from discovery to approval with no human; it was fine, but the team blocked that path and people still merge. ([[2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-alex-le|Lebedev]] 44:19)
+- **Sonar's Gitar workshop:** auto-apply and auto-merge are opt-in, per PR or per repository, and merging waits on a branch rule that the tests pass. In the demo, a QR check-in PR with a double-scan bug was handed to the agent to fix, then merge once CI goes green. ([[2026-12-16-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-tay|Luttrell-Williams]] 35:58)
 
 See also: The harness, not the model, decides what runs
 

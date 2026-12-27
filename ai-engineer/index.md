@@ -1,7 +1,7 @@
 ---
 type: index
 channel: ai-engineer
-updated: 2026-12-16
+updated: 2026-12-18
 generated: ytb.py render (from topics/*.md); edit the topic files, not this one
 ---
 # AI Engineer
@@ -17,7 +17,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **When agents write most of the code, the limit is how well you can tell it works, so settle that first.** Use tests the agent couldn't have shaped, independent versions that must agree, and checks the agent can run on its own work. Let the plan follow from what can be proven. _(7 briefs)_
 
 ### If it must always happen, don't prompt it
-**Anything that must always hold belongs in code, not prompts.** Agents don't remember review comments or chat instructions between runs, so mistakes come back. Lint rules, static checks and scripts run every time and fail fast. _(7 briefs)_
+**Anything that must always hold belongs in code, not prompts.** Agents don't remember review comments or chat instructions between runs, so mistakes come back. Lint rules, static checks and scripts run every time and fail fast. _(8 briefs)_
 
 ### Agents shouldn't grade their own work
 **A separate agent, in its own context and set on finding faults, should review the work.** An agent that reviews its own work, or works beside those it reviews, tends to approve it. _(8 briefs)_
@@ -29,7 +29,10 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **Have two different models review the same change separately, then merge their findings.** Each model and coding agent has its own blind spots, so one catches what the other misses. A final pass removes duplicates and keeps what matters, so people read one review. _(2 briefs)_
 
 ### Review findings must prove they matter
-**A reviewer agent asked to find problems will find some, real or not, so make each finding earn its fix.** Fixing every comment loops forever: each round brings new nits and adds code for edge cases nobody will hit. Demand a reproduction a user could hit, or a blocking label, before a finding holds up the work. _(4 briefs)_
+**A reviewer agent asked to find problems will find some, real or not, so make each finding earn its fix.** Fixing every comment loops forever: each round brings new nits and adds code for edge cases nobody will hit. Demand a reproduction a user could hit, or a blocking label, before a finding holds up the work. _(5 briefs)_
+
+### Reviewers must know the business rules
+**Code can pass its tests and still break what the business needs, so give the reviewer the rules.** A refund loophole or a fee added at checkout is not a coding error; tests only check what someone thought to test. Rules like these live in senior engineers' heads and wiki pages, out of the agent's view. Write them where the review agent reads them, and have it check each change against them. _(1 brief)_
 
 ### Ten yes-or-no checks beat one verdict
 **Replace "is this step good?" with a short fixed list of yes-or-no questions answered from the evidence.** An LLM judge grades how finished a step looks and trusts the agent's confident summary over the tool results. The answers together decide: accept, retry or stop. _(2 briefs)_
@@ -47,7 +50,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **Guard every harness change with evals that run real sessions and assert what should happen.** A new tool or skill doesn't stay in its lane; an eager description or a pile of tools changes how the model handles unrelated requests. Assert which skill loaded, which tool ran, whether approval was asked. _(2 briefs)_
 
 ### Green PRs can still break each other
-**Test changes together, because two that each pass alone can be wrong once combined.** Agents working in parallel can't see each other's unmerged work. The merge check has to ask whether both intents still hold, and test combinations of waiting changes before they land. _(1 brief)_
+**Test changes together, because two that each pass alone can be wrong once combined.** Agents working in parallel can't see each other's unmerged work. The merge check has to ask whether both intents still hold, and test combinations of waiting changes before they land. _(2 briefs)_
 
 ### Keep checking code after it merges
 **A merge is not the last check.** Some problems only show once the code runs for real, or once the rules change: a new vulnerability, a new team rule, slow drift no single PR reveals. Keep agents testing the running product and rescanning the codebase on a schedule, and have them open fixes. _(5 briefs)_
@@ -67,7 +70,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **In specialized work, domain experts, not engineers, should define what correct means.** Only practitioners know whether the output is good. They write the evals, judge real traces and shape how the agent works. _(2 briefs)_
 
 ### Your attention is the bottleneck now
-**Treat human attention as the scarce resource agents spend.** Every handback interrupts someone. Interrupt less and at better times, offer choices instead of open questions, deliver where people already work, and cap how much agent work one person juggles. _(12 briefs)_
+**Treat human attention as the scarce resource agents spend.** Every handback interrupts someone. Interrupt less and at better times, offer choices instead of open questions, deliver where people already work, and cap how much agent work one person juggles. _(13 briefs)_
 
 ### Let voice talk while agents work behind it
 **A fast voice model keeps talking while slow agents work behind it.** Agents take minutes; a conversation can't pause that long. The voice model hands slow work off through tool calls and narrates the progress that streams back. _(2 briefs)_
@@ -93,7 +96,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **What does an agent need around the model?** Less than frameworks suggest, and less with every model generation.
 
 ### An agent is just a loop
-**Strip any agent down and it's a loop: call the model, run its tools, feed results back.** Budgets, caching and permission checks wrap around that loop. Seeing it plainly shows which parts are generic and which are yours to build. _(2 briefs)_
+**Strip any agent down and it's a loop: call the model, run its tools, feed results back.** Budgets, caching and permission checks wrap around that loop. Seeing it plainly shows which parts are generic and which are yours to build. _(3 briefs)_
 
 ### Delete the scaffolding your model outgrew
 **Each model generation turns part of the harness into dead weight.** Special tools, long prompts and step-by-step instructions covered for weaker models; now they cost tokens and get in the way. Strip the harness back regularly and hand the model intent instead of steps. _(13 briefs)_
@@ -134,7 +137,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **How do you let agents act without approving every step?** Set limits up front, scale checks to what can't be undone, and make sure a mistake can only break a little.
 
 ### Agents earn autonomy the way new hires do
-**Start agents on tight limits and widen them as their work keeps passing.** Approving every action doesn't scale and trains people to click through. Autonomy grows with a track record, but never past a ceiling a person signed off on. _(5 briefs)_
+**Start agents on tight limits and widen them as their work keeps passing.** Approving every action doesn't scale and trains people to click through. Autonomy grows with a track record, but never past a ceiling a person signed off on. _(6 briefs)_
 
 ### Scale the checks to what can't be undone
 **Let safe, reversible actions through; keep people for money, secrets and what can't be taken back.** Equal scrutiny wastes attention on the harmless and under-protects the dangerous. Sort actions by what a mistake would cost and whether it can be reversed. _(6 briefs)_
@@ -203,7 +206,7 @@ AI now writes most of the code, so speakers strip scaffolding, make mistakes che
 **Every competitor has the same models; only your own knowledge is an edge.** That means a company's records, relationships and past decisions. Kept structured and current, they are the lasting advantage. _(5 briefs)_
 
 ### Agents need search built for agents, not people
-**A model's own memory is months stale and covers a sliver of the web, so agents need search, but not search built for people.** Agents ask in long sentences full of dates, versions and places, which keyword ranking misreads, and reading whole pages wastes tokens. Search for agents matches meaning (semantic retrieval), reaches paywalled and partner data, and returns only the excerpt that answers. _(2 briefs)_
+**A model's own memory is months stale and covers a sliver of the web, so agents need search, but not search built for people.** Agents ask in long sentences full of dates, versions and places, which keyword ranking misreads, and reading whole pages wastes tokens. Search for agents matches meaning (semantic retrieval), reaches paywalled and partner data, and returns only the excerpt that answers. _(3 briefs)_
 
 ### Give agents the warehouse, not more connectors
 **Give agents the same cleaned, joined, defined data analysts use, not a web of raw connectors.** Many direct connections mean overlapping sources that disagree. Put agent-friendly access on top of the modeled data instead. _(4 briefs)_

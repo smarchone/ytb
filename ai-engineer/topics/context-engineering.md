@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 # Context Engineering
 
@@ -25,6 +25,7 @@ See also: Give agents the warehouse, not more connectors
 
 - **Exa's ATLAS benchmark:** agents answering from model memory got about 9% of rows fully right; keyword search raised that to 28%. Semantic search plus partner data reached 56%, and excerpts instead of whole pages cut cost 28%. ([[2026-12-10-what-your-ai-doesn-t-know-the-latest-trends-in-agent-searche|Pinner]] 10:31)
 - **A local model on a new GPU:** asked to change the fan colors, it failed, because the tools came out after its training. With a search engine connected, the same request worked. ([[2026-11-21-what-runs-where-local-ai-in-production-ahmad-osman-osmantic|Osman]] 32:56)
+- **Exa for personal agents:** these agents ask about weather, places and restaurants, so Exa indexed over 200 million places. Highlights are excerpts copied from the page and picked by the query, so the agent should pack its query with detail. ([[2026-12-17-build-a-personal-agent-with-exa-search-jakub-hojsan-exa|Hojsan]] 13:35)
 
 See also: Models are commodities; context is the moat
 

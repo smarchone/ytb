@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 # Human in the Loop
 
@@ -58,6 +58,7 @@ See also: Stop reading diffs; review the decisions
 - **A developer's year with agents:** the work feels harder, not easier. Agents took the restful tasks, like tidying tests, so only demanding work is left. ([[2026-11-17-2026-in-llms-simon-willison|Willison]] 17:02)
 - **OpenAI's Codex team:** an agent watched a Slack channel for late changes, answered a colleague and published docs at midnight on a Sunday. Nobody had to stay up for it. ([[2026-11-17-new-ways-of-working-with-codex-dominik-kundel-charlie-guo-op|Kundel & Guo]] 8:19)
 - **PostHog's agent inbox:** customers sent hundreds of reports stopped reading them. Duplicates are now grouped for 15 minutes and a small model ranks the rest; its top 20% holds 58% of the reports PostHog's team opens. ([[2026-12-15-our-agents-shipped-6-000-prs-now-they-build-features-alex-le|Lebedev]] 28:42)
+- **Exa's personal agent design:** a monitor on email and calendar asks, for each new event, whether it matters to this user given its memory. Agents like Instinct text at most once or twice a day unless something is urgent. ([[2026-12-17-build-a-personal-agent-with-exa-search-jakub-hojsan-exa|Hojsan]] 59:45)
 
 ## Let voice talk while agents work behind it
 

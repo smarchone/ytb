@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 # Verification
 
@@ -34,6 +34,7 @@ See also: Ask agents for proof, not code
 - **Solo-built dev tool UI:** agents kept adding controls with mismatched tooltips, padding and animations. A design catalog of approved components, which the agent must build from, ended it. ([[2026-12-11-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meij|Meijer]] 22:22)
 - Against: **the same migration's benchmarks:** agents driven only by rules pushed through public API changes or weakened checks to pass. That stopped once the prompt named what was off-limits. ([[2026-12-07-one-rule-one-throwaway-skill-agent-migrations-with-ast-grep|Poehnelt]] 16:51)
 - **Grok Bot's codebase:** every correction to an agent becomes a lint rule or a better design. Banning React's easily misused useEffect in product code removed that problem from review for good. ([[2026-11-14-all-code-is-slop-except-mine-lauren-tan-spacexsi|Tan]] 9:23)
+- **Sonar's Gitar reviewer:** its makers present the AI reviewer as a complement to rules-based static analysis, not a replacement. Probabilistic review and deterministic checks catch different things. ([[2026-12-16-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-tay|Luttrell-Williams]] 17:44)
 
 See also: Script the friction the agent keeps hitting
 
@@ -78,8 +79,17 @@ See also: Agents shouldn't grade their own work · Review findings must prove th
 - **Kiro Crew:** fixing every review comment produced an endless loop of new findings. Comments are now triaged; only blocking ones, like a broken build, hold the merge, and naming nits wait. ([[2026-12-11-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Clauson]] 12:39)
 - **Factory's Missions:** adversarial review at every milestone kept finding more to fix. One project grew from 60 features to over 200, with cost and time to match. ([[2026-12-12-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro|Alvoeiro]] 2:43)
 - **Databricks' Omnigent workshop:** a one-line config edit told reviewers to cite file and line, explain the impact, suggest a test and skip style. The next review dropped its style comments. ([[2026-12-13-agentic-code-review-with-omnigent-elise-gonzales-bradford-ch|Gonzales & Chang]] 36:14)
+- **Sonar's Gitar reviewer:** it is tuned to post few findings, because each false positive spends tokens and risks an unintended change. ([[2026-12-16-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-tay|Luttrell-Williams]] 8:57)
 
 See also: Agents shouldn't grade their own work
+
+## Reviewers must know the business rules
+
+**Code can pass its tests and still break what the business needs, so give the reviewer the rules.** A refund loophole or a fee added at checkout is not a coding error; tests only check what someone thought to test. Rules like these live in senior engineers' heads and wiki pages, out of the agent's view. Write them where the review agent reads them, and have it check each change against them.
+
+- **Sonar's Gitar workshop (ticketing API):** unprompted, the reviewer caught that a buyer could transfer a ticket, then cancel for a refund and void the friend's ticket. A markdown file stating the all-in price rule, plus a rule to post a price table on pricing changes, flagged a $3.50 fee charged on top of the listed price. ([[2026-12-16-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-tay|Luttrell-Williams]] 23:30)
+
+See also: Experts, not engineers, define good · Stop reading diffs; review the decisions
 
 ## Ten yes-or-no checks beat one verdict
 
@@ -140,6 +150,7 @@ See also: Scale the checks to what can't be undone
 **Test changes together, because two that each pass alone can be wrong once combined.** Agents working in parallel can't see each other's unmerged work. The merge check has to ask whether both intents still hold, and test combinations of waiting changes before they land.
 
 - **A shared billing codebase (worked example):** one agent changes a total from dollars to cents while another builds an invoice page on the old total. Both PRs pass, and the invoice is wrong. Speculative merge queues (testing combinations in advance) aim to catch such clashes before merge. ([[2026-12-14-multiplayer-software-factories-patrick-debois-tessl|Debois]] 10:14)
+- **Sonar's Gitar cross-PR check:** it tests pairs of in-flight PRs that pass alone but break each other once merged. A cross-repo check flags PRs that merge cleanly but break another repository. ([[2026-12-16-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-tay|Luttrell-Williams]] 40:06)
 
 See also: Give each agent a branch of everything · Keep checking code after it merges
 

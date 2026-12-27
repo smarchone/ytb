@@ -1,7 +1,7 @@
 ---
 type: topic
 channel: ai-engineer
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 # Agent Harness
 
@@ -15,6 +15,7 @@ updated: 2026-12-15
 - **Cost controls on the same loop:** caching the history alone cut token spend 2–3x. Trimming large tool output and compacting before pricing tiers jump help too. ([[2026-12-03-build-a-coding-agent-harness-from-an-empty-loop-tejas-kumar|Kumar]] 33:29)
 - **Swapping model and tools:** an offline model, then browser tools instead of coding tools, left the loop unchanged. Build the domain-specific parts; buy durable execution. ([[2026-12-03-build-a-coding-agent-harness-from-an-empty-loop-tejas-kumar|Kumar]] 53:56)
 - **Vercel's Slack agent:** the loop was the easy part. The work went into reaching people where they chat, per-user permissions, and durable steps that free all compute while a session waits days for a human. ([[2026-12-08-build-your-own-agent-harness-with-eve-and-vercel-owen-kephar|Kephart]] 6:09)
+- **Exa's personal agent starter:** about 80% of a texting agent like Poke is a few hosted parts that are easy to join: a model (OpenRouter), memory (Mem0), web search (Exa) and a browser (Kernel). Messaging was the snag: iMessage needs real Macs behind it, and attendees hit a waitlist. ([[2026-12-17-build-a-personal-agent-with-exa-search-jakub-hojsan-exa|Hojsan]] 7:56)
 
 See also: Delete the scaffolding your model outgrew
 

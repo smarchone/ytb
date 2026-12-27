@@ -63,3 +63,5 @@ Every video triaged for this channel. Written by ytb.py; one line each.
 - 5jxA7FRxFso · fetched · 2026-12-16 · Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS
 - bQp756z71R0 · fetched · 2026-12-16 · Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog
 - 8DEN90VhnRo · fetched · 2026-12-16 · Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin
+- ENfIOhcxbWg · fetched · 2026-12-18 · Build a Personal Agent with Exa Search — Jakub Hojsan, Exa
+- d9EXwn1Eshs · fetched · 2026-12-18 · Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar
