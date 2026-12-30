@@ -260,9 +260,9 @@ def cmd_pending(a) -> None:
 CSS = """
 :root{--bg:#fbfaf7;--card:#fff;--surf:#f2efe8;--line:#e7e4dc;--fg:#3f3d38;--dim:#5c5952;--faint:#6e6a61;--head:#33312c;
 --accent:#3d4fd6;--accent-soft:#eef0fd;--new:#1f7a4d;--new-soft:#e6f4ec;--warn:#a2620b;--warn-soft:#fbf1e1;
---mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--card:#16171c;--surf:#181a20;--line:#262830;--fg:#b8bbc3;--dim:#a2a6af;--faint:#868b96;
---head:#c8cbd2;--accent:#8e99e0;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}}
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1013;--card:#16171c;--surf:#181a20;--line:#262830;--fg:#b8bbc3;--dim:#a2a6af;--faint:#868b96;
+--head:#c8cbd2;--accent:#8e99e0;--accent-soft:#1c1f33;--new:#6fd3a0;--new-soft:#15281f;--warn:#e9b46a;--warn-soft:#2b2214}
 *{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg);margin:0;height:100%;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}html{zoom:.88}@media (max-width:560px){html{zoom:.96}}
 body{font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 main{max-width:720px;margin:0 auto;padding:40px 20px 96px}
@@ -472,6 +472,12 @@ ul.tlist .tk{color:var(--fg)}
   details.toc[open]>summary{margin-bottom:6px}
   .vh{font-size:23px}
 }
+/* light / dark toggle */
+.theme{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:none;color:var(--faint);cursor:pointer;transition:color .15s,background .15s}
+.theme:hover{color:var(--head);background:var(--surf)}
+:root[data-theme=dark] .theme .moon,:root:not([data-theme=dark]) .theme .sun{display:none}
+header.ch .theme{align-self:center;margin-left:auto}header.ch .back+.theme{margin-left:0}.bnav .theme{margin:-6px 0}
+@media (max-width:740px){header.ch .back+.theme{margin-left:auto}header.ch h1 .stats{order:1}}
 """
 
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
@@ -706,7 +712,7 @@ def render_brief(path: Path, fm: dict, ch_slug: str, ch_name: str,
     bmeta = " · ".join(x for x in (esc(speaker), esc(pub), esc(mins)) if x)
     nav = (f"<nav class=bnav><a href='../{esc(ch_slug)}.html'>← {esc(ch_name)}</a><span class=bact>"
            + (f"<a class=ytb href='{esc(url)}' target=_blank rel=noopener>▶ Watch on YouTube ↗</a>" if url else "")
-           + "</span></nav>")
+           + THEME_BTN + "</span></nav>")
     head = (f"<header class=bhead><div class=bh-main>"
             + (f"<div class=vtitle>{esc(vtitle)}</div>" if vtitle else "")
             + f"<h1>{inline(finding or vtitle)}</h1>"
@@ -1020,6 +1026,25 @@ GH_ICON = ("<svg viewBox='0 0 16 16' width=14 height=14 aria-hidden=true fill=cu
            "0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/></svg>")
 
 
+# Runs in <head>, before first paint: the reader's saved theme, else light by day (7:00 to 19:00 on their clock) and
+# dark at night. Same rule and storage key as golden-convo: on the same origin, one choice covers all the sites.
+THEME_JS = """<script>
+(function(){var root=document.documentElement;
+function set(){var t=null,h=new Date().getHours();try{t=localStorage.getItem('theme')}catch(e){}
+root.dataset.theme=t||(h>=7&&h<19?'light':'dark')}
+set();addEventListener('storage',set);addEventListener('pageshow',function(e){if(e.persisted)set()});
+document.addEventListener('click',function(e){if(!e.target.closest('[data-theme-toggle]'))return;
+root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch(x){}});
+})();
+</script>"""
+# The icon is the theme a click switches to.
+THEME_BTN = ("<button class=theme type=button data-theme-toggle aria-label='Switch between light and dark theme' title='Light / dark theme'>"
+             "<svg class=sun viewBox='0 0 16 16' width=16 height=16 aria-hidden=true fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round>"
+             "<circle cx='8' cy='8' r='3'/><path d='M8 1v1.2M8 13.8V15M1 8h1.2M13.8 8H15M3.05 3.05l.85.85M12.1 12.1l.85.85M3.05 12.95l.85-.85M12.1 3.9l.85-.85'/></svg>"
+             "<svg class=moon viewBox='0 0 16 16' width=16 height=16 aria-hidden=true fill=none stroke=currentColor stroke-width=1.5 stroke-linejoin=round>"
+             "<path d='M13.8 9.6A6 6 0 0 1 6.4 2.2a6 6 0 1 0 7.4 7.4z'/></svg></button>")
+
+
 def page(title: str, inner: str, wide: bool = False, cls: str = "", up: str = "", dated: bool = True) -> str:
     """One page. CSS is the shared docs/style.css (`up` reaches it from a subfolder). dated=False leaves
     the build date out, so a page whose content didn't change renders byte-identical."""
@@ -1028,7 +1053,7 @@ def page(title: str, inner: str, wide: bool = False, cls: str = "", up: str = ""
     built = f"built {nice_date(dt.date.today().isoformat())} · " if dated else ""
     return ("<!doctype html><html lang=en><head><meta charset=utf-8>"
             "<meta name=viewport content='width=device-width,initial-scale=1'>"
-            f"<title>{esc(title)}</title><link rel=icon type='image/svg+xml' href='{up}favicon.svg'><link rel=stylesheet href='{up}style.css'></head><body>{main}{inner}"
+            f"<title>{esc(title)}</title>{THEME_JS}<link rel=icon type='image/svg+xml' href='{up}favicon.svg'><link rel=stylesheet href='{up}style.css'></head><body>{main}{inner}"
             f"<footer>{built}made with <span class=heart aria-label=love>♥</span>"
             f"<a class=gh href='{REPO}' target=_blank rel=noopener aria-label='Source on GitHub' title='Source on GitHub'>{GH_ICON}<span>smarchone/ytb</span></a>"
             "</footer></main></body></html>")
@@ -1057,7 +1082,7 @@ def cmd_render(a) -> None:
         home = LOGO.replace("width='34' height='34'", "width='26' height='26'")
         head_html = (f"<header class=ch><h1><a class=home href='index.html' aria-label='YTB home' title='YTB home'>{home}</a><a class=yt href='{esc(slug)}.html'>{esc(name)}</a>"
                      f"<a class=ext href='{esc(meta.get('url', ''))}' target=_blank rel=noopener title='Open the channel on YouTube' aria-label='Open the channel on YouTube'>↗</a>"
-                     f"{f'<span class=stats>updated {esc(updated)}</span>' if updated else ''}<a class=back href='index.html' aria-label='All channels'>←<span class=bt> All channels</span></a></h1>"
+                     f"{f'<span class=stats>updated {esc(updated)}</span>' if updated else ''}<a class=back href='index.html' aria-label='All channels'>←<span class=bt> All channels</span></a>{THEME_BTN}</h1>"
                      f"<p class=lede>{inline(lede)}</p></header>")
         brief_dir = docs / slug
         if briefs:
@@ -1079,7 +1104,7 @@ def cmd_render(a) -> None:
                      f"<span class=stats>{stats}</span><span class=go aria-hidden=true>→</span></a>")
     gh = GH_ICON.replace("width=14 height=14", "width=20 height=20")
     idx = (f"<header><h1 class=brand>{LOGO}<span class=wm>YTB</span><span class=tag-line>channel ideas &amp; what's new</span>"
-           f"<a class=ghb href='{REPO}' target=_blank rel=noopener aria-label='Source on GitHub' title='Source on GitHub'>{gh}</a></h1>"
+           f"<a class=ghb href='{REPO}' target=_blank rel=noopener aria-label='Source on GitHub' title='Source on GitHub'>{gh}</a>{THEME_BTN}</h1>"
            "<div class=pitch><p class=lede><b>Keep up with a YouTube channel without watching it.</b></p>"
            "<p class=lede>Good channels post more hours of talks than anyone can watch, and you can't skim a video. "
            "So you either fall behind or burn evenings on talks that repeat each other, and the one idea three "
