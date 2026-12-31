@@ -478,6 +478,16 @@ ul.tlist .tk{color:var(--fg)}
 :root[data-theme=dark] .theme .moon,:root:not([data-theme=dark]) .theme .sun{display:none}
 header.ch .theme{align-self:center;margin-left:auto}header.ch .back+.theme{margin-left:0}.bnav .theme{margin:-6px 0}
 @media (max-width:740px){header.ch .back+.theme{margin-left:auto}header.ch h1 .stats{order:1}}
+/* Pointer trail (trail.js): light theme only. Same as golden-convo. */
+.trail { position: fixed; inset: 0; z-index: 50; width: 100%; height: 100%; pointer-events: none; color: var(--accent); }
+:root:not([data-theme="light"]) .trail { display: none; }
+.trail path { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+.trail circle { fill: currentColor; opacity: 0; }
+.trail g circle:nth-child(even) { fill: color-mix(in srgb, currentColor 60%, white); }
+.trail .tip { r: 3.5px; transition: r .16s ease-out, opacity .16s ease-out; }
+.trail .tip.on { opacity: .75; }
+.trail .tip.on.over { r: 8px; opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .trail { display: none; } }
 """
 
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
@@ -1037,6 +1047,49 @@ document.addEventListener('click',function(e){if(!e.target.closest('[data-theme-
 root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch(x){}});
 })();
 </script>"""
+# Written to docs/trail.js, shared by every page. Same as golden-convo, plus the viewBox that undoes this site's page zoom.
+TRAIL_JS = """// A thin line and dots that follow the mouse and fade out; the tip grows over anything clickable. Light theme only, and
+// nothing runs while the mouse is still. Touch and reduced motion get none.
+(function () {
+  const LIFE = 520, MAX = 18, TARGET = 'a[href], button:not(:disabled), summary';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'trail');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.innerHTML = `<path/><g>${'<circle/>'.repeat(MAX)}</g><circle class="tip"/>`;
+  document.body.append(svg);
+  const line = svg.querySelector('path'), dots = [...svg.querySelectorAll('g circle')], tip = svg.querySelector('.tip');
+  let points = [], frame = 0;  // newest first
+
+  function draw() {
+    const now = performance.now();
+    points = points.filter(p => now - p.t < LIFE);
+    line.setAttribute('d', points.length > 1 ? 'M' + points.map(p => `${p.x} ${p.y}`).join('L') : '');
+    dots.forEach((dot, i) => {
+      const p = points[i + 1], k = 1 - (i + 1) / MAX;
+      dot.style.opacity = p ? .7 * k : 0;
+      if (!p) return;
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); dot.setAttribute('r', Math.max(.6, 2.6 * k));
+    });
+    frame = points.length ? requestAnimationFrame(draw) : 0;
+  }
+
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || still.matches || document.documentElement.dataset.theme !== 'light') return;
+    if (!frame) {  // draw in mouse coordinates, whatever the page zoom (html{zoom})
+      const r = svg.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
+    }
+    points = [{ x: e.clientX, y: e.clientY, t: performance.now() }, ...points].slice(0, MAX);
+    tip.setAttribute('cx', e.clientX); tip.setAttribute('cy', e.clientY);
+    tip.classList.add('on');
+    tip.classList.toggle('over', !!e.target.closest?.(TARGET));
+    frame ||= requestAnimationFrame(draw);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => tip.classList.remove('on'));
+})();
+"""
 # The icon is the theme a click switches to.
 THEME_BTN = ("<button class=theme type=button data-theme-toggle aria-label='Switch between light and dark theme' title='Light / dark theme'>"
              "<svg class=sun viewBox='0 0 16 16' width=16 height=16 aria-hidden=true fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round>"
@@ -1053,7 +1106,7 @@ def page(title: str, inner: str, wide: bool = False, cls: str = "", up: str = ""
     built = f"built {nice_date(dt.date.today().isoformat())} · " if dated else ""
     return ("<!doctype html><html lang=en><head><meta charset=utf-8>"
             "<meta name=viewport content='width=device-width,initial-scale=1'>"
-            f"<title>{esc(title)}</title>{THEME_JS}<link rel=icon type='image/svg+xml' href='{up}favicon.svg'><link rel=stylesheet href='{up}style.css'></head><body>{main}{inner}"
+            f"<title>{esc(title)}</title>{THEME_JS}<link rel=icon type='image/svg+xml' href='{up}favicon.svg'><link rel=stylesheet href='{up}style.css'><script defer src='{up}trail.js'></script></head><body>{main}{inner}"
             f"<footer>{built}made with <span class=heart aria-label=love>♥</span>"
             f"<a class=gh href='{REPO}' target=_blank rel=noopener aria-label='Source on GitHub' title='Source on GitHub'>{GH_ICON}<span>smarchone/ytb</span></a>"
             "</footer></main></body></html>")
@@ -1064,6 +1117,7 @@ def cmd_render(a) -> None:
     docs.mkdir(parents=True, exist_ok=True)
     (docs / "style.css").write_text(CSS)
     (docs / "favicon.svg").write_text(FAVICON)
+    (docs / "trail.js").write_text(TRAIL_JS)
     (docs / ".nojekyll").write_text("")  # Pages' Jekyll drops files starting with "_", and video ids can
     cards = []
     latest: list[tuple] = []
